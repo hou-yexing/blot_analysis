@@ -1,0 +1,27 @@
+{
+  "source": {
+    "standard": "VDI 2230-1:2015",
+    "printedPage": 161,
+    "pdfFile": "VDI 2230-1-2015 (德英版).pdf",
+    "section": "R2 example / DSV limiting diameter"
+  },
+  "inputs": {
+    "lK": 35,
+    "dwm": 29.94,
+    "baseDiameter": 31,
+    "equivalentOuterDiameter": 175
+  },
+  "expected": {
+    "betaL": 1.17,
+    "y": 5.85,
+    "tanPhiD": 0.615,
+    "limitingDiameter": 52.53
+  },
+  "tolerances": {
+    "betaL": 0.01,
+    "y": 0.01,
+    "tanPhiD": 0.001,
+    "limitingDiameter": 0.03
+  },
+  "verification": "Values manually checked against the rendered bilingual standard page."
+}

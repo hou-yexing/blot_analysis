@@ -1,0 +1,1722 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>螺纹紧固件尺寸大全 V1.2.0 — GB/ISO 设计选型查询</title>
+<style>
+:root{--primary:#1a73e8;--primary-dark:#1557b0;--bg:#f0f2f5;--card:#fff;--border:#d0d5dd;--text:#1d2939;--text2:#667085;--accent:#e04f16;--success:#0d904f;--tag-bg:#e8f0fe;--tag-text:#1a73e8;--warn:#d93025;--shadow:0 1px 3px rgba(16,24,40,.1),0 1px 2px rgba(16,24,40,.06);--radius:10px;--table-head:#f0f4f8;--table-hover:#f6f8fc;--note-bg:#fff8e1;--note-border:#e04f16;--calc-bg:#e8f0fe;--input-bg:#fff}body.dark{--bg:#12121f;--card:#1a1a32;--border:#2a2a50;--text:#e0e0e0;--text2:#9999aa;--tag-bg:#1a2744;--tag-text:#8ab4f8;--shadow:0 1px 3px rgba(0,0,0,.5);--table-head:#1e2a40;--table-hover:#1e2d48;--note-bg:#2a2410;--note-border:#e04f16;--calc-bg:#1a2744;--input-bg:#1a1a32}body.dark table th{background:var(--table-head);color:var(--text2)}body.dark table td{color:var(--text)}body.dark tr:hover td{background:var(--table-hover)}body.dark .note{background:var(--note-bg)}body.dark select,body.dark input{background:var(--input-bg);color:var(--text);border-color:var(--border)}body.dark .result-item{background:var(--card)}body.dark .result-card{background:linear-gradient(135deg,#1a2744,#1a2a44)}body.dark .tip-card{background:var(--card);color:var(--text)}body.dark .toolbar{background:var(--card)}body.dark #calcResult{background:var(--calc-bg)}body.dark .scroll-table{border-color:var(--border)}body.dark .sys-card{background:var(--card);border-color:var(--border)}body.dark .sys-card td{color:var(--text)}body.dark .query-card .toolbar{background:linear-gradient(135deg,#1a2744,#1a2a44)}body.dark .info-box{background:var(--card);color:var(--text)}body.dark tr.hl td{background:#1e3050;font-weight:600}body.dark .panel-subtitle{color:var(--text)}.sys-card{transition:box-shadow .2s}.sys-card:hover{box-shadow:0 2px 8px rgba(0,0,0,.12)}.sys-card td{padding:2px 4px;font-size:9px}.sys-card th{padding:3px 4px;font-size:9px}
+@media(max-width:768px){.toolbar{flex-direction:column;align-items:flex-start}.toolbar select,.toolbar input{width:100%}.tabs{flex-wrap:nowrap}.tab{padding:5px 7px;font-size:10px}#tabJump{display:inline-block!important}.panel{padding:8px}table{font-size:10px}th,td{padding:4px 2px;font-size:9px}.container{padding:6px}}.card-row{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start;padding-bottom:6px}.sys-card{min-width:200px;max-width:320px}@media(min-width:1400px){.sys-card{max-width:280px}}
+@media(max-width:640px){.sys-card{max-width:100%!important;min-width:100%!important;margin:2px 0!important}}
+@media print{body{background:#fff}.tabs,.toolbar,.btn,#darkToggle,#backTop,#printBtn,.header{display:none}.panel{box-shadow:none;border:1px solid #ccc;page-break-inside:avoid}.scroll-table{max-height:none;overflow:visible}}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei','Helvetica Neue',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.header{background:linear-gradient(135deg,#0d47a1,#1a73e8);color:#fff;padding:16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.header h1{font-size:clamp(18px,4vw,24px);font-weight:700}
+.header p{font-size:11px;opacity:.7;margin-top:2px}
+.container{max-width:1440px;margin:0 auto;padding:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:10px 14px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:0}
+.toolbar label{font-weight:600;font-size:12px;white-space:nowrap;color:var(--text2)}
+.toolbar select,.toolbar input{padding:5px 8px;border:1.5px solid var(--border);border-radius:6px;font-size:12px;background:#fff}
+.toolbar select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,115,232,.12)}
+.btn{padding:6px 14px;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;white-space:nowrap}
+.btn-primary{background:var(--primary);color:#fff}.btn-primary:hover{background:var(--primary-dark);transform:translateY(-1px)}
+.btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{background:#c2410c}
+.btn-outline{background:transparent;border:1.5px solid var(--primary);color:var(--primary)}.btn-outline:hover{background:var(--tag-bg)}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;background:var(--card);border-radius:var(--radius);padding:4px;box-shadow:var(--shadow);overflow-x:auto;scrollbar-width:none;margin-bottom:0;position:sticky;top:0;z-index:100}
+.tabs::-webkit-scrollbar{display:none}
+.tab{padding:5px 10px;border:none;background:transparent;border-radius:5px;font-size:11px;font-weight:500;cursor:pointer;transition:all .12s;white-space:nowrap;color:var(--text2)}
+.tab:hover{background:var(--tag-bg);color:var(--primary)}
+.tab.active{background:var(--primary);color:#fff}.tab-sep{display:inline-block;width:1px;height:18px;background:var(--border);margin:0 2px;align-self:center;opacity:.5}
+.panel{background:var(--card);border-radius:0 0 var(--radius) var(--radius);padding:14px;overflow-x:auto}
+.panel-title{font-size:15px;font-weight:700;margin-bottom:8px;padding-bottom:6px;border-bottom:2px solid var(--primary)}
+table{width:100%;border-collapse:collapse;font-size:11px;min-width:400px}
+th{background:#f0f4f8;font-weight:600;text-align:center;padding:6px 4px;border:1px solid var(--border);white-space:nowrap;position:sticky;top:0;font-size:10px}
+td{padding:5px 4px;text-align:center;border:1px solid var(--border);white-space:nowrap;font-size:10.5px}
+tr:hover td{background:#f6f8fc}
+tr.highlight td{background:#e8f0fe;font-weight:600}
+.section{margin-bottom:12px}
+.note{font-size:10.5px;color:var(--text2);margin-top:6px;padding:6px 10px;background:#fff8e1;border-radius:5px;border-left:3px solid var(--accent);line-height:1.6}
+.tag{display:inline-block;font-size:9px;padding:1px 4px;border-radius:3px;margin-left:2px}
+.tag-gb{background:#e8f5e9;color:#2e7d32}.tag-din{background:#fce4ec;color:#c62828}.tag-jb{background:#fff3e0;color:#e65100}.tag-iso{background:#f3e5f5;color:#7b1fa2}
+.scroll-table{max-height:380px;overflow-y:auto;border:1px solid var(--border);border-radius:5px}
+.result-card{background:linear-gradient(135deg,#e8f0fe,#f0f4ff);border-radius:var(--radius);padding:12px;margin-bottom:12px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.result-card h4{color:var(--primary);margin-bottom:6px;font-size:13px}
+.result-row{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:3px}
+.result-item{background:#fff;padding:4px 8px;border-radius:5px;font-size:11px;border:1px solid var(--border)}
+.result-item span{color:var(--text2);font-size:10px}
+.result-item strong{color:var(--primary-dark)}
+.result-section{margin-bottom:6px}
+.result-section-title{font-size:11px;font-weight:700;color:var(--primary);margin-bottom:3px;padding-bottom:2px;border-bottom:1px solid var(--tag-bg);cursor:pointer}
+.result-footer{font-size:10px;color:var(--text2);margin-top:6px;padding-top:4px;border-top:1px solid var(--border)}
+.tip-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.35);z-index:9999;justify-content:center;align-items:center}
+.tip-overlay.show{display:flex}
+.tip-card{background:#fff;border-radius:12px;padding:18px 22px;max-width:420px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,.2);max-height:85vh;overflow-y:auto}
+.tip-card h4{font-size:14px;color:var(--primary);margin-bottom:4px}
+.tip-card p{font-size:12px;color:var(--text);margin:6px 0;line-height:1.6}
+.tip-card .tip-plain{background:#fff8e1;border-left:3px solid var(--accent);padding:6px 10px;border-radius:4px;font-size:11px;color:var(--text2);margin-top:6px}
+.tip-close{float:right;background:none;border:none;font-size:18px;cursor:pointer;color:var(--text2);padding:0 3px}
+th[data-tip]{cursor:pointer}th[data-tip]:hover{background:#fff3e0!important}
+th[data-tip]::after{content:' ⓘ';font-size:8px;color:var(--primary);opacity:.7}
+.query-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
+.query-card .toolbar{margin-bottom:0;box-shadow:none;border-radius:0}
+.tab-card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:10px;overflow:hidden}
+.tab-card .tabs{margin-bottom:0;box-shadow:none;border-radius:var(--radius) var(--radius) 0 0;position:static}
+.tab-card .panel{margin-bottom:0;box-shadow:none}
+.intro-card{background:var(--card);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow);margin-bottom:10px}
+.panel-subtitle{font-size:12px;font-weight:700;color:var(--primary-dark);margin:8px 0 4px}
+@media(max-width:768px){
+.container{padding:4px}.toolbar{gap:3px 6px;padding:6px 8px}.toolbar select{font-size:10px;padding:4px 6px;max-width:130px}
+.btn{font-size:10px;padding:5px 10px}.panel{padding:8px}table{font-size:9px}th{font-size:8px}td{font-size:9px}
+.scroll-table{max-height:260px}.tab{font-size:9px;padding:4px 7px}.result-card{padding:8px}
+}
+@media print{.toolbar,.tabs{display:none!important}.panel{page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="header">
+<h1>🔩 螺纹紧固件尺寸大全 <span style="font-size:14px;opacity:0.8;font-weight:400">V1.2.0</span></h1>
+<p><span id="liveDate">2026-06-17</span> | 发版完成</p>
+<p style="font-size:10px;opacity:0.6">设计选型查询系统 | GB/T · ISO · DIN · JB/ZQ · TB/T 多标准集成</p>
+</div>
+<div class="container">
+
+<button id="darkToggle" style="position:fixed;top:72px;right:10px;z-index:9999;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:3px 8px;font-size:11px;cursor:pointer;box-shadow:var(--shadow)" onclick="toggleDark()" title="切换暗色/亮色模式">🌙</button>
+<button id="printBtn" onclick="window.print()" style="position:fixed;top:72px;right:52px;z-index:9999;background:var(--card);border:1px solid var(--border);border-radius:20px;padding:3px 8px;font-size:11px;cursor:pointer;box-shadow:var(--shadow)" title="打印当前视图 Ctrl+P">🖨️</button>
+<button id="backTop" style="position:fixed;bottom:20px;right:20px;z-index:9999;background:var(--primary);color:#fff;border:none;border-radius:50%;width:36px;height:36px;font-size:16px;cursor:pointer;box-shadow:var(--shadow);display:none" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到顶部">↑</button>
+
+<!-- 常用速查卡 -->
+<div class="query-card" style="margin-top:12px">
+<div class="toolbar" style="background:linear-gradient(135deg,#e8f0fe,#fff7e6);border-radius:var(--radius) var(--radius) 0 0">
+<span style="font-weight:700;font-size:13px">⚡ 常用速查 — 六角头螺栓+螺母+垫圈一步到位 (GB/T 5782/6170/97.1)</span>
+</div>
+<div class="panel" style="border-radius:0 0 var(--radius) var(--radius);padding:8px">
+<div class="scroll-table" style="max-height:320px">
+<table><thead><tr>
+<th>d</th><th>P</th><th>扳手s</th><th>通孔H13</th><th>应力As</th><th>螺母m</th><th>垫圈d2</th><th>垫圈h</th><th>8.8预紧kN</th><th>10.9预紧kN</th>
+</tr></thead><tbody id="quickRefBody"></tbody></table>
+</div>
+<div class="note" style="margin-top:4px;font-size:10px">速查表 = GB/T 5782 + GB/T 6170 + GB/T 97.1 一键对照 | 预紧力=0.7Rp0.2×As | 详细尺寸请点击上方标签页</div>
+</div>
+</div>
+
+<!-- 卡片1：查询页面 -->
+<div class="query-card">
+<div class="toolbar">
+<label>直径d：</label><select id="selDia" onchange="onDiaChange()"></select>
+<label>螺距P：</label><select id="selPitch" onchange="onPitchChange()"></select>
+<label>螺栓标准：</label>
+<select id="selBoltStd" onchange="onBoltStdChange()">
+<option value="5782">GB/T 5782 ≡ ISO 4014 六角头螺栓 A/B级</option>
+<option value="5783">GB/T 5783 ≡ ISO 4017 全螺纹</option>
+<option value="5780">GB/T 5780 ≡ ISO 4016 C级</option>
+<option value="5781">GB/T 5781 ≡ ISO 4018 全螺纹C级</option>
+<option value="5785">GB/T 5785 ≡ ISO 8765 细牙</option>
+<option value="5786">GB/T 5786 ≡ ISO 8676 细牙全螺纹</option>
+<option value="70_1">GB/T 70.1 ≡ ISO 4762 内六角圆柱头</option>
+</select>
+<label>螺母标准：</label>
+<select id="selNutStd" onchange="onNutStdChange()">
+<option value="6170">GB/T 6170 1型六角螺母</option>
+<option value="6171">GB/T 6171 1型细牙</option>
+<option value="6175">GB/T 6175 2型</option>
+<option value="6176">GB/T 6176 2型细牙</option>
+<option value="6172">GB/T 6172 薄螺母</option>
+</select>
+<label>垫圈标准：</label>
+<select id="selWasherStd" onchange="onWasherStdChange()">
+<option value="">— 平垫圈多表格展示 —</option>
+</select>
+<label>性能：</label><select id="selGrade" onchange="onGradeChange()"></select>
+<label>公差：</label>
+<select id="selTolExt" onchange="onTolChange(event)"></select>
+<button id="tolLockBtn" onclick="toggleTolLock()" title="自动匹配：外内螺纹联动推荐" style="padding:2px 4px;border:1.5px solid #0d904f;border-radius:4px;background:#e8f5e9;cursor:pointer;font-size:14px;line-height:1;color:#0d904f;white-space:nowrap">🔗</button>
+<select id="selTolInt" onchange="onTolChange(event)"></select>
+<button class="btn btn-primary" onclick="queryAll()">🔍 查询</button>
+<button class="btn btn-accent" onclick="exportPDF()">📄 导出PDF</button>
+<button class="btn btn-outline" onclick="exportWord()">📝 导出Word</button>
+</div>
+</div>
+
+<!-- 卡片2：查询结果 -->
+<div id="resultCard" class="result-card">
+<h4>📋 查询结果</h4>
+<p style="color:var(--text2);font-size:12px;text-align:center;padding:12px">请在上方选择参数后点击 <b>🔍 查询</b></p>
+</div>
+
+<!-- 卡片3：标签页 -->
+<div class="tab-card">
+<div class="tabs" id="tabBar">
+<div class="tab" data-tab="thread" onclick="switchTab('thread')">📏 螺纹</div>
+<div class="tab" data-tab="stress" onclick="switchTab('stress')">📊 应力面积</div>
+<div class="tab" data-tab="engage" onclick="switchTab('engage')">🔄 旋合长度</div>
+<span class="tab-sep"></span>
+<div class="tab" data-tab="bolt" onclick="switchTab('bolt')">🔩 螺栓</div>
+<div class="tab" data-tab="flange" onclick="switchTab('flange')">🔩 法兰面螺栓</div>
+<div class="tab" data-tab="hex-socket" onclick="switchTab('hex-socket')">⚙️ 内六角头</div>
+<div class="tab" data-tab="stud" onclick="switchTab('stud')">📌 双头螺柱</div>
+<div class="tab" data-tab="anchor" onclick="switchTab('anchor')">⚓ 地脚螺栓</div>
+<span class="tab-sep"></span>
+<div class="tab" data-tab="set-screw" onclick="switchTab('set-screw')">🔧 紧定螺钉</div>
+<div class="tab" data-tab="machine-screw" onclick="switchTab('machine-screw')">💻 机器螺钉</div>
+<div class="tab" data-tab="tap-screw" onclick="switchTab('tap-screw')">🔩 自攻螺钉</div>
+<div class="tab" data-tab="csk" onclick="switchTab('csk')">📐 沉头螺钉</div>
+<span class="tab-sep"></span>
+<div class="tab" data-tab="nut" onclick="switchTab('nut')">🔧 螺母</div>
+<span class="tab-sep"></span>
+<div class="tab" data-tab="washer" onclick="switchTab('washer')">🔘 垫圈</div>
+<div class="tab" data-tab="sp-washer" onclick="switchTab('sp-washer')">🔄 弹垫</div>
+<span class="tab-sep"></span>
+<div class="tab" data-tab="mech" onclick="switchTab('mech')">⚡ 机械性能</div>
+<div class="tab" data-tab="marking" onclick="switchTab('marking')">🏷️ 标记</div>
+<div class="tab" data-tab="heat-treat" onclick="switchTab('heat-treat')">🔥 材料热处理</div>
+<div class="tab" data-tab="coating" onclick="switchTab('coating')">🎨 表面涂层</div>
+<span class="tab-sep"></span>
+<div class="tab" data-tab="hole" onclick="switchTab('hole')">🕳️ 通孔</div>
+<div class="tab" data-tab="sleeve" onclick="switchTab('sleeve')">📐 套管</div>
+<div class="tab" data-tab="boss" onclick="switchTab('boss')">🏗️ 凸台</div>
+<div class="tab" data-tab="clamp" onclick="switchTab('clamp')">🔒 扳手空间</div>
+<div class="tab" data-tab="tapping" onclick="switchTab('tapping')">🔨 攻丝</div>
+<span class="tab-sep"></span>
+<div class="tab" data-tab="wrench-head" onclick="switchTab('wrench-head')">🔧 扳手头</div>
+<div class="tab" data-tab="socket" onclick="switchTab('socket')">🔌 套筒</div>
+<span class="tab-sep"></span>
+<div class="tab" data-tab="pin" onclick="switchTab('pin')">📎 销</div>
+<div class="tab" data-tab="rivet" onclick="switchTab('rivet')">🔗 铆钉</div>
+<div class="tab" data-tab="retaining-ring" onclick="switchTab('retaining-ring')">🔄 挡圈</div>
+<div class="tab" data-tab="weld-stud" onclick="switchTab('weld-stud')">🔌 焊钉</div>
+<div class="tab" data-tab="assembly" onclick="switchTab('assembly')">📦 组合件</div>
+<span class="tab-sep"></span>
+<div class="tab" data-tab="tbt" onclick="switchTab('tbt')">🚂 机车车辆</div>
+<div class="tab" data-tab="wind" onclick="switchTab('wind')">🌬️ 风能/预载荷</div>
+<span class="tab-sep"></span>
+<div class="tab" data-tab="standard-sys" onclick="switchTab('standard-sys')">📋 紧固件标准体系</div>
+<select id="tabJump" onchange="switchTab(this.value)"<select id="tabJump" onchange="switchTab(this.value)" style="margin-left:auto;padding:3px 6px;border:1.5px solid var(--border);border-radius:5px;font-size:10px;background:var(--card);color:var(--text);max-width:120px;display:none" title="快速跳转标签页"></select>
+</div>
+<div id="panelContainer" class="panel"></div>
+</div>
+
+<!-- 卡片4：程序介绍 -->
+<div class="intro-card">
+<div class="panel-title">📖 程序介绍与使用说明</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:8px">
+<div style="background:linear-gradient(135deg,#e8f0fe,#f0f4ff);padding:12px;border-radius:8px;border:1px solid var(--border)">
+<h3 style="margin:0 0 6px;font-size:13px">🎯 程序用途</h3>
+<p style="font-size:11px;color:var(--text);line-height:1.7;margin:0">面向<b>工程机械研发工程师</b>的螺纹紧固件选型查询工具。含扭矩/预紧力计算器+螺栓长度选型器+常用速查卡。</p>
+</div>
+<div style="background:linear-gradient(135deg,#fff8e1,#fff3e0);padding:12px;border-radius:8px;border:1px solid var(--border)">
+<h3 style="margin:0 0 6px;font-size:13px">📋 使用方法</h3>
+<p style="font-size:11px;color:var(--text);line-height:1.7;margin:0">1.选择参数→点击"🔍查询"<br>2.结果卡片显示汇总数据<br>3.点击标签页查看详细数据<br>4.点击表头ⓘ查看参数说明<br>5.导出PDF/Word保存结果</p>
+</div>
+</div>
+<div class="note">⚠️ 数据基于公开标准整理，仅供设计参考。以国家标准正式出版物为准。V1.2.0 (2026.06)</div>
+<div style="margin-top:10px">
+<h3 style="font-size:13px;color:var(--primary-dark);margin-bottom:6px">📚 参考文献</h3>
+<div style="font-size:10.5px;color:var(--text2);line-height:2;padding-left:8px">
+1.《实用紧固件手册》第4版 杨国栋主编 北京机械工业出版社 2022.8<br>
+2.《汽车紧固件检测实用手册》栾俭新 黄平主编 北京机械工业出版社 2023.6<br>
+3.《标准紧固件实用手册》全国紧固件标准化技术委员会编著 北京中国标准出版社 2018.12<br>
+4.《机械设计手册》第6版 成大先主编 化学工业出版社<br>
+5. 2017年紧固件标准目录-分类-全国紧固件标准化技术委员会<br>
+6. GB/T 5780~5786 六角头螺栓系列 | GB/T 5789/16674 法兰面螺栓<br>
+7. GB/T 70.1/70.2/70.3 内六角螺钉系列 | GB/T 819 沉头螺钉<br>
+8. GB/T 196/197 普通螺纹系列 | GB/T 3098.1/2 紧固件机械性能<br>
+9. GB/T 6170~6177/6172/889 六角螺母系列(1型/2型/薄型/法兰面/锁紧) | GB/T 97.1~97.5/96.1~96.2/848 平垫圈系列<br>
+10. GB/T 5286-2001 平垫圈总方案 | GB/T 93/859/7244 弹簧垫圈 | GB/T 861/862 锁紧垫圈<br>
+11. GB/T 5277 通孔 | GB/T 16823.1 应力面积 | GB/T 1237 标记方法<br>
+12. GB/T 5267 表面处理 | GB/T 4389 扳手 | GB/T 3390.1 套筒<br>
+13. JB/ZQ 4005 扳手空间 | TB/T 3246.1~7 机车车辆螺栓连接设计准则 ≡ DIN 25201 | DIN 2510-7 套管<br>
+14. GB/T 1231-2024 钢结构用高强度大六角头螺栓连接副<br>
+15. GB/T 3098.2-2025 紧固件机械性能 螺母 | GB/T 3098.23-2020 M42~M72<br>
+16. GB/T 3098.26-2021 紧固件机械性能 平垫圈<br>
+17. GB/T 32076.1~11 预载荷高强度栓接结构连接副系列<br>
+18. GB/T 33628-2025 风能发电系统 风力发电机组高强螺纹连接副安装<br>
+19. NB/T 31082-2016 风电机组塔架用高强度螺栓 | NB/T 11100-2023 水电螺栓监测<br>
+20. GB/T 5267.1-2023 紧固件 电镀层 | GB/T 5267.2-2021 非电解锌片涂层<br>
+21. GB/T 5267.3-2008 热浸镀锌层 | GB/T 5267.4-2009 不锈钢钝化处理<br>
+22. GB/T 5267.5-2024 热扩散渗锌层 | TB/T 3246.5-2010 防腐蚀保护<br>
+23. GB/T 33628-2025 / NB/T 31082-2016 / NB/T 11100-2023 风电水电高强螺栓<br>
+24. GB/T 32076.1~11 预载荷高强度栓接结构 11部分全系列
+</div>
+</div>
+</div>
+<div class="query-card" style="margin-top:12px">
+<div class="toolbar" style="background:linear-gradient(135deg,#e8f0fe,#f0f4ff);border-radius:var(--radius) var(--radius) 0 0">
+<span style="font-weight:700;font-size:13px">🔧 预紧力/扭矩在线计算器 (GB/T 16823.1)</span>
+</div>
+<div class="panel" style="border-radius:0 0 var(--radius) var(--radius)">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11px">
+<label>螺栓规格:</label><select id="calcD" onchange="calcTorque()">
+<option value="5">M5</option><option value="6">M6</option><option value="8">M8</option><option value="10" selected>M10</option><option value="12">M12</option><option value="14">M14</option><option value="16">M16</option><option value="20">M20</option><option value="24">M24</option><option value="30">M30</option><option value="36">M36</option>
+</select>
+<label>性能等级:</label><select id="calcGrade" onchange="calcTorque()">
+<option value="4.6">4.6</option><option value="5.6">5.6</option><option value="8.8" selected>8.8</option><option value="10.9">10.9</option><option value="12.9">12.9</option>
+</select>
+<label>表面处理:</label><select id="calcSurf" onchange="calcTorque()">
+<option value="0.12">二硫化钼润滑 K=0.12</option><option value="0.14">达克罗/磷化 K=0.14</option><option value="0.19" selected>电镀锌 K=0.19</option><option value="0.22">发黑/氧化 K=0.22</option><option value="0.25">热浸镀锌 K=0.25</option>
+</select>
+<label>预紧系数:</label><select id="calcCoef" onchange="calcTorque()">
+<option value="0.6">0.6 (合金钢)</option><option value="0.7" selected>0.7 (碳钢 推荐)</option><option value="0.75">0.75 (上限)</option>
+</select>
+</div>
+<div id="calcResult" style="margin-top:8px;padding:8px 12px;background:#e8f0fe;border-radius:6px;font-size:12px;line-height:1.8;display:none"></div>
+<div class="note" style="margin-top:4px">T = K × F₀ × d | F₀ = 系数 × σs × As | 扭矩系数K因表面处理差异可达±50% 请根据实际工况确定</div>
+</div>
+</div>
+
+<div class="query-card" style="margin-top:12px">
+<div class="toolbar" style="background:linear-gradient(135deg,#e8f0fe,#f0f4ff);border-radius:var(--radius) var(--radius) 0 0">
+<span style="font-weight:700;font-size:13px">📏 螺栓长度选型器 (GB/T 5782 / GB/T 70.1)</span>
+</div>
+<div class="panel" style="border-radius:0 0 var(--radius) var(--radius)">
+<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:11px">
+<label>直径:</label><select id="lenD" onchange="calcBoltLen()">
+<option value="3">M3</option><option value="4">M4</option><option value="5">M5</option><option value="6">M6</option><option value="8">M8</option><option value="10" selected>M10</option><option value="12">M12</option><option value="16">M16</option><option value="20">M20</option><option value="24">M24</option><option value="30">M30</option>
+</select>
+<label>夹紧厚度(mm):</label><input id="lenClamp" type="number" value="25" min="1" max="500" style="width:60px" onchange="calcBoltLen()">
+<label>平垫圈:</label><select id="lenWasher" onchange="calcBoltLen()">
+<option value="0">无</option><option value="1" selected>1个</option><option value="2">2个</option>
+</select>
+<label>弹垫:</label><select id="lenSpring" onchange="calcBoltLen()">
+<option value="0" selected>无</option><option value="1">1个</option>
+</select>
+<label>螺母:</label><select id="lenNut" onchange="calcBoltLen()">
+<option value="1" selected>1个</option><option value="2">2个(对顶防松)</option>
+</select>
+</div>
+<div id="lenResult" style="margin-top:8px;padding:8px 12px;background:#e8f0fe;border-radius:6px;font-size:12px;line-height:1.8;display:none"></div>
+<div class="note" style="margin-top:4px">Lmin = 夹紧厚度 + 垫圈总厚 + 螺母总高 + 2P(露出余量) | 标准长度按5mm递增(M≤12)/10mm递增(M16~30)</div>
+</div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+// ============================================================
+// 全部数据定义
+// ============================================================
+const THREAD_COARSE=[{d:1,P:0.25,d2:0.838,d1:0.729,H:0.2165},{d:1.1,P:0.25,d2:0.938,d1:0.829,H:0.2165},{d:1.2,P:0.25,d2:1.038,d1:0.929,H:0.2165},{d:1.4,P:0.3,d2:1.205,d1:1.075,H:0.2598},{d:1.6,P:0.35,d2:1.373,d1:1.221,H:0.3031},{d:1.8,P:0.35,d2:1.573,d1:1.421,H:0.3031},{d:2,P:0.4,d2:1.740,d1:1.567,H:0.3464},{d:2.5,P:0.45,d2:2.208,d1:2.013,H:0.3897},{d:3,P:0.5,d2:2.675,d1:2.459,H:0.4330},{d:3.5,P:0.6,d2:3.110,d1:2.850,H:0.5196},{d:4,P:0.7,d2:3.545,d1:3.242,H:0.6062},{d:5,P:0.8,d2:4.480,d1:4.134,H:0.6928},{d:6,P:1,d2:5.350,d1:4.917,H:0.8660},{d:7,P:1,d2:6.350,d1:5.917,H:0.8660},{d:8,P:1.25,d2:7.188,d1:6.647,H:1.0825},{d:10,P:1.5,d2:9.026,d1:8.376,H:1.2990},{d:12,P:1.75,d2:10.863,d1:10.106,H:1.5156},{d:14,P:2,d2:12.701,d1:11.835,H:1.7321},{d:16,P:2,d2:14.701,d1:13.835,H:1.7321},{d:18,P:2.5,d2:16.376,d1:15.294,H:2.1651},{d:20,P:2.5,d2:18.376,d1:17.294,H:2.1651},{d:22,P:2.5,d2:20.376,d1:19.294,H:2.1651},{d:24,P:3,d2:22.051,d1:20.752,H:2.5981},{d:27,P:3,d2:25.051,d1:23.752,H:2.5981},{d:30,P:3.5,d2:27.727,d1:26.211,H:3.0311},{d:33,P:3.5,d2:30.727,d1:29.211,H:3.0311},{d:36,P:4,d2:33.402,d1:31.670,H:3.4641},{d:39,P:4,d2:36.402,d1:34.670,H:3.4641},{d:42,P:4.5,d2:39.077,d1:37.129,H:3.8971},{d:45,P:4.5,d2:42.077,d1:40.129,H:3.8971},{d:48,P:5,d2:44.752,d1:42.587,H:4.3301},{d:52,P:5,d2:48.752,d1:46.587,H:4.3301},{d:56,P:5.5,d2:52.428,d1:50.046,H:4.7631},{d:60,P:5.5,d2:56.428,d1:54.046,H:4.7631},{d:64,P:6,d2:60.103,d1:57.505,H:5.1962}];
+const THREAD_FINE=[{d:8,P:1,d2:7.350,d1:6.917,H:0.866},{d:10,P:1.25,d2:9.188,d1:8.647,H:1.0825},{d:10,P:1,d2:9.350,d1:8.917,H:0.866},{d:12,P:1.5,d2:11.026,d1:10.376,H:1.299},{d:12,P:1.25,d2:11.188,d1:10.647,H:1.0825},{d:14,P:1.5,d2:13.026,d1:12.376,H:1.299},{d:14,P:1.25,d2:13.188,d1:12.647,H:1.0825},{d:16,P:1.5,d2:15.026,d1:14.376,H:1.299},{d:18,P:2,d2:16.701,d1:15.835,H:1.7321},{d:18,P:1.5,d2:17.026,d1:16.376,H:1.299},{d:20,P:2,d2:18.701,d1:17.835,H:1.7321},{d:20,P:1.5,d2:19.026,d1:18.376,H:1.299},{d:22,P:2,d2:20.701,d1:19.835,H:1.7321},{d:22,P:1.5,d2:21.026,d1:20.376,H:1.299},{d:24,P:2,d2:22.701,d1:21.835,H:1.7321},{d:24,P:1.5,d2:23.026,d1:22.376,H:1.299},{d:27,P:2,d2:25.701,d1:24.835,H:1.7321},{d:27,P:1.5,d2:26.026,d1:25.376,H:1.299},{d:30,P:2,d2:28.701,d1:27.835,H:1.7321},{d:30,P:1.5,d2:29.026,d1:28.376,H:1.299},{d:33,P:2,d2:31.701,d1:30.835,H:1.7321},{d:33,P:1.5,d2:32.026,d1:31.376,H:1.299},{d:36,P:3,d2:34.051,d1:32.752,H:2.5981},{d:36,P:2,d2:34.701,d1:33.835,H:1.7321},{d:39,P:3,d2:37.051,d1:35.752,H:2.5981},{d:39,P:2,d2:37.701,d1:36.835,H:1.7321},{d:42,P:3,d2:40.051,d1:38.752,H:2.5981},{d:42,P:2,d2:40.701,d1:39.835,H:1.7321},{d:45,P:3,d2:43.051,d1:41.752,H:2.5981},{d:45,P:2,d2:43.701,d1:42.835,H:1.7321},{d:48,P:3,d2:46.051,d1:44.752,H:2.5981},{d:48,P:2,d2:46.701,d1:45.835,H:1.7321},{d:52,P:3,d2:50.051,d1:48.752,H:2.5981},{d:52,P:2,d2:50.701,d1:49.835,H:1.7321},{d:56,P:4,d2:52.402,d1:50.670,H:3.4641},{d:56,P:3,d2:54.051,d1:52.752,H:2.5981},{d:60,P:4,d2:56.402,d1:54.670,H:3.4641},{d:60,P:3,d2:58.051,d1:56.752,H:2.5981},{d:64,P:4,d2:60.402,d1:58.670,H:3.4641},{d:64,P:3,d2:62.051,d1:60.752,H:2.5981}];
+const BOLT_5782=[{d:3,P:0.5,k:2,s:5.5,eA:6.01,eB:5.88,dwA:4.84,dwB:4.72,L:'20~30'},{d:4,P:0.7,k:2.8,s:7,eA:7.66,eB:7.5,dwA:6.2,dwB:6.06,L:'25~40'},{d:5,P:0.8,k:3.5,s:8,eA:8.79,eB:8.63,dwA:7.2,dwB:7.06,L:'25~50'},{d:6,P:1,k:4,s:10,eA:11.05,eB:10.89,dwA:8.88,dwB:8.74,L:'30~60'},{d:8,P:1.25,k:5.3,s:13,eA:14.38,eB:14.2,dwA:11.63,dwB:11.47,L:'35~80'},{d:10,P:1.5,k:6.4,s:16,eA:17.77,eB:17.59,dwA:14.63,dwB:14.47,L:'40~100'},{d:12,P:1.75,k:7.5,s:18,eA:20.03,eB:19.85,dwA:16.63,dwB:16.47,L:'45~120'},{d:14,P:2,k:8.8,s:21,eA:23.36,eB:22.78,dwA:19.64,dwB:19.15,L:'50~140'},{d:16,P:2,k:10,s:24,eA:26.75,eB:26.17,dwA:22.49,dwB:22,L:'55~160'},{d:18,P:2.5,k:11.5,s:27,eA:30.14,eB:29.56,dwA:25.34,dwB:24.85,L:'60~180'},{d:20,P:2.5,k:12.5,s:30,eA:33.53,eB:32.95,dwA:28.19,dwB:27.7,L:'65~200'},{d:22,P:2.5,k:14,s:34,eA:37.72,eB:37.29,dwA:31.71,dwB:31.35,L:'70~220'},{d:24,P:3,k:15,s:36,eA:39.98,eB:39.55,dwA:33.61,dwB:33.25,L:'80~240'},{d:27,P:3,k:17,s:41,eB:45.2,dwB:38,L:'90~260'},{d:30,P:3.5,k:18.7,s:46,eB:50.85,dwB:42.75,L:'90~300'},{d:33,P:3.5,k:21,s:50,eB:55.37,dwB:46.55,L:'100~320'},{d:36,P:4,k:22.5,s:55,eB:60.79,dwB:51.11,L:'110~360'},{d:39,P:4,k:25,s:60,eB:66.44,dwB:55.86,L:'130~400'},{d:42,P:4.5,k:26,s:65,eB:71.3,dwB:59.95,L:'130~420'},{d:45,P:4.5,k:28,s:70,eB:76.95,dwB:64.7,L:'130~440'},{d:48,P:5,k:30,s:75,eB:82.6,dwB:69.45,L:'140~480'},{d:52,P:5,k:33,s:80,eB:88.25,dwB:74.2,L:'150~500'},{d:56,P:5.5,k:35,s:85,eB:93.56,dwB:78.66,L:'160~500'},{d:60,P:5.5,k:38,s:90,eB:99.21,dwB:83.41,L:'180~500'},{d:64,P:6,k:40,s:95,eB:104.86,dwB:88.16,L:'200~500'}];
+const NUT_6170=[{d:1.6,P:0.35,s:3.2,e:3.41,m:1.3,dw:2.5},{d:2,P:0.4,s:4,e:4.32,m:1.6,dw:3.1},{d:2.5,P:0.45,s:5,e:5.45,m:2,dw:4},{d:3,P:0.5,s:5.5,e:6.01,m:2.4,dw:4.5},{d:4,P:0.7,s:7,e:7.66,m:3.2,dw:5.7},{d:5,P:0.8,s:8,e:8.79,m:4.7,dw:6.9},{d:6,P:1,s:10,e:11.05,m:5.2,dw:8.7},{d:8,P:1.25,s:13,e:14.38,m:6.8,dw:11.5},{d:10,P:1.5,s:16,e:17.77,m:8.4,dw:14.5},{d:12,P:1.75,s:18,e:20.03,m:10.8,dw:16.5},{d:14,P:2,s:21,e:23.36,m:12.8,dw:19.2},{d:16,P:2,s:24,e:26.75,m:14.8,dw:22},{d:18,P:2.5,s:27,e:30.14,m:15.8,dw:24.9},{d:20,P:2.5,s:30,e:33.53,m:18,dw:27.7},{d:22,P:2.5,s:34,e:37.72,m:19.4,dw:31.4},{d:24,P:3,s:36,e:39.98,m:21.5,dw:33.3},{d:27,P:3,s:41,e:45.2,m:23.8,dw:38},{d:30,P:3.5,s:46,e:50.85,m:25.6,dw:42.8},{d:33,P:3.5,s:50,e:55.37,m:28.7,dw:46.6},{d:36,P:4,s:55,e:60.79,m:31,dw:51.1},{d:39,P:4,s:60,e:66.44,m:33.4,dw:55.9},{d:42,P:4.5,s:65,e:71.3,m:34,dw:60},{d:45,P:4.5,s:70,e:76.95,m:36,dw:64.7},{d:48,P:5,s:75,e:82.6,m:38,dw:69.5},{d:52,P:5,s:80,e:88.25,m:42,dw:74.2},{d:56,P:5.5,s:85,e:93.56,m:45,dw:78.7},{d:60,P:5.5,s:90,e:99.21,m:48,dw:83.4},{d:64,P:6,s:95,e:104.86,m:51,dw:88.2}];
+const NUT_6171=[{d:8,P:1,s:13,e:14.38,m:6.8},{d:10,P:1.25,s:16,e:17.77,m:8.4},{d:10,P:1,s:16,e:17.77,m:8.4},{d:12,P:1.5,s:18,e:20.03,m:10.8},{d:12,P:1.25,s:18,e:20.03,m:10.8},{d:14,P:1.5,s:21,e:23.36,m:12.8},{d:16,P:1.5,s:24,e:26.75,m:14.8},{d:18,P:1.5,s:27,e:30.14,m:15.8},{d:18,P:2,s:27,e:30.14,m:15.8},{d:20,P:1.5,s:30,e:33.53,m:18},{d:20,P:2,s:30,e:33.53,m:18},{d:22,P:1.5,s:34,e:37.72,m:19.4},{d:24,P:2,s:36,e:39.98,m:21.5},{d:27,P:2,s:41,e:45.2,m:23.8},{d:30,P:2,s:46,e:50.85,m:25.6},{d:33,P:2,s:50,e:55.37,m:28.7},{d:36,P:3,s:55,e:60.79,m:31},{d:39,P:3,s:60,e:66.44,m:33.4},{d:42,P:3,s:65,e:71.3,m:34},{d:45,P:3,s:70,e:76.95,m:36},{d:48,P:3,s:75,e:82.6,m:38},{d:52,P:3,s:80,e:88.25,m:42},{d:56,P:4,s:85,e:93.56,m:45},{d:60,P:4,s:90,e:99.21,m:48},{d:64,P:4,s:95,e:104.86,m:51}];
+const NUT_6175=[{d:5,P:0.8,s:8,e:8.79,m:5.1},{d:6,P:1,s:10,e:11.05,m:5.7},{d:8,P:1.25,s:13,e:14.38,m:7.5},{d:10,P:1.5,s:16,e:17.77,m:9.3},{d:12,P:1.75,s:18,e:20.03,m:12},{d:14,P:2,s:21,e:23.36,m:14.1},{d:16,P:2,s:24,e:26.75,m:16.4},{d:18,P:2.5,s:27,e:30.14,m:17.6},{d:20,P:2.5,s:30,e:33.53,m:20.3},{d:22,P:2.5,s:34,e:37.72,m:21.8},{d:24,P:3,s:36,e:39.98,m:23.9},{d:27,P:3,s:41,e:45.2,m:26.7},{d:30,P:3.5,s:46,e:50.85,m:28.6},{d:33,P:3.5,s:50,e:55.37,m:32},{d:36,P:4,s:55,e:60.79,m:34.7}];
+// GB/T 6172.1-2016 六角薄螺母 A/B级 ≡ ISO 4035
+const NUT_6172=[{d:3,P:0.5,s:5.5,e:6.01,m:1.8},{d:4,P:0.7,s:7,e:7.66,m:2.2},{d:5,P:0.8,s:8,e:8.79,m:2.7},{d:6,P:1,s:10,e:11.05,m:3.2},{d:8,P:1.25,s:13,e:14.38,m:4},{d:10,P:1.5,s:16,e:17.77,m:5},{d:12,P:1.75,s:18,e:20.03,m:6},{d:14,P:2,s:21,e:23.36,m:7},{d:16,P:2,s:24,e:26.75,m:8},{d:18,P:2.5,s:27,e:30.14,m:9},{d:20,P:2.5,s:30,e:33.53,m:10},{d:22,P:2.5,s:34,e:37.72,m:11},{d:24,P:3,s:36,e:39.98,m:12},{d:27,P:3,s:41,e:45.2,m:13.5},{d:30,P:3.5,s:46,e:50.85,m:15},{d:33,P:3.5,s:50,e:55.37,m:16.5},{d:36,P:4,s:55,e:60.79,m:18},{d:39,P:4,s:60,e:66.44,m:19.5},{d:42,P:4.5,s:65,e:71.3,m:21},{d:45,P:4.5,s:70,e:76.95,m:22.5},{d:48,P:5,s:75,e:82.6,m:24},{d:52,P:5,s:80,e:88.25,m:26},{d:56,P:5.5,s:85,e:93.56,m:28},{d:60,P:5.5,s:90,e:99.21,m:30},{d:64,P:6,s:95,e:104.86,m:32}];
+// GB/T 6177.1-2016 六角法兰面螺母 ≡ ISO 4161
+const NUT_6177=[{d:5,P:0.8,s:8,e:8.79,m:5,dc:11.8,c:1},{d:6,P:1,s:10,e:11.05,m:6,dc:14.2,c:1.1},{d:8,P:1.25,s:13,e:14.38,m:8,dc:17.9,c:1.2},{d:10,P:1.5,s:15,e:16.64,m:10,dc:21.8,c:1.5},{d:12,P:1.75,s:18,e:20.03,m:12,dc:26,c:1.8},{d:14,P:2,s:21,e:23.36,m:14,dc:29.9,c:2.1},{d:16,P:2,s:24,e:26.75,m:16,dc:34.5,c:2.4}];
+// GB/T 889.1-2015 非金属嵌件六角锁紧螺母 ≡ ISO 10511
+const NUT_889=[{d:3,P:0.5,s:5.5,e:6.01,m:4.5,h:2.8},{d:4,P:0.7,s:7,e:7.66,m:5.5,h:3.5},{d:5,P:0.8,s:8,e:8.79,m:6.5,h:4.3},{d:6,P:1,s:10,e:11.05,m:8,h:5.5},{d:8,P:1.25,s:13,e:14.38,m:10,h:6.8},{d:10,P:1.5,s:16,e:17.77,m:12,h:8},{d:12,P:1.75,s:18,e:20.03,m:14.5,h:10},{d:14,P:2,s:21,e:23.36,m:16.5,h:12},{d:16,P:2,s:24,e:26.75,m:19,h:13},{d:18,P:2.5,s:27,e:30.14,m:21,h:15},{d:20,P:2.5,s:30,e:33.53,m:23,h:16},{d:24,P:3,s:36,e:39.98,m:28,h:19},{d:30,P:3.5,s:46,e:50.85,m:34,h:24},{d:36,P:4,s:55,e:60.79,m:40,h:28}];
+// GB/T 6187.1-2016 2型全金属六角锁紧螺母 适用高温
+// GB/T 6187.1-2016 2型全金属六角法兰面锁紧螺母 (粗牙)
+const NUT_6187_FLANGE=[{d:5,P:0.8,s:8,e:8.79,m:5,dc:11.8,c:1},{d:6,P:1,s:10,e:11.05,m:6,dc:14.2,c:1.1},{d:8,P:1.25,s:13,e:14.38,m:8,dc:18,c:1.2},{d:10,P:1.5,s:15,e:16.64,m:10,dc:21.9,c:1.5},{d:12,P:1.75,s:18,e:19.85,m:12,dc:26,c:1.8},{d:14,P:2,s:21,e:23.36,m:14,dc:30,c:2.1},{d:16,P:2,s:24,e:26.75,m:16,dc:34,c:2.4},{d:20,P:2.5,s:30,e:32.95,m:20,dc:42,c:3}];
+
+const NUT_6187=[{d:5,P:0.8,s:8,e:8.79,m:6,h:3},{d:6,P:1,s:10,e:11.05,m:7.5,h:3.5},{d:8,P:1.25,s:13,e:14.38,m:9,h:4.5},{d:10,P:1.5,s:16,e:17.77,m:11,h:5.5},{d:12,P:1.75,s:18,e:20.03,m:13,h:7},{d:14,P:2,s:21,e:23.36,m:15,h:8},{d:16,P:2,s:24,e:26.75,m:17,h:9},{d:20,P:2.5,s:30,e:33.53,m:21,h:11},{d:24,P:3,s:36,e:39.98,m:25,h:13},{d:30,P:3.5,s:46,e:50.85,m:31,h:16},{d:36,P:4,s:55,e:60.79,m:37,h:18}];
+const CLEARANCE_HOLE=[{d:1.6,h12:1.7,h13:1.8,h14:2},{d:2,h12:2.2,h13:2.4,h14:2.6},{d:2.5,h12:2.7,h13:2.9,h14:3.1},{d:3,h12:3.2,h13:3.4,h14:3.6},{d:4,h12:4.3,h13:4.5,h14:4.8},{d:5,h12:5.3,h13:5.5,h14:5.8},{d:6,h12:6.4,h13:6.6,h14:7},{d:8,h12:8.4,h13:9,h14:10},{d:10,h12:10.5,h13:11,h14:12},{d:12,h12:13,h13:13.5,h14:14.5},{d:14,h12:15,h13:15.5,h14:16.5},{d:16,h12:17,h13:17.5,h14:18.5},{d:18,h12:19,h13:20,h14:21},{d:20,h12:21,h13:22,h14:24},{d:22,h12:23,h13:24,h14:26},{d:24,h12:25,h13:26,h14:28},{d:27,h12:28,h13:30,h14:32},{d:30,h12:31,h13:33,h14:35},{d:33,h12:34,h13:36,h14:38},{d:36,h12:37,h13:39,h14:42},{d:39,h12:40,h13:42,h14:45},{d:42,h12:43,h13:45,h14:48},{d:45,h12:46,h13:48,h14:52},{d:48,h12:50,h13:52,h14:56},{d:52,h12:54,h13:56,h14:62},{d:56,h12:58,h13:62,h14:66},{d:60,h12:62,h13:66,h14:70},{d:64,h12:66,h13:70,h14:74}];
+const WASHER_97=[{d:1.6,d1:1.7,d2:4,h:0.3},{d:2,d1:2.2,d2:5,h:0.3},{d:2.5,d1:2.7,d2:6,h:0.5},{d:3,d1:3.2,d2:7,h:0.5},{d:4,d1:4.3,d2:9,h:0.8},{d:5,d1:5.3,d2:10,h:1},{d:6,d1:6.4,d2:12,h:1.6},{d:8,d1:8.4,d2:16,h:1.6},{d:10,d1:10.5,d2:20,h:2},{d:12,d1:13,d2:24,h:2.5},{d:14,d1:15,d2:28,h:2.5},{d:16,d1:17,d2:30,h:3},{d:18,d1:19,d2:34,h:3},{d:20,d1:21,d2:37,h:3},{d:22,d1:23,d2:39,h:3},{d:24,d1:25,d2:44,h:4},{d:27,d1:28,d2:50,h:4},{d:30,d1:31,d2:56,h:4},{d:33,d1:34,d2:60,h:5},{d:36,d1:37,d2:66,h:5},{d:39,d1:40,d2:72,h:6},{d:42,d1:43,d2:78,h:7},{d:45,d1:46,d2:85,h:7},{d:48,d1:50,d2:92,h:8},{d:52,d1:54,d2:98,h:8},{d:56,d1:58,d2:105,h:9},{d:60,d1:62,d2:110,h:9},{d:64,d1:66,d2:115,h:9}];
+const WASHER_96=[{d:3,d1:3.2,d2:9,h:0.8},{d:4,d1:4.3,d2:12,h:1},{d:5,d1:5.3,d2:15,h:1},{d:6,d1:6.4,d2:18,h:1.6},{d:8,d1:8.4,d2:24,h:2},{d:10,d1:10.5,d2:30,h:2.5},{d:12,d1:13,d2:37,h:3},{d:14,d1:15,d2:44,h:3},{d:16,d1:17,d2:50,h:3},{d:18,d1:19,d2:56,h:4},{d:20,d1:21,d2:60,h:4},{d:22,d1:23,d2:66,h:4},{d:24,d1:25,d2:72,h:5},{d:27,d1:28,d2:80,h:5},{d:30,d1:31,d2:90,h:6},{d:33,d1:34,d2:95,h:6},{d:36,d1:37,d2:100,h:6}];
+const WASHER_848=[{d:1.6,d1:1.7,d2:3.5,h:0.3},{d:2,d1:2.2,d2:4.5,h:0.3},{d:2.5,d1:2.7,d2:5,h:0.5},{d:3,d1:3.2,d2:6,h:0.5},{d:4,d1:4.3,d2:8,h:0.5},{d:5,d1:5.3,d2:9,h:1},{d:6,d1:6.4,d2:11,h:1.6},{d:8,d1:8.4,d2:15,h:1.6},{d:10,d1:10.5,d2:18,h:1.6},{d:12,d1:13,d2:20,h:2},{d:14,d1:15,d2:24,h:2.5},{d:16,d1:17,d2:28,h:2.5},{d:18,d1:19,d2:30,h:3},{d:20,d1:21,d2:34,h:3},{d:22,d1:23,d2:37,h:3},{d:24,d1:25,d2:39,h:4},{d:27,d1:28,d2:44,h:4},{d:30,d1:31,d2:50,h:4}];
+// GB/T 96.2-2002 大垫圈 C级
+const WASHER_96_2=[{d:3,d1:3.4,d2:9,h:0.8},{d:4,d1:4.5,d2:12,h:1},{d:5,d1:5.5,d2:15,h:1},{d:6,d1:6.6,d2:18,h:1.6},{d:8,d1:9,d2:24,h:2},{d:10,d1:11,d2:30,h:2.5},{d:12,d1:13.5,d2:37,h:3},{d:14,d1:15.5,d2:44,h:3},{d:16,d1:17.5,d2:50,h:3},{d:18,d1:20,d2:56,h:4},{d:20,d1:22,d2:60,h:4},{d:22,d1:24,d2:66,h:5},{d:24,d1:26,d2:72,h:5},{d:27,d1:30,d2:85,h:6},{d:30,d1:33,d2:92,h:6},{d:33,d1:36,d2:105,h:6},{d:36,d1:39,d2:110,h:8}];
+// GB/T 97.2-2002 平垫圈 倒角型 A级 (尺寸同97.1, h从5mm起)
+const WASHER_97_2=[{d:5,d1:5.3,d2:10,h:1},{d:6,d1:6.4,d2:12,h:1.6},{d:8,d1:8.4,d2:16,h:1.6},{d:10,d1:10.5,d2:20,h:2},{d:12,d1:13,d2:24,h:2.5},{d:14,d1:15,d2:28,h:2.5},{d:16,d1:17,d2:30,h:3},{d:18,d1:19,d2:34,h:3},{d:20,d1:21,d2:37,h:3},{d:22,d1:23,d2:39,h:3},{d:24,d1:25,d2:44,h:4},{d:27,d1:28,d2:50,h:4},{d:30,d1:31,d2:56,h:4},{d:33,d1:34,d2:60,h:5},{d:36,d1:37,d2:66,h:5},{d:39,d1:40,d2:72,h:6},{d:42,d1:43,d2:78,h:7},{d:45,d1:46,d2:85,h:7},{d:48,d1:50,d2:92,h:8},{d:52,d1:54,d2:98,h:8},{d:56,d1:58,d2:105,h:9},{d:60,d1:62,d2:110,h:9},{d:64,d1:66,d2:115,h:9}];
+// GB/T 97.4-2002 N型(标准)平垫圈 用于螺钉和垫圈组合件
+const WASHER_97_4N=[{d:2,d1:2.2,d2:4.5,h:0.6},{d:2.5,d1:2.7,d2:5,h:0.6},{d:3,d1:3.2,d2:6,h:0.6},{d:3.5,d1:3.7,d2:7,h:0.8},{d:4,d1:4.3,d2:8,h:0.8},{d:5,d1:5.3,d2:9,h:1},{d:6,d1:6.4,d2:11,h:1.6},{d:8,d1:8.4,d2:15,h:1.6},{d:10,d1:10.5,d2:18,h:2},{d:12,d1:13,d2:20,h:2}];
+// GB/T 97.4-2002 L型(大)平垫圈 用于螺钉和垫圈组合件
+const WASHER_97_4L=[{d:2,d1:2.2,d2:6,h:0.6},{d:2.5,d1:2.7,d2:8,h:0.6},{d:3,d1:3.2,d2:9,h:0.8},{d:3.5,d1:3.7,d2:11,h:0.8},{d:4,d1:4.3,d2:12,h:1},{d:5,d1:5.3,d2:15,h:1},{d:6,d1:6.4,d2:18,h:1.6},{d:8,d1:8.4,d2:24,h:2},{d:10,d1:10.5,d2:30,h:2.5},{d:12,d1:13,d2:37,h:3}];
+// GB/T 97.5-2002 平垫圈 用于自攻螺钉和垫圈组合件 N型/L型
+const WASHER_97_5N=[{d:2.2,d1:2.4,d2:5,h:0.6},{d:2.9,d1:3.1,d2:7,h:0.8},{d:3.5,d1:3.7,d2:8,h:0.8},{d:4.2,d1:4.5,d2:9,h:1},{d:4.8,d1:5.1,d2:10,h:1},{d:5.5,d1:5.8,d2:12,h:1.6},{d:6.3,d1:6.7,d2:14,h:1.6}];
+const WASHER_97_5L=[{d:2.2,d1:2.4,d2:7,h:0.6},{d:2.9,d1:3.1,d2:9,h:0.8},{d:3.5,d1:3.7,d2:11,h:0.8},{d:4.2,d1:4.5,d2:12,h:1},{d:4.8,d1:5.1,d2:15,h:1},{d:5.5,d1:5.8,d2:18,h:1.6},{d:6.3,d1:6.7,d2:20,h:1.6}];
+// GB/T 97.3-2000 销轴用平垫圈
+const WASHER_97_3=[{d:3,d1:3,d2:6,h:0.8},{d:4,d1:4,d2:8,h:0.8},{d:5,d1:5,d2:10,h:1},{d:6,d1:6,d2:12,h:1.6},{d:8,d1:8,d2:15,h:2},{d:10,d1:10,d2:18,h:2.5},{d:12,d1:12,d2:20,h:3},{d:14,d1:14,d2:22,h:3},{d:16,d1:16,d2:24,h:3},{d:18,d1:18,d2:28,h:4},{d:20,d1:20,d2:30,h:4},{d:22,d1:22,d2:34,h:4},{d:24,d1:24,d2:37,h:4},{d:27,d1:27,d2:39,h:5},{d:30,d1:30,d2:44,h:5},{d:33,d1:33,d2:47,h:5},{d:36,d1:36,d2:50,h:6},{d:40,d1:40,d2:56,h:6},{d:45,d1:45,d2:60,h:6},{d:50,d1:50,d2:66,h:8},{d:55,d1:55,d2:72,h:8},{d:60,d1:60,d2:78,h:10},{d:70,d1:70,d2:92,h:10},{d:80,d1:80,d2:98,h:12},{d:90,d1:90,d2:110,h:12},{d:100,d1:100,d2:120,h:12}];
+// GB/T 5286-2001 平垫圈总方案 优选尺寸对照表
+const WASHER_5286=[{d:1.6,d1_s:1.7,d2_s:4,h_s:0.3,d1_n:1.7,d2_n:4,h_n:0.3,d1_l:1.8,d2_l:5,h_l:0.3},{d:2,d1_s:2.2,d2_s:4.5,h_s:0.3,d1_n:2.2,d2_n:5,h_n:0.3,d1_l:2.4,d2_l:6,h_l:0.3},{d:2.5,d1_s:2.7,d2_s:5,h_s:0.5,d1_n:2.7,d2_n:6,h_n:0.5,d1_l:2.9,d2_l:8,h_l:0.5},{d:3,d1_s:3.2,d2_s:6,h_s:0.5,d1_n:3.2,d2_n:7,h_n:0.5,d1_l:3.4,d2_l:9,h_l:0.8},{d:3.5,d1_s:3.7,d2_s:7,h_s:0.5,d1_n:3.7,d2_n:8,h_n:0.5,d1_l:3.9,d2_l:11,h_l:0.8},{d:4,d1_s:4.3,d2_s:8,h_s:0.5,d1_n:4.3,d2_n:9,h_n:0.8,d1_l:4.5,d2_l:12,h_l:1},{d:5,d1_s:5.3,d2_s:9,h_s:1,d1_n:5.3,d2_n:10,h_n:1,d1_l:5.5,d2_l:15,h_l:1},{d:6,d1_s:6.4,d2_s:11,h_s:1.6,d1_n:6.4,d2_n:12,h_n:1.6,d1_l:6.6,d2_l:18,h_l:1.6},{d:8,d1_s:8.4,d2_s:15,h_s:1.6,d1_n:8.4,d2_n:16,h_n:1.6,d1_l:9,d2_l:24,h_l:2},{d:10,d1_s:10.5,d2_s:18,h_s:1.6,d1_n:10.5,d2_n:20,h_n:2,d1_l:11,d2_l:30,h_l:2.5},{d:12,d1_s:13,d2_s:20,h_s:2,d1_n:13,d2_n:24,h_n:2.5,d1_l:13.5,d2_l:37,h_l:3},{d:14,d1_s:15,d2_s:24,h_s:2.5,d1_n:15,d2_n:28,h_n:2.5,d1_l:15.5,d2_l:44,h_l:3},{d:16,d1_s:17,d2_s:28,h_s:2.5,d1_n:17,d2_n:30,h_n:3,d1_l:17.5,d2_l:50,h_l:3},{d:18,d1_s:19,d2_s:30,h_s:3,d1_n:19,d2_n:34,h_n:3,d1_l:20,d2_l:56,h_l:4},{d:20,d1_s:21,d2_s:34,h_s:3,d1_n:21,d2_n:37,h_n:3,d1_l:22,d2_l:60,h_l:4},{d:22,d1_s:23,d2_s:37,h_s:3,d1_n:23,d2_n:39,h_n:3,d1_l:24,d2_l:66,h_l:5},{d:24,d1_s:25,d2_s:39,h_s:4,d1_n:25,d2_n:44,h_n:4,d1_l:26,d2_l:72,h_l:5},{d:27,d1_s:28,d2_s:44,h_s:4,d1_n:28,d2_n:50,h_n:4,d1_l:30,d2_l:85,h_l:6},{d:30,d1_s:31,d2_s:50,h_s:4,d1_n:31,d2_n:56,h_n:4,d1_l:33,d2_l:92,h_l:6},{d:33,d1_s:34,d2_s:56,h_s:5,d1_n:34,d2_n:60,h_n:5,d1_l:36,d2_l:105,h_l:6},{d:36,d1_s:37,d2_s:60,h_s:5,d1_n:37,d2_n:66,h_n:5,d1_l:39,d2_l:110,h_l:8},{d:39,d1_n:40,d2_n:72,h_n:6},{d:42,d1_n:43,d2_n:78,h_n:7},{d:45,d1_n:46,d2_n:85,h_n:7},{d:48,d1_n:50,d2_n:92,h_n:8},{d:52,d1_n:54,d2_n:98,h_n:8},{d:56,d1_n:58,d2_n:105,h_n:9},{d:60,d1_n:62,d2_n:110,h_n:9},{d:64,d1_n:66,d2_n:115,h_n:9}];
+const SLEEVE=[{d:12,DbN:13,DbS:12.5,Dw:20},{d:14,DbN:15,DbS:14.5,Dw:22},{d:16,DbN:17,DbS:16.5,Dw:25},{d:18,DbN:19,DbS:18.5,Dw:28},{d:20,DbN:21,DbS:20.5,Dw:30},{d:22,DbN:23,DbS:22.5,Dw:34},{d:24,DbN:25,DbS:24.5,Dw:36},{d:27,DbN:28,DbS:27.5,Dw:40},{d:30,DbN:31,DbS:30.5,Dw:45},{d:33,DbN:34,DbS:33.5,Dw:48},{d:36,DbN:37,DbS:36.5,Dw:52},{d:39,DbN:40,DbS:39.5,Dw:56},{d:42,DbN:43,DbS:42.5,Dw:60},{d:45,DbN:46,DbS:45.5,Dw:65},{d:48,DbN:50,DbS:48.5,Dw:70},{d:52,DbN:54,DbS:52.5,Dw:75},{d:56,DbN:58,DbS:56.5,Dw:80},{d:60,DbN:62,DbS:60.5,Dw:85},{d:64,DbN:66,DbS:64.5,Dw:90}];
+const STRESS_AREA=[{d:3,P:0.5,As:5.03,Ab1:12.2},{d:4,P:0.7,As:8.78,Ab1:20.5},{d:5,P:0.8,As:14.2,Ab1:29.8},{d:6,P:1,As:20.1,Ab1:44.3},{d:7,P:1,As:28.9,Ab1:55.6},{d:8,P:1.25,As:36.6,Ab1:68.2},{d:10,P:1.5,As:58,Ab1:107},{d:12,P:1.75,As:84.3,Ab1:152},{d:14,P:2,As:115,Ab1:208},{d:16,P:2,As:157,Ab1:274},{d:18,P:2.5,As:192,Ab1:346},{d:20,P:2.5,As:245,Ab1:417},{d:22,P:2.5,As:303,Ab1:510},{d:24,P:3,As:353,Ab1:586},{d:27,P:3,As:459,Ab1:765},{d:30,P:3.5,As:561,Ab1:938},{d:33,P:3.5,As:694,Ab1:1145},{d:36,P:4,As:817,Ab1:1353},{d:39,P:4,As:976,Ab1:1598},{d:42,P:4.5,As:1120,Ab1:1875},{d:45,P:4.5,As:1310,Ab1:2150},{d:48,P:5,As:1470,Ab1:2455},{d:52,P:5,As:1760,Ab1:2870},{d:56,P:5.5,As:2030,Ab1:3320},{d:60,P:5.5,As:2360,Ab1:3820},{d:64,P:6,As:2680,Ab1:4310}];
+const ENGAGE_LEN=[{d:1,P:0.25,S:0.6,N1:0.6,N2:1.7,L:1.7},{d:1.2,P:0.25,S:0.6,N1:0.6,N2:1.7,L:1.7},{d:1.4,P:0.3,S:0.8,N1:0.8,N2:2.2,L:2.2},{d:1.6,P:0.35,S:1,N1:1,N2:2.8,L:2.8},{d:2,P:0.4,S:1.1,N1:1.1,N2:3,L:3},{d:2.5,P:0.45,S:1.3,N1:1.3,N2:3.8,L:3.8},{d:3,P:0.5,S:1.5,N1:1.5,N2:4.5,L:4.5},{d:3.5,P:0.6,S:1.7,N1:1.7,N2:5,L:5},{d:4,P:0.7,S:2,N1:2,N2:5.5,L:5.5},{d:5,P:0.8,S:2.5,N1:2.5,N2:6.5,L:6.5},{d:6,P:1,S:3,N1:3,N2:8.5,L:8.5},{d:7,P:1,S:3,N1:3,N2:9,L:9},{d:8,P:1.25,S:4,N1:4,N2:12,L:12},{d:10,P:1.5,S:5,N1:5,N2:15,L:15},{d:12,P:1.75,S:6,N1:6,N2:18,L:18},{d:14,P:2,S:8,N1:8,N2:24,L:24},{d:16,P:2,S:8,N1:8,N2:24,L:24},{d:18,P:2.5,S:10,N1:10,N2:30,L:30},{d:20,P:2.5,S:10,N1:10,N2:30,L:30},{d:22,P:2.5,S:11,N1:11,N2:32,L:32},{d:24,P:3,S:12,N1:12,N2:36,L:36},{d:27,P:3,S:12,N1:12,N2:36,L:36},{d:30,P:3.5,S:15,N1:15,N2:45,L:45},{d:33,P:3.5,S:15,N1:15,N2:45,L:45},{d:36,P:4,S:18,N1:18,N2:53,L:53},{d:39,P:4,S:18,N1:18,N2:53,L:53},{d:42,P:4.5,S:21,N1:21,N2:63,L:63},{d:45,P:4.5,S:21,N1:21,N2:63,L:63},{d:48,P:5,S:24,N1:24,N2:71,L:71},{d:52,P:5,S:24,N1:24,N2:71,L:71},{d:56,P:5.5,S:26,N1:26,N2:80,L:80},{d:60,P:5.5,S:26,N1:26,N2:80,L:80},{d:64,P:6,S:28,N1:28,N2:85,L:85}];
+const WRENCH_SPACE=[{d:6,s:10,A:18,A1:15,E:8,M:16,L:60,L1:50,R:12},{d:8,s:13,A:22,A1:18,E:10,M:18,L:70,L1:55,R:15},{d:10,s:16,A:26,A1:22,E:12,M:22,L:80,L1:65,R:18},{d:12,s:18,A:30,A1:24,E:14,M:24,L:90,L1:75,R:22},{d:14,s:21,A:34,A1:26,E:16,M:26,L:100,L1:85,R:25},{d:16,s:24,A:38,A1:30,E:18,M:30,L:110,L1:95,R:28},{d:18,s:27,A:42,A1:34,E:20,M:34,L:120,L1:105,R:32},{d:20,s:30,A:46,A1:36,E:22,M:36,L:130,L1:115,R:35},{d:22,s:34,A:50,A1:40,E:24,M:40,L:140,L1:125,R:38},{d:24,s:36,A:56,A1:42,E:28,M:44,L:150,L1:135,R:42},{d:27,s:41,A:62,A1:48,E:30,M:50,L:170,L1:150,R:48},{d:30,s:46,A:70,A1:52,E:34,M:56,L:190,L1:165,R:55},{d:33,s:50,A:76,A1:58,E:38,M:62,L:210,L1:185,R:62},{d:36,s:55,A:82,A1:64,E:40,M:68,L:230,L1:200,R:68},{d:39,s:60,A:90,A1:70,E:44,M:74,L:250,L1:220,R:75},{d:42,s:65,A:96,A1:76,E:48,M:80,L:270,L1:240,R:82},{d:45,s:70,A:104,A1:82,E:52,M:86,L:290,L1:260,R:90},{d:48,s:75,A:112,A1:88,E:56,M:92,L:310,L1:280,R:98}];
+const TAPPING_DEPTH=[{d:3,P:0.5,h_steel:5,h_cast:6,h_alum:7.5,H_steel:9,H_cast:10,H_alum:12,H1_steel:11,H1_cast:12,H1_alum:14,H2_steel:13,H2_cast:14,H2_alum:16},{d:4,P:0.7,h_steel:6.5,h_cast:8,h_alum:10,H_steel:11,H_cast:13,H_alum:16,H1_steel:14,H1_cast:16,H1_alum:19,H2_steel:17,H2_cast:19,H2_alum:22},{d:5,P:0.8,h_steel:8,h_cast:10,h_alum:12.5,H_steel:13,H_cast:15,H_alum:19,H1_steel:17,H1_cast:19,H1_alum:23,H2_steel:20,H2_cast:22,H2_alum:26},{d:6,P:1,h_steel:9,h_cast:12,h_alum:15,H_steel:15,H_cast:18,H_alum:22,H1_steel:19,H1_cast:23,H1_alum:27,H2_steel:23,H2_cast:27,H2_alum:31},{d:8,P:1.25,h_steel:12,h_cast:15,h_alum:19,H_steel:20,H_cast:24,H_alum:28,H1_steel:24,H1_cast:28,H1_alum:33,H2_steel:30,H2_cast:34,H2_alum:39},{d:10,P:1.5,h_steel:14,h_cast:18,h_alum:23,H_steel:24,H_cast:28,H_alum:34,H1_steel:29,H1_cast:33,H1_alum:40,H2_steel:36,H2_cast:40,H2_alum:47},{d:12,P:1.75,h_steel:17,h_cast:22,h_alum:27,H_steel:28,H_cast:34,H_alum:40,H1_steel:34,H1_cast:40,H1_alum:47,H2_steel:42,H2_cast:48,H2_alum:55},{d:14,P:2,h_steel:19,h_cast:25,h_alum:31,H_steel:32,H_cast:38,H_alum:46,H1_steel:39,H1_cast:45,H1_alum:54,H2_steel:49,H2_cast:55,H2_alum:64},{d:16,P:2,h_steel:22,h_cast:28,h_alum:35,H_steel:36,H_cast:42,H_alum:50,H1_steel:44,H1_cast:50,H1_alum:59,H2_steel:55,H2_cast:61,H2_alum:70},{d:18,P:2.5,h_steel:25,h_cast:32,h_alum:40,H_steel:40,H_cast:48,H_alum:58,H1_steel:48,H1_cast:57,H1_alum:68,H2_steel:61,H2_cast:70,H2_alum:81},{d:20,P:2.5,h_steel:28,h_cast:36,h_alum:44,H_steel:45,H_cast:53,H_alum:63,H1_steel:53,H1_cast:62,H1_alum:73,H2_steel:67,H2_cast:76,H2_alum:87},{d:22,P:2.5,h_steel:30,h_cast:39,h_alum:48,H_steel:48,H_cast:57,H_alum:68,H1_steel:57,H1_cast:67,H1_alum:79,H2_steel:72,H2_cast:82,H2_alum:94},{d:24,P:3,h_steel:33,h_cast:42,h_alum:52,H_steel:52,H_cast:62,H_alum:74,H1_steel:62,H1_cast:73,H1_alum:86,H2_steel:79,H2_cast:90,H2_alum:103},{d:27,P:3,h_steel:37,h_cast:48,h_alum:59,H_steel:59,H_cast:70,H_alum:82,H1_steel:70,H1_cast:82,H1_alum:96,H2_steel:89,H2_cast:101,H2_alum:115},{d:30,P:3.5,h_steel:41,h_cast:53,h_alum:65,H_steel:66,H_cast:78,H_alum:92,H1_steel:79,H1_cast:92,H1_alum:107,H2_steel:100,H2_cast:113,H2_alum:128},{d:33,P:3.5,h_steel:45,h_cast:58,h_alum:71,H_steel:72,H_cast:86,H_alum:100,H1_steel:86,H1_cast:101,H1_alum:117,H2_steel:109,H2_cast:124,H2_alum:140},{d:36,P:4,h_steel:49,h_cast:63,h_alum:78,H_steel:78,H_cast:94,H_alum:110,H1_steel:94,H1_cast:111,H1_alum:128,H2_steel:119,H2_cast:136,H2_alum:153},{d:39,P:4,h_steel:53,h_cast:68,h_alum:84,H_steel:85,H_cast:102,H_alum:118,H1_steel:102,H1_cast:120,H1_alum:138,H2_steel:129,H2_cast:147,H2_alum:165},{d:42,P:4.5,h_steel:57,h_cast:74,h_alum:90,H_steel:92,H_cast:110,H_alum:128,H1_steel:111,H1_cast:130,H1_alum:150,H2_steel:140,H2_cast:159,H2_alum:179},{d:45,P:4.5,h_steel:61,h_cast:79,h_alum:96,H_steel:98,H_cast:118,H_alum:136,H1_steel:118,H1_cast:139,H1_alum:159,H2_steel:149,H2_cast:170,H2_alum:190}];
+const BOSS_DIM=[{d:3,dh:3.4,D0:8,h1:2,D2:9,h2:3.5},{d:4,dh:4.5,D0:10,h1:2.5,D2:11,h2:4.5},{d:5,dh:5.5,D0:12,h1:3,D2:13,h2:5},{d:6,dh:6.6,D0:14,h1:3.5,D2:15,h2:6},{d:8,dh:9,D0:18,h1:5,D2:20,h2:8},{d:10,dh:11,D0:22,h1:6,D2:24,h2:10},{d:12,dh:13.5,D0:26,h1:7,D2:28,h2:11},{d:14,dh:15.5,D0:30,h1:8,D2:33,h2:13},{d:16,dh:17.5,D0:34,h1:9,D2:36,h2:15},{d:18,dh:20,D0:38,h1:10,D2:40,h2:17},{d:20,dh:22,D0:42,h1:11,D2:45,h2:19},{d:22,dh:24,D0:46,h1:12,D2:49,h2:20},{d:24,dh:26,D0:50,h1:13,D2:54,h2:22},{d:27,dh:30,D0:56,h1:15,D2:60,h2:25},{d:30,dh:33,D0:62,h1:17,D2:66,h2:27},{d:33,dh:36,D0:68,h1:18,D2:73,h2:30},{d:36,dh:39,D0:74,h1:20,D2:79,h2:32},{d:39,dh:42,D0:80,h1:22,D2:85,h2:35},{d:42,dh:45,D0:86,h1:24,D2:92,h2:38},{d:45,dh:48,D0:92,h1:26,D2:99,h2:40},{d:48,dh:52,D0:100,h1:28,D2:107,h2:43}];
+const COUNTERBORE=[{d:6,D2:13,h2:4.5,r:0.5},{d:8,D2:18,h2:6,r:0.5},{d:10,D2:22,h2:7,r:1},{d:12,D2:26,h2:8.5,r:1},{d:14,D2:30,h2:10,r:1},{d:16,D2:34,h2:11.5,r:1},{d:18,D2:38,h2:13,r:1.5},{d:20,D2:42,h2:14.5,r:1.5},{d:22,D2:46,h2:16,r:1.5},{d:24,D2:50,h2:17.5,r:1.5},{d:27,D2:56,h2:20,r:2},{d:30,D2:62,h2:22,r:2},{d:33,D2:68,h2:24,r:2},{d:36,D2:74,h2:26,r:2},{d:39,D2:80,h2:28,r:2},{d:42,D2:86,h2:30,r:2.5},{d:45,D2:92,h2:32,r:2.5},{d:48,D2:98,h2:34,r:2.5}];
+const WRENCH_HEAD=[{s:3.2,bolt:'M1.6',b1_open:13.7,b1_box:11.8,b1_combo:13.7,b2:6.8},{s:4,bolt:'M2',b1_open:15.4,b1_box:13.2,b1_combo:15.4,b2:8},{s:5,bolt:'M2.5/M3',b1_open:17.5,b1_box:15,b1_combo:17.5,b2:9.5},{s:5.5,bolt:'M3',b1_open:18.6,b1_box:15.9,b1_combo:18.6,b2:10.3},{s:6,bolt:'M3.5',b1_open:19.6,b1_box:16.8,b1_combo:19.6,b2:11},{s:7,bolt:'M4',b1_open:21.7,b1_box:18.6,b1_combo:21.7,b2:12.5},{s:8,bolt:'M5',b1_open:23.8,b1_box:20.4,b1_combo:23.8,b2:14},{s:10,bolt:'M6',b1_open:28,b1_box:24,b1_combo:28,b2:17},{s:12,bolt:'M8',b1_open:32.2,b1_box:27.6,b1_combo:32.2,b2:20},{s:13,bolt:'M8',b1_open:34.3,b1_box:29.4,b1_combo:34.3,b2:21.5},{s:14,bolt:'M10',b1_open:36.4,b1_box:31.2,b1_combo:36.4,b2:23},{s:16,bolt:'M10',b1_open:40.6,b1_box:34.8,b1_combo:40.6,b2:26},{s:17,bolt:'M12',b1_open:42.7,b1_box:36.6,b1_combo:42.7,b2:27.5},{s:18,bolt:'M12',b1_open:44.8,b1_box:38.4,b1_combo:44.8,b2:29},{s:19,bolt:'M12',b1_open:46.9,b1_box:40.2,b1_combo:46.9,b2:30.5},{s:21,bolt:'M14',b1_open:51.1,b1_box:43.8,b1_combo:51.1,b2:33.5},{s:22,bolt:'M14',b1_open:53.2,b1_box:45.6,b1_combo:53.2,b2:35},{s:24,bolt:'M16',b1_open:57.4,b1_box:49.2,b1_combo:57.4,b2:38},{s:27,bolt:'M18',b1_open:63.7,b1_box:54.6,b1_combo:63.7,b2:42.5},{s:30,bolt:'M20',b1_open:70,b1_box:60,b1_combo:70,b2:47},{s:32,bolt:'M20',b1_open:74.2,b1_box:63.6,b1_combo:74.2,b2:50},{s:34,bolt:'M22',b1_open:78.4,b1_box:67.2,b1_combo:78.4,b2:53},{s:36,bolt:'M24',b1_open:82.6,b1_box:70.8,b1_combo:82.6,b2:56},{s:41,bolt:'M27',b1_open:93.1,b1_box:79.8,b1_combo:93.1,b2:63.5},{s:46,bolt:'M30',b1_open:103.6,b1_box:88.8,b1_combo:103.6,b2:71},{s:50,bolt:'M33',b1_open:112,b1_box:96,b1_combo:112,b2:77},{s:55,bolt:'M36',b1_open:122.5,b1_box:105,b1_combo:122.5,b2:84.5},{s:60,bolt:'M39',b1_open:133,b1_box:114,b1_combo:133,b2:92},{s:65,bolt:'M42',b1_open:143.5,b1_box:123,b1_combo:143.5,b2:99.5},{s:70,bolt:'M45',b1_open:154,b1_box:132,b1_combo:154,b2:107},{s:75,bolt:'M48',b1_open:164.5,b1_box:141,b1_combo:164.5,b2:114.5}];
+const SOCKET_63=[{s:3.2,d1:8,d2:5,LA:18,LB:6,boltD:'—'},{s:4,d1:9,d2:6,LA:20,LB:7,boltD:'—'},{s:5,d1:10,d2:7,LA:22,LB:8,boltD:'—'},{s:5.5,d1:10.5,d2:7,LA:22,LB:8,boltD:'M3'},{s:6,d1:11,d2:8,LA:22,LB:9,boltD:'—'},{s:7,d1:12,d2:9,LA:22,LB:10,boltD:'M4'},{s:8,d1:13,d2:10,LA:22,LB:11,boltD:'M5'},{s:9,d1:14.5,d2:11,LA:22,LB:12,boltD:'—'},{s:10,d1:15.5,d2:12,LA:22,LB:13,boltD:'M6'},{s:11,d1:17,d2:13,LA:22,LB:14,boltD:'—'},{s:12,d1:18,d2:14,LA:22,LB:15,boltD:'—'},{s:13,d1:20,d2:15,LA:25,LB:16,boltD:'M8'},{s:14,d1:21,d2:16,LA:28,LB:17,boltD:'—'}];
+const SOCKET_10=[{s:7,d1:13.5,d2:9,LA:25,LB:12,boltD:'M4'},{s:8,d1:14.5,d2:10,LA:25,LB:12,boltD:'M5'},{s:9,d1:16,d2:11,LA:25,LB:12,boltD:'—'},{s:10,d1:17,d2:12,LA:25,LB:12,boltD:'M6'},{s:11,d1:18.5,d2:13,LA:25,LB:13,boltD:'—'},{s:12,d1:19.5,d2:14,LA:28,LB:14,boltD:'—'},{s:13,d1:21.5,d2:15,LA:28,LB:15,boltD:'M8'},{s:14,d1:22.5,d2:16,LA:30,LB:16,boltD:'—'},{s:15,d1:24,d2:17,LA:30,LB:17,boltD:'—'},{s:16,d1:25.5,d2:18,LA:32,LB:18,boltD:'M10'},{s:17,d1:27,d2:19,LA:32,LB:19,boltD:'—'},{s:18,d1:28.5,d2:20,LA:34,LB:20,boltD:'M12'},{s:19,d1:30,d2:21,LA:34,LB:21,boltD:'—'},{s:21,d1:32.5,d2:23,LA:36,LB:23,boltD:'M14'},{s:22,d1:34,d2:24,LA:38,LB:24,boltD:'—'},{s:24,d1:37,d2:26,LA:40,LB:26,boltD:'M16'}];
+const SOCKET_125=[{s:8,d1:16,d2:12,LA:30,LB:14,boltD:'M5'},{s:10,d1:18,d2:14,LA:32,LB:15,boltD:'M6'},{s:11,d1:19.5,d2:15,LA:32,LB:16,boltD:'—'},{s:12,d1:21,d2:16,LA:34,LB:17,boltD:'—'},{s:13,d1:22.5,d2:17,LA:34,LB:18,boltD:'M8'},{s:14,d1:24,d2:18,LA:36,LB:19,boltD:'—'},{s:15,d1:25.5,d2:19,LA:36,LB:20,boltD:'—'},{s:16,d1:27,d2:20,LA:38,LB:21,boltD:'M10'},{s:17,d1:28.5,d2:21,LA:38,LB:22,boltD:'—'},{s:18,d1:30,d2:22,LA:40,LB:23,boltD:'M12'},{s:19,d1:31.5,d2:23,LA:40,LB:24,boltD:'—'},{s:21,d1:34,d2:26,LA:42,LB:26,boltD:'M14'},{s:22,d1:36,d2:27,LA:44,LB:27,boltD:'—'},{s:24,d1:38,d2:30,LA:46,LB:30,boltD:'M16'},{s:27,d1:42.5,d2:34,LA:50,LB:34,boltD:'M18'},{s:30,d1:47,d2:38,LA:55,LB:38,boltD:'M20'},{s:32,d1:50,d2:40,LA:58,LB:40,boltD:'—'},{s:34,d1:53,d2:42,LA:60,LB:42,boltD:'M22'}];
+const SOCKET_20=[{s:19,d1:30,d2:28,LA:45,LB:22,boltD:'—'},{s:21,d1:33,d2:30,LA:45,LB:25,boltD:'M14'},{s:22,d1:35,d2:32,LA:48,LB:26,boltD:'—'},{s:24,d1:38,d2:34,LA:50,LB:28,boltD:'M16'},{s:27,d1:42,d2:38,LA:55,LB:32,boltD:'M18'},{s:30,d1:46,d2:42,LA:60,LB:36,boltD:'M20'},{s:32,d1:50,d2:44,LA:62,LB:38,boltD:'—'},{s:34,d1:53,d2:46,LA:65,LB:40,boltD:'M22'},{s:36,d1:55,d2:48,LA:68,LB:42,boltD:'M24'},{s:41,d1:62,d2:54,LA:75,LB:48,boltD:'M27'},{s:46,d1:68,d2:60,LA:82,LB:54,boltD:'M30'},{s:50,d1:74,d2:65,LA:88,LB:58,boltD:'M33'},{s:55,d1:80,d2:70,LA:95,LB:64,boltD:'M36'},{s:60,d1:86,d2:75,LA:100,LB:70,boltD:'M39'}];
+const SOCKET_25=[{s:27,d1:45,d2:38,LA:58,LB:32,boltD:'M18'},{s:30,d1:48,d2:42,LA:62,LB:36,boltD:'M20'},{s:32,d1:52,d2:44,LA:65,LB:38,boltD:'—'},{s:34,d1:55,d2:46,LA:68,LB:40,boltD:'M22'},{s:36,d1:58,d2:48,LA:70,LB:42,boltD:'M24'},{s:41,d1:64,d2:54,LA:78,LB:48,boltD:'M27'},{s:46,d1:70,d2:60,LA:85,LB:54,boltD:'M30'},{s:50,d1:76,d2:65,LA:90,LB:58,boltD:'M33'},{s:55,d1:82,d2:70,LA:98,LB:64,boltD:'M36'},{s:60,d1:88,d2:75,LA:105,LB:70,boltD:'M39'}];
+const HEX_SOCKET_SCREW=[{d:3,P:0.5,dk:5.5,k:3,s:2.5,t:1.3,L:'6~12'},{d:4,P:0.7,dk:7,k:4,s:3,t:2,L:'8~16'},{d:5,P:0.8,dk:8.5,k:5,s:4,t:2.5,L:'10~30'},{d:6,P:1,dk:10,k:6,s:5,t:3,L:'12~40'},{d:8,P:1.25,dk:13,k:8,s:6,t:4,L:'16~50'},{d:10,P:1.5,dk:16,k:10,s:8,t:5,L:'20~60'},{d:12,P:1.75,dk:18,k:12,s:10,t:6,L:'25~80'},{d:14,P:2,dk:21,k:14,s:12,t:7,L:'30~90'},{d:16,P:2,dk:24,k:16,s:14,t:8,L:'30~100'},{d:20,P:2.5,dk:30,k:20,s:17,t:10,L:'40~120'},{d:24,P:3,dk:36,k:24,s:19,t:12,L:'50~160'},{d:30,P:3.5,dk:45,k:30,s:22,t:15,L:'60~200'},{d:36,P:4,dk:54,k:36,s:27,t:18,L:'70~200'}];
+const HEX_SOCKET_FLAT=[{d:3,P:0.5,dk:5.7,k:1.65,s:2,t:1.04,L:'6~12'},{d:4,P:0.7,dk:7.6,k:2.2,s:2.5,t:1.3,L:'8~16'},{d:5,P:0.8,dk:9.5,k:2.75,s:3,t:1.56,L:'10~30'},{d:6,P:1,dk:12,k:3.3,s:4,t:2.08,L:'12~40'},{d:8,P:1.25,dk:15,k:4.4,s:5,t:2.6,L:'16~50'},{d:10,P:1.5,dk:18,k:5.5,s:6,t:3.12,L:'20~60'},{d:12,P:1.75,dk:22,k:6.6,s:8,t:4.16,L:'25~80'},{d:16,P:2,dk:28,k:8.8,s:10,t:5.2,L:'30~100'}];
+const CSK_819=[{d:1.6,P:0.35,dk:3.6,k:1,L:'3~16'},{d:2,P:0.4,dk:4.4,k:1.2,L:'3~20'},{d:2.5,P:0.45,dk:5.5,k:1.5,L:'3~25'},{d:3,P:0.5,dk:6.3,k:1.65,L:'4~30'},{d:4,P:0.7,dk:9.4,k:2.7,L:'5~40'},{d:5,P:0.8,dk:10.4,k:2.7,L:'6~50'},{d:6,P:1,dk:12.6,k:3.3,L:'8~60'},{d:8,P:1.25,dk:17.3,k:4.65,L:'10~80'},{d:10,P:1.5,dk:20,k:5,L:'12~100'}];
+// GB/T 70.3-2008 内六角沉头螺钉
+const CSK_70_3=[{d:3,P:0.5,dk:6.72,k:1.86,s:2,t:1.3,L:'8~30'},{d:4,P:0.7,dk:8.96,k:2.48,s:2.5,t:1.5,L:'10~40'},{d:5,P:0.8,dk:11.2,k:3.1,s:3,t:2,L:'12~50'},{d:6,P:1,dk:13.44,k:3.72,s:4,t:2.5,L:'16~60'},{d:8,P:1.25,dk:17.92,k:4.96,s:5,t:3.2,L:'20~80'},{d:10,P:1.5,dk:22.4,k:6.2,s:6,t:4,L:'25~100'},{d:12,P:1.75,dk:26.88,k:7.44,s:8,t:4.8,L:'30~120'},{d:16,P:2,dk:33.6,k:8.8,s:10,t:6.4,L:'35~160'},{d:20,P:2.5,dk:40.32,k:10.16,s:12,t:8,L:'40~200'}];
+const SP_WASHER=[{d:2,d1:2.1,s:0.5,b:0.5,h:1},{d:2.5,d1:2.6,s:0.6,b:0.6,h:1.2},{d:3,d1:3.1,s:0.8,b:0.8,h:1.6},{d:4,d1:4.1,s:1.1,b:1.1,h:2.2},{d:5,d1:5.1,s:1.3,b:1.3,h:2.6},{d:6,d1:6.1,s:1.6,b:1.6,h:3.2},{d:8,d1:8.1,s:2.1,b:2.1,h:4.2},{d:10,d1:10.2,s:2.6,b:2.6,h:5.2},{d:12,d1:12.2,s:3.1,b:3.1,h:6.2},{d:14,d1:14.2,s:3.6,b:3.6,h:7.2},{d:16,d1:16.2,s:4.1,b:4.1,h:8.2},{d:18,d1:18.2,s:4.5,b:4.5,h:9},{d:20,d1:20.2,s:5,b:5,h:10},{d:22,d1:22.5,s:5.5,b:5.5,h:11},{d:24,d1:24.5,s:6,b:6,h:12},{d:27,d1:27.5,s:6.8,b:6.8,h:13.6},{d:30,d1:30.5,s:7.5,b:7.5,h:15},{d:33,d1:33.5,s:8.5,b:8.5,h:17},{d:36,d1:36.5,s:9,b:9,h:18},{d:42,d1:42.5,s:10.5,b:10.5,h:21},{d:48,d1:48.5,s:12,b:12,h:24}];
+const SP_WASHER_HEAVY=[{d:6,d1:6.1,s:2.5,b:2.5,h:5},{d:8,d1:8.1,s:3,b:3,h:6},{d:10,d1:10.2,s:3.5,b:3.5,h:7},{d:12,d1:12.2,s:4.5,b:4.5,h:9},{d:14,d1:14.2,s:5,b:5,h:10},{d:16,d1:16.2,s:5.5,b:5.5,h:11},{d:18,d1:18.2,s:6,b:6,h:12},{d:20,d1:20.2,s:6.5,b:6.5,h:13},{d:22,d1:22.5,s:7,b:7,h:14},{d:24,d1:24.5,s:8,b:8,h:16},{d:27,d1:27.5,s:9,b:9,h:18},{d:30,d1:30.5,s:10,b:10,h:20},{d:33,d1:33.5,s:11,b:11,h:22},{d:36,d1:36.5,s:12,b:12,h:24}];
+const SP_WASHER_LIGHT=[{d:3,d1:3.1,s:0.6,b:0.8,h:1.2},{d:4,d1:4.1,s:0.8,b:1,h:1.6},{d:5,d1:5.1,s:1,b:1.2,h:2},{d:6,d1:6.1,s:1.2,b:1.5,h:2.4},{d:8,d1:8.1,s:1.6,b:2,h:3.2},{d:10,d1:10.2,s:2,b:2.5,h:4},{d:12,d1:12.2,s:2.5,b:3.5,h:5},{d:14,d1:14.2,s:3,b:4,h:6},{d:16,d1:16.2,s:3.2,b:4.5,h:6.4},{d:18,d1:18.2,s:3.6,b:5,h:7.2},{d:20,d1:20.2,s:4,b:5.5,h:8},{d:22,d1:22.5,s:4.5,b:6,h:9},{d:24,d1:24.5,s:5,b:7,h:10},{d:27,d1:27.5,s:5.5,b:8,h:11},{d:30,d1:30.5,s:6,b:9,h:12}];
+const MECH_BOLT=[{grade:'4.6',Rm_nom:400,Rm_min:400,Rp02_nom:240,Rp02_min:240,A:22,Z:36,Sp:225,dia:'d≥1.1mm'},{grade:'4.8',Rm_nom:400,Rm_min:420,Rp02_nom:320,Rp02_min:340,A:'—',Z:36,Sp:310,dia:'d≥1.1mm'},{grade:'5.6',Rm_nom:500,Rm_min:500,Rp02_nom:300,Rp02_min:300,A:20,Z:38,Sp:280,dia:'d≥1.1mm'},{grade:'5.8',Rm_nom:500,Rm_min:520,Rp02_nom:400,Rp02_min:420,A:'—',Z:38,Sp:380,dia:'d≥1.1mm'},{grade:'6.8',Rm_nom:600,Rm_min:600,Rp02_nom:480,Rp02_min:480,A:'—',Z:38,Sp:440,dia:'d≥1.1mm'},{grade:'8.8',Rm_nom:800,Rm_min:800,Rp02_nom:640,Rp02_min:640,A:12,Z:40,Sp:580,dia:'d≤16mm'},{grade:'8.8',Rm_nom:800,Rm_min:830,Rp02_nom:640,Rp02_min:660,A:12,Z:40,Sp:600,dia:'d>16mm'},{grade:'9.8',Rm_nom:900,Rm_min:900,Rp02_nom:720,Rp02_min:720,A:10,Z:40,Sp:660,dia:'d≤16mm'},{grade:'10.9',Rm_nom:1000,Rm_min:1040,Rp02_nom:900,Rp02_min:940,A:9,Z:42,Sp:830,dia:'d≥5mm'},{grade:'12.9',Rm_nom:1200,Rm_min:1220,Rp02_nom:1080,Rp02_min:1100,A:8,Z:44,Sp:970,dia:'d≥5mm'}];
+
+// GB/T 3098.2 螺母机械性能 (常用等级)
+const MECH_NUT=[{grade:'04',Sp:'190',HVmin:188,HVmax:302,type:'薄螺母'},{grade:'05',Sp:'250',HVmin:188,HVmax:302,type:'薄螺母'},{grade:'5',Sp:'310(d≤16)',HVmin:200,HVmax:302,type:'1型螺母'},{grade:'6',Sp:'360(d≤16)',HVmin:200,HVmax:302,type:'1型螺母'},{grade:'8',Sp:'440(d≤16)',HVmin:233,HVmax:353,type:'1型/2型螺母'},{grade:'10',Sp:'520(d≤16)',HVmin:272,HVmax:353,type:'2型螺母'},{grade:'12',Sp:'600(d≤16)',HVmin:272,HVmax:353,type:'2型螺母'}];
+
+// GB/T 3098.26 平垫圈性能等级
+const MECH_WASHER=[{grade:'100HV',HVmin:100,HVmax:200,boltGrade:'≤6.8'},{grade:'140HV',HVmin:140,HVmax:'—',boltGrade:'≤6.8'},{grade:'200HV',HVmin:200,HVmax:300,boltGrade:'≤8.8'},{grade:'300HV',HVmin:300,HVmax:400,boltGrade:'≤10.9'}];
+// GB/T 3098.6-2023 不锈钢紧固件机械性能 ≡ ISO 3506-1
+// GB/T 3098.23-2020 M42~M72 大规格螺栓机械性能 (合金钢 淬火回火)
+const MECH_BOLT_LARGE=[{d:42,As:1120,P:'粗牙',Fp_88:672,Fm_88:929.6,Fp_109:929.6,Fm_109:1164.8},{d:48,As:1470,P:'粗牙',Fp_88:882,Fm_88:1220.1,Fp_109:1220.1,Fm_109:1528.8},{d:56,As:2030,P:'粗牙',Fp_88:1218,Fm_88:1684.9,Fp_109:1684.9,Fm_109:2111.2},{d:64,As:2680,P:'粗牙',Fp_88:1608,Fm_88:2224.4,Fp_109:2224.4,Fm_109:2787.2},{d:72,As:3460,P:'细牙M72×6',Fp_88:2076,Fm_88:2871.8,Fp_109:2871.8,Fm_109:3598.4}];
+// GB/T 3103.1-2002 产品等级公差 (A/B/C级) — 紧固件互换性基础
+const PROD_GRADE_TOL=[{grade:'A级',desc:'精密级',bolt:'M1.6~M24',nut:'≤M16',washer:'全部',app:'精密机械/仪器'},{grade:'B级',desc:'半精密级(推荐)',bolt:'≤M150',nut:'≤M150',washer:'全部',app:'通用机械/工程'},{grade:'C级',desc:'宽松级',bolt:'≥M5',nut:'≥M5',washer:'—',app:'钢结构/粗糙装配'}];
+
+const MECH_SS=[{grade:'A2-50',Rm_min:500,Rp02_min:210,A:'0.6d',dia:'≤M39'},{grade:'A2-70',Rm_min:700,Rp02_min:450,A:'0.4d',dia:'≤M24'},{grade:'A2-80',Rm_min:800,Rp02_min:600,A:'0.3d',dia:'≤M24'},{grade:'A4-50',Rm_min:500,Rp02_min:210,A:'0.6d',dia:'≤M39'},{grade:'A4-70',Rm_min:700,Rp02_min:450,A:'0.4d',dia:'≤M24'},{grade:'A4-80',Rm_min:800,Rp02_min:600,A:'0.3d',dia:'≤M24'}];
+
+// JB/ZQ 4323-2006 六角头螺栓 M72~M160 (机械行业重型螺栓)
+const BOLT_JB_HEAVY=[{d:72,P:6,s:105,k:45,e:117,L:'120~500'},{d:80,P:6,s:115,k:50,e:128,L:'140~500'},{d:90,P:6,s:130,k:57,e:145,L:'160~500'},{d:100,P:6,s:145,k:63,e:161,L:'180~500'},{d:110,P:6,s:155,k:69,e:172,L:'200~500'},{d:125,P:6,s:175,k:77,e:194,L:'220~500'},{d:140,P:6,s:195,k:86,e:217,L:'250~500'},{d:160,P:6,s:220,k:97,e:245,L:'280~500'}];
+
+// GB/T 5783 全螺纹
+const BOLT_5783=[{d:3,P:0.5,k:2,s:5.5,eA:6.01,L:'6~30'},{d:4,P:0.7,k:2.8,s:7,eA:7.66,L:'8~40'},{d:5,P:0.8,k:3.5,s:8,eA:8.79,L:'10~50'},{d:6,P:1,k:4,s:10,eA:11.05,L:'12~60'},{d:8,P:1.25,k:5.3,s:13,eA:14.38,L:'16~80'},{d:10,P:1.5,k:6.4,s:16,eA:17.77,L:'20~100'},{d:12,P:1.75,k:7.5,s:18,eA:20.03,L:'25~120'},{d:14,P:2,k:8.8,s:21,eA:23.36,L:'30~140'},{d:16,P:2,k:10,s:24,eA:26.75,L:'30~160'},{d:18,P:2.5,k:11.5,s:27,eA:30.14,L:'35~180'},{d:20,P:2.5,k:12.5,s:30,eA:33.53,L:'40~200'},{d:22,P:2.5,k:14,s:34,eA:37.72,L:'45~200'},{d:24,P:3,k:15,s:36,eA:39.98,L:'50~200'},{d:27,P:3,k:17,s:41,L:'55~200'},{d:30,P:3.5,k:18.7,s:46,L:'60~200'}];
+
+// GB/T 5784 细杆B级
+const BOLT_5784=[{d:3,P:0.5,k:1.8,s:5.5,e:6.01,L:'20~30'},{d:4,P:0.7,k:2.5,s:7,e:7.66,L:'25~40'},{d:5,P:0.8,k:3.1,s:8,e:8.79,L:'25~50'},{d:6,P:1,k:3.6,s:10,e:11.05,L:'30~60'},{d:8,P:1.25,k:5,s:13,e:14.38,L:'35~80'},{d:10,P:1.5,k:6,s:16,e:17.77,L:'40~100'},{d:12,P:1.75,k:7,s:18,e:20.03,L:'45~120'},{d:14,P:2,k:8,s:21,e:23.36,L:'50~140'},{d:16,P:2,k:9,s:24,e:26.75,L:'55~160'},{d:20,P:2.5,k:11.5,s:30,e:33.53,L:'65~200'}];
+
+// GB/T 5785 细牙
+const BOLT_5785=[{d:8,P:1,k:5.3,s:13,e:14.2,dw:11.47,L:'35~80'},{d:10,P:1.25,k:6.4,s:16,e:17.59,dw:14.47,L:'40~100'},{d:12,P:1.5,k:7.5,s:18,e:19.85,dw:16.47,L:'45~120'},{d:14,P:1.5,k:8.8,s:21,e:22.78,dw:19.15,L:'50~140'},{d:16,P:1.5,k:10,s:24,e:26.17,dw:22,L:'55~160'},{d:18,P:2,k:11.5,s:27,e:29.56,dw:24.85,L:'60~180'},{d:20,P:2,k:12.5,s:30,e:32.95,dw:27.7,L:'65~200'},{d:22,P:2,k:14,s:34,e:37.29,dw:31.35,L:'70~220'},{d:24,P:2,k:15,s:36,e:39.55,dw:33.25,L:'80~240'},{d:27,P:2,k:17,s:41,e:45.2,dw:38,L:'90~260'},{d:30,P:2,k:18.7,s:46,e:50.85,dw:42.75,L:'90~300'},{d:33,P:2,k:21,s:50,e:55.37,dw:46.55,L:'100~320'},{d:36,P:3,k:22.5,s:55,e:60.79,dw:51.11,L:'110~360'}];
+
+// GB/T 5780 六角头螺栓 C级
+const BOLT_5780=[{d:5,P:0.8,k:3.5,s:8,e:8.63,dw:7.44,L:'25~50'},{d:6,P:1,k:4,s:10,e:10.89,dw:9.36,L:'30~60'},{d:8,P:1.25,k:5.3,s:13,e:14.2,dw:12.24,L:'35~80'},{d:10,P:1.5,k:6.4,s:16,e:17.59,dw:15.44,L:'40~100'},{d:12,P:1.75,k:7.5,s:18,e:19.85,dw:17.2,L:'45~120'},{d:14,P:2,k:8.8,s:21,e:22.78,dw:19.83,L:'50~140'},{d:16,P:2,k:10,s:24,e:26.17,dw:22.47,L:'55~160'},{d:18,P:2.5,k:11.5,s:27,e:29.56,dw:25.19,L:'60~180'},{d:20,P:2.5,k:12.5,s:30,e:32.95,dw:28.15,L:'65~200'},{d:22,P:2.5,k:14,s:34,e:37.29,dw:31.35,L:'70~220'},{d:24,P:3,k:15,s:36,e:39.55,dw:33.74,L:'80~240'},{d:27,P:3,k:17,s:41,e:45.2,dw:38.74,L:'90~260'},{d:30,P:3.5,k:18.7,s:46,e:50.85,dw:43.74,L:'90~300'},{d:33,P:3.5,k:21,s:50,e:55.37,dw:47.49,L:'100~320'},{d:36,P:4,k:22.5,s:55,e:60.79,dw:52.49,L:'110~360'}];
+
+// GB/T 5781 六角头螺栓 全螺纹 C级
+const BOLT_5781=[{d:5,P:0.8,k:3.5,s:8,e:8.63,L:'10~50'},{d:6,P:1,k:4,s:10,e:10.89,L:'12~60'},{d:8,P:1.25,k:5.3,s:13,e:14.2,L:'16~80'},{d:10,P:1.5,k:6.4,s:16,e:17.59,L:'20~100'},{d:12,P:1.75,k:7.5,s:18,e:19.85,L:'25~120'},{d:14,P:2,k:8.8,s:21,e:22.78,L:'30~140'},{d:16,P:2,k:10,s:24,e:26.17,L:'30~160'},{d:18,P:2.5,k:11.5,s:27,e:29.56,L:'35~180'},{d:20,P:2.5,k:12.5,s:30,e:32.95,L:'40~200'},{d:22,P:2.5,k:14,s:34,e:37.29,L:'45~200'},{d:24,P:3,k:15,s:36,e:39.55,L:'50~200'},{d:27,P:3,k:17,s:41,e:45.2,L:'55~200'},{d:30,P:3.5,k:18.7,s:46,e:50.85,L:'60~200'}];
+
+// GB/T 5787-1986 六角法兰面螺栓 A型 (加大系列)
+const BOLT_5787=[{d:5,P:0.8,dc:11.4,k:3.5,s:8,L:'16~50'},{d:6,P:1,dc:13.6,k:4,s:10,L:'20~60'},{d:8,P:1.25,dc:17,k:5,s:13,L:'25~80'},{d:10,P:1.5,dc:20.8,k:6,s:15,L:'30~100'},{d:12,P:1.75,dc:24.7,k:7,s:18,L:'35~120'},{d:14,P:2,dc:28.6,k:8,s:21,L:'40~140'},{d:16,P:2,dc:32.8,k:9,s:24,L:'45~160'}];
+// GB/T 1228-2006 钢结构用高强度大六角头螺栓 (10.9S/8.8S)
+const BOLT_1228=[{d:12,P:1.75,s:21,k:7.5,L:'35~120'},{d:16,P:2,s:27,k:10,L:'45~160'},{d:20,P:2.5,s:34,k:12.5,L:'50~200'},{d:22,P:2.5,s:36,k:14,L:'55~220'},{d:24,P:3,s:41,k:15,L:'60~240'},{d:27,P:3,s:46,k:17,L:'70~260'},{d:30,P:3.5,s:50,k:18.7,L:'80~300'}];
+
+// GB/T 1231-2024 钢结构用高强度大六角头螺栓连接副 (拉力载荷)
+const BOLT_1231=[{d:12,As:84.3,Fp_88:70000,Fp_109:87700,T_88:118,T_109:167},{d:16,As:157,Fp_88:130000,Fp_109:163000,T_88:310,T_109:438},{d:20,As:245,Fp_88:203000,Fp_109:255000,T_88:606,T_109:858},{d:22,As:303,Fp_88:251000,Fp_109:315000,T_88:827,T_109:1170},{d:24,As:353,Fp_88:293000,Fp_109:367000,T_88:1054,T_109:1493},{d:27,As:459,Fp_88:381000,Fp_109:477000,T_88:1541,T_109:2182},{d:30,As:561,Fp_88:466000,Fp_109:583000,T_88:2088,T_109:2959}];
+
+// 内齿锁紧垫圈 GB/T 861.1
+const WASHER_861=[{d:2,d1:2.2,D:4.5,S:0.3,H:0.6,n:6},{d:2.5,d1:2.7,D:5.5,S:0.4,H:0.8,n:6},{d:3,d1:3.2,D:6,S:0.4,H:0.8,n:6},{d:4,d1:4.3,D:8,S:0.5,H:1,n:8},{d:5,d1:5.3,D:10,S:0.6,H:1.2,n:8},{d:6,d1:6.4,D:11,S:0.6,H:1.2,n:8},{d:8,d1:8.4,D:15,S:0.8,H:1.6,n:8},{d:10,d1:10.5,D:18,S:1,H:2,n:9},{d:12,d1:12.5,D:20.5,S:1,H:2,n:10}];
+
+// 外齿锁紧垫圈 GB/T 862.1
+const WASHER_862=[{d:2,d1:2.2,D:4.5,S:0.3,H:0.6,n:6},{d:2.5,d1:2.7,D:5.5,S:0.4,H:0.8,n:6},{d:3,d1:3.2,D:6,S:0.4,H:0.8,n:6},{d:4,d1:4.3,D:8,S:0.5,H:1,n:8},{d:5,d1:5.3,D:10,S:0.6,H:1.2,n:8},{d:6,d1:6.4,D:11,S:0.6,H:1.2,n:8},{d:8,d1:8.4,D:15,S:0.8,H:1.6,n:8},{d:10,d1:10.5,D:18,S:1,H:2,n:9},{d:12,d1:12.5,D:20.5,S:1,H:2,n:10}];
+
+// TB/T 3246.6 连接尺寸(边缘间距+螺栓间距)
+const TBT_EDGE=[{d:6,a1:8,a2:10,pmin:18,pmax:120},{d:8,a1:10,a2:13,pmin:22,pmax:140},{d:10,a1:13,a2:16,pmin:26,pmax:160},{d:12,a1:15,a2:19,pmin:30,pmax:180},{d:14,a1:17,a2:22,pmin:34,pmax:200},{d:16,a1:20,a2:25,pmin:38,pmax:220},{d:18,a1:22,a2:28,pmin:42,pmax:240},{d:20,a1:25,a2:31,pmin:46,pmax:260},{d:22,a1:27,a2:34,pmin:50,pmax:280},{d:24,a1:30,a2:37,pmin:54,pmax:300},{d:27,a1:34,a2:42,pmin:60,pmax:330},{d:30,a1:37,a2:46,pmin:66,pmax:360},{d:33,a1:40,a2:50,pmin:72,pmax:390},{d:36,a1:44,a2:55,pmin:78,pmax:420},{d:39,a1:47,a2:59,pmin:84,pmax:450},{d:42,a1:51,a2:63,pmin:90,pmax:480},{d:45,a1:54,a2:67,pmin:96,pmax:510},{d:48,a1:58,a2:72,pmin:102,pmax:540}];
+
+// TB/T 3246.4 形位公差
+const GEO_TOL=[{d:6,coax:0.4,headRun:0.8,nutRun:0.8},{d:8,coax:0.4,headRun:0.8,nutRun:0.8},{d:10,coax:0.4,headRun:0.8,nutRun:0.8},{d:12,coax:0.5,headRun:1.0,nutRun:1.0},{d:14,coax:0.5,headRun:1.0,nutRun:1.0},{d:16,coax:0.5,headRun:1.0,nutRun:1.0},{d:18,coax:0.6,headRun:1.2,nutRun:1.2},{d:20,coax:0.6,headRun:1.2,nutRun:1.2},{d:22,coax:0.6,headRun:1.2,nutRun:1.2},{d:24,coax:0.8,headRun:1.5,nutRun:1.5},{d:27,coax:0.8,headRun:1.5,nutRun:1.5},{d:30,coax:0.8,headRun:1.5,nutRun:1.5},{d:33,coax:1.0,headRun:2.0,nutRun:2.0},{d:36,coax:1.0,headRun:2.0,nutRun:2.0},{d:39,coax:1.0,headRun:2.0,nutRun:2.0},{d:42,coax:1.2,headRun:2.5,nutRun:2.5},{d:45,coax:1.2,headRun:2.5,nutRun:2.5},{d:48,coax:1.2,headRun:2.5,nutRun:2.5}];
+
+// TB/T 3246.1 风险等级分类
+const TBT_RISK=[
+  {level:'H (高)',desc:'连接失效危及行车安全或导致脱轨',example:'转向架连接、轮对轴箱、制动盘安装、车钩托架',design:'冗余设计 疲劳安全系数Sₚ≥2 屈服点控制拧紧(A级)','doc':'全过程文件记录'},
+  {level:'M (中)',desc:'连接失效导致功能丧失但不直接危及安全',example:'传动齿轮箱、电机连接、减振器安装、排障器',design:'疲劳安全系数Sₚ≥1.5 角度控制或液压拧紧(B/C级)','doc':'关键工序记录'},
+  {level:'L (低)',desc:'连接失效不影响安全仅影响舒适或便利',example:'内饰件、盖板、辅助支架、非承载连接',design:'常规扭矩法(D/E级)','doc':'常规记录'}
+];
+
+// TB/T 3246.2 拧紧系数αA (拧紧等级)
+const TBT_ALPHA=[
+  {grade:'A',method:'屈服点控制拧紧',alphaA:'1.0',tool:'带屈服识别电动/气动扳手',note:'最高精度 适用于H级风险'},
+  {grade:'B',method:'角度控制拧紧',alphaA:'1.2~1.4',tool:'角度编码器+扭矩传感器',note:'高精度 适用于H/M级'},
+  {grade:'C',method:'液压拉伸器',alphaA:'1.2~1.4',tool:'液压拉伸器(无扭转应力)',note:'适用于大规格M30以上'},
+  {grade:'D',method:'扭矩法(实测μ)',alphaA:'1.4~1.6',tool:'精密扭矩扳手(经校准)',note:'需实测摩擦系数 μ=0.08~0.16'},
+  {grade:'E',method:'扭矩法(估算μ)',alphaA:'1.7~2.0',tool:'普通扭矩扳手',note:'仅用于L级风险 摩擦系数按经验取'}
+];
+
+// TB/T 3246.2 螺栓性能等级推荐
+const TBT_GRADE_REC=[
+  {grade:'8.8',material:'碳钢/合金钢 淬火回火',usage:'推荐 — 通用首选 延展性好',note:'最低推荐等级 适用于大多数连接'},
+  {grade:'10.9',material:'合金钢 淬火回火',usage:'推荐 — 高载荷连接',note:'需注意氢脆风险 电镀后必须去氢'},
+  {grade:'12.9',material:'合金钢 淬火回火',usage:'慎重采用 — 延展性小 易氢脆',note:'标准明确"应慎重采用" 不推荐新设计'},
+  {grade:'A2-70',material:'不锈钢 A2 (304)',usage:'推荐 — 一般环境防腐',note:'适用于潮湿/弱腐蚀环境'},
+  {grade:'A2-80',material:'不锈钢 A2 冷作硬化',usage:'可用 — 较高强度防腐',note:'冷作硬化后强度提高'},
+  {grade:'A4-70',material:'不锈钢 A4 (316)',usage:'推荐 — 耐酸碱腐蚀',note:'含Mo 耐氯离子 适用于强腐蚀环境'},
+  {grade:'A4-80',material:'不锈钢 A4 冷作硬化',usage:'可用 — 高强度+高耐蚀',note:'适用于苛刻腐蚀+高载荷'}
+];
+
+// TB/T 3246.2 紧固扭矩计算公式参数
+const TBT_TORQUE_FORMULA={
+  formula:'M_A = F_M × (0.16P + 0.58μ_G d₂ + μ_K D_{km}/2)',
+  F_M:'安装预紧力 F_M = F_MTabelle / α_A',
+  mu_range:'μ_G = μ_K = 0.08~0.16 (2019版修订范围)',
+  coating_mu:'涂层摩擦系数推荐: 0.09~0.14',
+  note:'F_MTabelle = 螺栓0.7Rₚ₀.₂屈服预紧力'
+};
+
+// TB/T 3246.3 电气连接要求
+const TBT_ELEC=[
+  {item:'等电位连接',req:'螺栓连接必须确保低阻抗电气连续性',detail:'接触电阻<规定值 需定期检测'},
+  {item:'接地连接',req:'接地螺栓/N垫圈需有防松措施',detail:'禁止使用弹簧垫圈作为接地导通元件'},
+  {item:'防电化腐蚀',req:'不同金属连接需考虑电位差',detail:'参见TB/T 3246.5电位差表'},
+  {item:'接触面保护',req:'电气接触面不得涂绝缘涂层',detail:'涂装前需遮蔽螺纹孔和接触面'},
+  {item:'紧固力矩',req:'电气连接螺栓按机械设计要求拧紧',detail:'同时满足电气接触压力和机械强度'}
+];
+
+// TB/T 3246.7 安装方法分类
+const TBT_INSTALL=[
+  {method:'扭矩控制法',tool:'扭矩扳手/电动定扭扳手',accuracy:'±5%~±15%',applicable:'风险等级L/M',note:'最常用方法 需定期校准工具'},
+  {method:'角度控制法',tool:'角度编码器+扭矩监控扳手',accuracy:'±5%~±10%',applicable:'风险等级M/H',note:'先预紧至贴合 再加规定转角'},
+  {method:'屈服点控制法',tool:'带梯度监测的电动扳手',accuracy:'±3%~±5%',applicable:'风险等级H',note:'最高精度 利用屈服点识别'},
+  {method:'液压拉伸法',tool:'液压拉伸器',accuracy:'±5%~±10%',applicable:'M30以上大规格',note:'无扭转应力 适用于关键大螺栓'},
+  {method:'热紧法',tool:'加热棒+手动紧固',accuracy:'±10%~±20%',applicable:'超大规格特殊场合',note:'加热螺栓使其伸长 冷却后产生预紧力'}
+];
+
+const TOL_EXT=[{d:1,P:0.25,es:-18,Td:42,Td2:26},{d:1.2,P:0.25,es:-18,Td:42,Td2:26},{d:1.4,P:0.3,es:-18,Td:48,Td2:30},{d:1.6,P:0.35,es:-19,Td:53,Td2:32},{d:2,P:0.4,es:-19,Td:60,Td2:36},{d:2.5,P:0.45,es:-20,Td:63,Td2:38},{d:3,P:0.5,es:-20,Td:71,Td2:40},{d:3.5,P:0.6,es:-21,Td:80,Td2:45},{d:4,P:0.7,es:-22,Td:90,Td2:48},{d:5,P:0.8,es:-24,Td:95,Td2:56},{d:6,P:1,es:-26,Td:112,Td2:67},{d:7,P:1,es:-26,Td:112,Td2:67},{d:8,P:1.25,es:-28,Td:140,Td2:85},{d:10,P:1.5,es:-32,Td:160,Td2:100},{d:12,P:1.75,es:-34,Td:180,Td2:106},{d:14,P:2,es:-38,Td:200,Td2:125},{d:16,P:2,es:-38,Td:200,Td2:125},{d:18,P:2.5,es:-42,Td:224,Td2:150},{d:20,P:2.5,es:-42,Td:224,Td2:150},{d:22,P:2.5,es:-42,Td:224,Td2:150},{d:24,P:3,es:-48,Td:265,Td2:170},{d:27,P:3,es:-48,Td:265,Td2:170},{d:30,P:3.5,es:-53,Td:300,Td2:190},{d:33,P:3.5,es:-53,Td:300,Td2:190},{d:36,P:4,es:-60,Td:335,Td2:212},{d:39,P:4,es:-60,Td:335,Td2:212},{d:42,P:4.5,es:-63,Td:355,Td2:236},{d:45,P:4.5,es:-63,Td:355,Td2:236},{d:48,P:5,es:-71,Td:375,Td2:250},{d:52,P:5,es:-71,Td:375,Td2:250},{d:56,P:5.5,es:-75,Td:425,Td2:280},{d:60,P:5.5,es:-75,Td:425,Td2:280},{d:64,P:6,es:-80,Td:450,Td2:300}];
+const TOL_INT=[{d:1,P:0.25,EI:0,TD1:38,TD2:40},{d:1.2,P:0.25,EI:0,TD1:38,TD2:40},{d:1.4,P:0.3,EI:0,TD1:45,TD2:45},{d:1.6,P:0.35,EI:0,TD1:50,TD2:48},{d:2,P:0.4,EI:0,TD1:60,TD2:56},{d:2.5,P:0.45,EI:0,TD1:63,TD2:60},{d:3,P:0.5,EI:0,TD1:80,TD2:71},{d:3.5,P:0.6,EI:0,TD1:90,TD2:80},{d:4,P:0.7,EI:0,TD1:100,TD2:90},{d:5,P:0.8,EI:0,TD1:112,TD2:100},{d:6,P:1,EI:0,TD1:150,TD2:125},{d:7,P:1,EI:0,TD1:150,TD2:125},{d:8,P:1.25,EI:0,TD1:180,TD2:150},{d:10,P:1.5,EI:0,TD1:212,TD2:180},{d:12,P:1.75,EI:0,TD1:236,TD2:190},{d:14,P:2,EI:0,TD1:265,TD2:200},{d:16,P:2,EI:0,TD1:265,TD2:200},{d:18,P:2.5,EI:0,TD1:315,TD2:236},{d:20,P:2.5,EI:0,TD1:315,TD2:236},{d:22,P:2.5,EI:0,TD1:315,TD2:236},{d:24,P:3,EI:0,TD1:375,TD2:265},{d:27,P:3,EI:0,TD1:375,TD2:265},{d:30,P:3.5,EI:0,TD1:425,TD2:300},{d:33,P:3.5,EI:0,TD1:425,TD2:300},{d:36,P:4,EI:0,TD1:475,TD2:335},{d:39,P:4,EI:0,TD1:475,TD2:335},{d:42,P:4.5,EI:0,TD1:530,TD2:375},{d:45,P:4.5,EI:0,TD1:530,TD2:375},{d:48,P:5,EI:0,TD1:600,TD2:400},{d:52,P:5,EI:0,TD1:600,TD2:400},{d:56,P:5.5,EI:0,TD1:630,TD2:425},{d:60,P:5.5,EI:0,TD1:630,TD2:425},{d:64,P:6,EI:0,TD1:670,TD2:450}];
+// 公差等级系数 (GB/T 197) — 基准6级=1.0
+const TOL_GRADE_FACTOR={3:0.5,4:0.63,5:0.8,6:1.0,7:1.25,8:1.6,9:2.0};
+// 可选外螺纹公差带 (根据精密度递增)
+const TOL_EXT_OPTIONS=[{v:'6g',label:'6g (推荐)',pos:'g',tdGrade:6,td2Grade:6},{v:'5g6g',label:'5g6g 精密',pos:'g',tdGrade:6,td2Grade:5},{v:'4g',label:'4g 高精密',pos:'g',tdGrade:4,td2Grade:4},{v:'7g6g',label:'7g6g 宽松',pos:'g',tdGrade:6,td2Grade:7},{v:'8g',label:'8g 粗装配',pos:'g',tdGrade:8,td2Grade:8},{v:'6h',label:'6h (零线)',pos:'h',tdGrade:6,td2Grade:6}];
+// 可选内螺纹公差带
+const TOL_INT_OPTIONS=[{v:'6H',label:'6H (推荐)',pos:'H',TD1Grade:6,TD2Grade:6},{v:'5H',label:'5H 精密',pos:'H',TD1Grade:5,TD2Grade:5},{v:'4H5H',label:'4H5H 高精密',pos:'H',TD1Grade:5,TD2Grade:4},{v:'7H',label:'7H 宽松',pos:'H',TD1Grade:7,TD2Grade:7},{v:'6G',label:'6G (间隙)',pos:'G',TD1Grade:6,TD2Grade:6},{v:'7G',label:'7G 大间隙',pos:'G',TD1Grade:7,TD2Grade:7}];
+// 内外螺纹推荐匹配
+const TOL_MATCH={'6g':'6H','5g6g':'5H','4g':'4H5H','7g6g':'7H','8g':'7H','6h':'6H'};
+const TOL_MATCH_REV={'6H':'6g','5H':'5g6g','4H5H':'4g','7H':'7g6g','6G':'6h','7G':'7g6g'};
+// 位置偏差 (G位置相对于H的EI偏移，g/h对外螺纹)
+const TOL_POS_EI_G={1:4,1.2:4,1.4:4,1.6:4,2:5,2.5:5,3:6,3.5:6,4:6,5:8,6:8,7:8,8:10,10:10,12:12,14:14,16:14,18:15,20:15,22:15,24:18,27:18,30:20,33:20,36:22,39:22,42:25,45:25,48:28,52:28,56:30,60:30,64:32};
+
+// 根据 (d,P,公差带) 动态计算外螺纹公差值
+function calcTolExt(d,P,tolVal){
+  var base=TOL_EXT.find(function(t){return t.d===d&&t.P===P});
+  if(!base)return{es:0,Td:0,Td2:0};
+  var opt=TOL_EXT_OPTIONS.find(function(o){return o.v===tolVal})||TOL_EXT_OPTIONS[0];
+  var fTd=TOL_GRADE_FACTOR[opt.tdGrade]||1;
+  var fTd2=TOL_GRADE_FACTOR[opt.td2Grade]||1;
+  var es=opt.pos==='h'?0:base.es; // h位置es=0, g位置保持原值
+  return{es:es, Td:Math.round(base.Td*fTd), Td2:Math.round(base.Td2*fTd2)};
+}
+// 根据 (d,P,公差带) 动态计算内螺纹公差值
+function calcTolInt(d,P,tolVal){
+  var base=TOL_INT.find(function(t){return t.d===d&&t.P===P});
+  if(!base)return{EI:0,TD1:0,TD2:0};
+  var opt=TOL_INT_OPTIONS.find(function(o){return o.v===tolVal})||TOL_INT_OPTIONS[0];
+  var fTD1=TOL_GRADE_FACTOR[opt.TD1Grade]||1;
+  var fTD2=TOL_GRADE_FACTOR[opt.TD2Grade]||1;
+  var EI=opt.pos==='G'?(TOL_POS_EI_G[d]||0):0; // G位置有正偏差
+  return{EI:EI, TD1:Math.round(base.TD1*fTD1), TD2:Math.round(base.TD2*fTD2)};
+}
+
+// GB/T 5789-1986 六角法兰面螺栓 加大系列 B级
+const BOLT_5789=[{d:5,P:0.8,k:5.4,s:8,dc:11.8,dw:9.8,e:8.56,c:1.0,L:'10~50'},{d:6,P:1,k:6.6,s:10,dc:14.2,dw:12.2,e:10.8,c:1.1,L:'12~60'},{d:8,P:1.25,k:8.1,s:13,dc:18,dw:15.8,e:14.08,c:1.2,L:'16~80'},{d:10,P:1.5,k:9.2,s:15,dc:22.3,dw:19.6,e:16.32,c:1.5,L:'20~100'},{d:12,P:1.75,k:10.4,s:18,dc:26.6,dw:23.8,e:19.68,c:1.8,L:'25~120'},{d:14,P:2,k:12.4,s:21,dc:30.5,dw:27.6,e:22.58,c:2.1,L:'30~140'},{d:16,P:2,k:14.1,s:24,dc:35,dw:31.9,e:25.94,c:2.4,L:'35~160'}];
+
+// GB/T 16674.1-2016 六角法兰面螺栓 小系列
+const BOLT_16674=[{d:5,P:0.8,k:5.6,s:7,dc:11.4,e:7.59,c:1.0,L:'10~50'},{d:6,P:1,k:6.9,s:8,dc:13.6,e:8.71,c:1.1,L:'12~60'},{d:8,P:1.25,k:8.5,s:10,dc:17,e:10.95,c:1.2,L:'16~80'},{d:10,P:1.5,k:9.7,s:13,dc:20.8,e:14.26,c:1.5,L:'20~100'},{d:12,P:1.75,k:12.1,s:15,dc:24.7,e:16.5,c:1.8,L:'25~120'},{d:14,P:2,k:12.9,s:18,dc:28.6,e:19.86,c:2.1,L:'30~140'},{d:16,P:2,k:15.2,s:21,dc:32.8,e:23.15,c:2.4,L:'35~160'}];
+
+// 双头螺柱 GB/T 897~901-1988 (合并数据 bm=1d/1.25d/1.5d/2d)
+const STUD_DATA=[{d:5,P:0.8,bm1d:5,bm125d:6,bm15d:8,bm2d:10,b:16,L:'16~50'},{d:6,P:1,bm1d:6,bm125d:8,bm15d:10,bm2d:12,b:18,L:'20~75'},{d:8,P:1.25,bm1d:8,bm125d:10,bm15d:12,bm2d:16,b:22,L:'20~90'},{d:10,P:1.5,bm1d:10,bm125d:12,bm15d:15,bm2d:20,b:26,L:'25~130'},{d:12,P:1.75,bm1d:12,bm125d:15,bm15d:18,bm2d:24,b:30,L:'25~180'},{d:14,P:2,bm1d:14,bm125d:18,bm15d:21,bm2d:28,b:34,L:'30~180'},{d:16,P:2,bm1d:16,bm125d:20,bm15d:24,bm2d:32,b:38,L:'30~200'},{d:18,P:2.5,bm1d:18,bm125d:22,bm15d:27,bm2d:36,b:42,L:'35~200'},{d:20,P:2.5,bm1d:20,bm125d:25,bm15d:30,bm2d:40,b:46,L:'35~200'},{d:22,P:2.5,bm1d:22,bm125d:28,bm15d:33,bm2d:44,b:50,L:'40~220'},{d:24,P:3,bm1d:24,bm125d:30,bm15d:36,bm2d:48,b:54,L:'45~240'},{d:27,P:3,bm1d:27,bm125d:35,bm15d:40,bm2d:54,b:60,L:'50~260'},{d:30,P:3.5,bm1d:30,bm125d:38,bm15d:45,bm2d:60,b:66,L:'60~300'},{d:33,P:3.5,bm1d:33,bm125d:41,bm15d:49,bm2d:66,b:72,L:'65~300'},{d:36,P:4,bm1d:36,bm125d:45,bm15d:54,bm2d:72,b:78,L:'65~300'},{d:39,P:4,bm1d:39,bm125d:49,bm15d:58,bm2d:78,b:84,L:'80~300'},{d:42,P:4.5,bm1d:42,bm125d:52,bm15d:63,bm2d:84,b:90,L:'80~300'},{d:48,P:5,bm1d:48,bm125d:60,bm15d:72,bm2d:96,b:102,L:'90~300'}];
+
+// 等长双头螺柱 GB/T 901-1988
+const STUD_901=[{d:5,P:0.8,b:16,L:'20~60'},{d:6,P:1,b:18,L:'22~75'},{d:8,P:1.25,b:28,L:'28~80'},{d:10,P:1.5,b:32,L:'32~120'},{d:12,P:1.75,b:36,L:'38~150'},{d:14,P:2,b:40,L:'42~160'},{d:16,P:2,b:44,L:'48~180'},{d:18,P:2.5,b:48,L:'52~180'},{d:20,P:2.5,b:52,L:'58~200'},{d:22,P:2.5,b:56,L:'65~200'},{d:24,P:3,b:60,L:'70~200'},{d:27,P:3,b:66,L:'80~220'},{d:30,P:3.5,b:72,L:'90~240'},{d:36,P:4,b:84,L:'110~260'},{d:42,P:4.5,b:96,L:'130~280'},{d:48,P:5,b:108,L:'150~300'}];
+
+// 内六角紧定螺钉 GB/T 77~80 (平端/锥端/圆柱端/凹端)
+const SET_SCREW_HEX=[{d:3,P:0.5,s:1.5,dt:2.0,dz:1.4,dp:2.0,L:'4~16'},{d:4,P:0.7,s:2,dt:2.5,dz:2.0,dp:2.5,L:'5~20'},{d:5,P:0.8,s:2.5,dt:3.5,dz:2.5,dp:3.5,L:'6~25'},{d:6,P:1,s:3,dt:4.0,dz:3.0,dp:4.0,L:'8~30'},{d:8,P:1.25,s:4,dt:5.5,dz:5.0,dp:5.5,L:'10~40'},{d:10,P:1.5,s:5,dt:7.0,dz:6.0,dp:7.0,L:'12~50'},{d:12,P:1.75,s:6,dt:8.5,dz:8.0,dp:8.5,L:'14~60'},{d:16,P:2,s:8,dt:12.0,dz:10.0,dp:12.0,L:'16~60'},{d:20,P:2.5,s:10,dt:15.0,dz:14.0,dp:15.0,L:'20~60'},{d:24,P:3,s:12,dt:18.0,dz:16.0,dp:18.0,L:'25~60'}];
+
+// 开槽紧定螺钉 GB/T 71/73/75 (锥端/平端/长圆柱端)
+const SET_SCREW_SLOT=[{d:3,P:0.5,n:0.4,t:1.2,dp:2.0,L:'4~16'},{d:4,P:0.7,n:0.6,t:1.4,dp:2.5,L:'5~20'},{d:5,P:0.8,n:0.8,t:1.8,dp:3.5,L:'6~25'},{d:6,P:1,n:1.0,t:2.0,dp:4.0,L:'8~30'},{d:8,P:1.25,n:1.2,t:2.5,dp:5.5,L:'10~40'},{d:10,P:1.5,n:1.6,t:3.0,dp:7.0,L:'12~50'},{d:12,P:1.75,n:2.0,t:3.6,dp:8.5,L:'14~60'}];
+
+// GB/T 818-2016 十字槽盘头螺钉 ≡ ISO 7045 (H型十字槽)
+const SCREW_818=[{d:1.6,P:0.35,dk:3.2,k:1.3,no:0,L:'3~16'},{d:2,P:0.4,dk:4,k:1.6,no:0,L:'3~20'},{d:2.5,P:0.45,dk:5,k:2.1,no:1,L:'3~25'},{d:3,P:0.5,dk:5.6,k:2.4,no:1,L:'4~30'},{d:4,P:0.7,dk:8,k:3.1,no:2,L:'5~40'},{d:5,P:0.8,dk:9.5,k:3.7,no:2,L:'6~50'},{d:6,P:1,dk:12,k:4.6,no:3,L:'8~60'},{d:8,P:1.25,dk:16,k:6,no:4,L:'10~80'},{d:10,P:1.5,dk:20,k:7.5,no:4,L:'12~90'}];
+// GB/T 65-2016 开槽圆柱头螺钉 ≡ ISO 1207
+const SCREW_65=[{d:3,P:0.5,dk:5.5,k:2,n:0.8,t:1.2,L:'5~30'},{d:4,P:0.7,dk:7,k:2.6,n:1,t:1.5,L:'6~40'},{d:5,P:0.8,dk:8.5,k:3.3,n:1.2,t:1.8,L:'8~50'},{d:6,P:1,dk:10,k:3.9,n:1.6,t:2.2,L:'10~60'},{d:8,P:1.25,dk:13,k:5,n:2,t:2.8,L:'14~80'},{d:10,P:1.5,dk:16,k:6,n:2.5,t:3.5,L:'18~90'}];
+// GB/T 91-2000 开口销 ≡ ISO 1234
+const COTTER_PIN=[{d:0.6,dmax:0.5,amax:1.6,cmax:1,bolt:'—',L:'4~12'},{d:0.8,dmax:0.7,amax:1.6,cmax:1.4,bolt:'—',L:'5~16'},{d:1,dmax:0.9,amax:1.6,cmax:1.8,bolt:'—',L:'6~20'},{d:1.2,dmax:1.0,amax:2.5,cmax:2,bolt:'—',L:'8~25'},{d:1.6,dmax:1.4,amax:2.5,cmax:2.8,bolt:'M4~M5',L:'8~32'},{d:2,dmax:1.8,amax:2.5,cmax:3.6,bolt:'M6',L:'10~40'},{d:2.5,dmax:2.3,amax:2.5,cmax:4.6,bolt:'M8',L:'12~50'},{d:3.2,dmax:2.9,amax:3.2,cmax:5.8,bolt:'M10~M12',L:'14~63'},{d:4,dmax:3.7,amax:4,cmax:7.4,bolt:'M14~M16',L:'18~80'},{d:5,dmax:4.6,amax:4,cmax:9.2,bolt:'M18~M22',L:'22~100'},{d:6.3,dmax:5.9,amax:4,cmax:11.8,bolt:'M24~M30',L:'30~125'},{d:8,dmax:7.5,amax:4,cmax:15,bolt:'M33~M42',L:'40~160'},{d:10,dmax:9.5,amax:6.3,cmax:19,bolt:'M45~M56',L:'45~200'},{d:13,dmax:12.4,amax:6.3,cmax:24.8,bolt:'M60~M72',L:'71~250'},{d:16,dmax:15.4,amax:6.3,cmax:30.8,bolt:'M80~M90',L:'112~280'}];
+
+// GB/T 845/846/847/5285 自攻螺钉 (ST螺纹系列)
+const TAP_SCREW=[{d:'ST2.2',P:0.8,dk_pan:4.3,k_pan:1.6,no:0,dk_csk:4.4,k_csk:1.1,dk_hex:4.5,s:3.2,k_hex:1.6,L:'4.5~16'},{d:'ST2.9',P:1.1,dk_pan:5.6,k_pan:2.4,no:1,dk_csk:6.3,k_csk:1.7,dk_hex:6.4,s:5,k_hex:2.3,L:'6.5~19'},{d:'ST3.5',P:1.3,dk_pan:7,k_pan:2.6,no:2,dk_csk:8.2,k_csk:2.35,dk_hex:7.5,s:5.5,k_hex:2.6,L:'9.5~25'},{d:'ST4.2',P:1.4,dk_pan:8,k_pan:3.1,no:2,dk_csk:9.4,k_csk:2.8,dk_hex:8.5,s:7,k_hex:3,L:'9.5~32'},{d:'ST4.8',P:1.6,dk_pan:9.5,k_pan:3.7,no:2,dk_csk:10.4,k_csk:3,dk_hex:10,s:8,k_hex:3.8,L:'13~38'},{d:'ST5.5',P:1.8,dk_pan:11,k_pan:4,no:3,dk_csk:12,k_csk:3.6,dk_hex:12,s:8,k_hex:4.1,L:'13~45'},{d:'ST6.3',P:1.8,dk_pan:12,k_pan:4.6,no:3,dk_csk:14,k_csk:3.9,dk_hex:13,s:10,k_hex:4.7,L:'13~50'},{d:'ST8',P:2.1,dk_pan:16,k_pan:6,no:4,dk_csk:18.3,k_csk:5.3,dk_hex:17,s:13,k_hex:6,L:'16~65'},{d:'ST9.5',P:2.1,dk_pan:20,k_pan:7.5,no:4,dk_csk:21,k_csk:6.3,dk_hex:20,s:16,k_hex:7.2,L:'19~75'}];
+
+// GB/T 9074 组合螺钉/螺栓 (螺钉+垫圈预装配)
+const ASMB_SCREW=[{d:'M3',P:0.5,dk:5.6,k:2.4,d2_w:7,h_w:0.5,d2_s:5.6,h_s:1,L:'8~30'},{d:'M4',P:0.7,dk:8,k:3.1,d2_w:9,h_w:0.8,d2_s:7.6,h_s:1.2,L:'10~40'},{d:'M5',P:0.8,dk:9.5,k:3.7,d2_w:10,h_w:1,d2_s:9.2,h_s:1.5,L:'12~50'},{d:'M6',P:1,dk:12,k:4.6,d2_w:12,h_w:1.6,d2_s:11,h_s:2,L:'16~60'},{d:'M8',P:1.25,dk:16,k:6,d2_w:16,h_w:1.6,d2_s:14,h_s:2.5,L:'20~80'},{d:'M10',P:1.5,dk:20,k:7.5,d2_w:20,h_w:2,d2_s:17,h_s:3,L:'25~100'},{d:'M12',P:1.75,dk:24,k:9,d2_w:24,h_w:2.5,d2_s:20,h_s:3.5,L:'30~120'}];
+// GB/T 9074.17 六角头螺栓+弹垫+平垫组合
+const ASMB_BOLT=[{d:'M5',P:0.8,s:8,k:3.5,d2_w:10,h_w:1,d2_s:8.8,h_s:1.6,L:'12~50'},{d:'M6',P:1,s:10,k:4,d2_w:12,h_w:1.6,d2_s:10.7,h_s:2,L:'16~60'},{d:'M8',P:1.25,s:13,k:5.3,d2_w:16,h_w:1.6,d2_s:13.8,h_s:2.5,L:'20~80'},{d:'M10',P:1.5,s:16,k:6.4,d2_w:20,h_w:2,d2_s:16.7,h_s:3,L:'25~100'},{d:'M12',P:1.75,s:18,k:7.5,d2_w:24,h_w:2.5,d2_s:19.7,h_s:3.5,L:'30~120'},{d:'M16',P:2,s:24,k:10,d2_w:30,h_w:3,d2_s:25.5,h_s:4,L:'40~160'}];
+// GB/T 799-1988 地脚螺栓 (锚固螺栓)
+// GB/T 882-2008 销轴 (配合开口销+垫圈使用)
+const CLEVIS_PIN=[{d:3,d1:1.6,L:'6~30',b:2,l:1.5,h:0.8,r:0.2},{d:4,d1:2,L:'8~40',b:3,l:2,h:1,r:0.2},{d:5,d1:2.5,L:'10~50',b:3,l:2.5,h:1.2,r:0.3},{d:6,d1:3.2,L:'12~60',b:4,l:3,h:1.6,r:0.3},{d:8,d1:4,L:'16~80',b:5,l:4,h:2,r:0.5},{d:10,d1:5,L:'20~100',b:6,l:5,h:2.5,r:0.5},{d:12,d1:6.3,L:'24~120',b:8,l:6,h:3.2,r:1},{d:14,d1:8,L:'28~140',b:8,l:7,h:3.2,r:1},{d:16,d1:8,L:'32~160',b:10,l:8,h:4,r:1},{d:18,d1:10,L:'35~180',b:10,l:9,h:4,r:1},{d:20,d1:10,L:'40~200',b:12,l:10,h:5,r:1},{d:22,d1:10,L:'45~200',b:12,l:11,h:5,r:1},{d:25,d1:13,L:'50~220',b:14,l:12.5,h:6.3,r:1.5},{d:30,d1:13,L:'60~250',b:16,l:15,h:6.3,r:1.5},{d:36,d1:16,L:'70~280',b:20,l:18,h:8,r:2},{d:40,d1:16,L:'80~300',b:22,l:20,h:8,r:2},{d:45,d1:20,L:'90~320',b:24,l:22.5,h:8,r:2},{d:50,d1:20,L:'100~350',b:25,l:25,h:10,r:2},{d:60,d1:25,L:'120~400',b:30,l:30,h:10,r:3}];
+const ANCHOR_BOLT=[{d:6,L:'80~160',b:24,h:41,dd:20,r:12,x:2.5},{d:8,L:'120~220',b:28,h:46,dd:20,r:12,x:3.2},{d:10,L:'160~300',b:32,h:65,dd:30,r:16,x:3.8},{d:12,L:'160~400',b:36,h:82,dd:40,r:20,x:4.2},{d:16,L:'220~500',b:44,h:93,dd:50,r:25,x:5},{d:20,L:'300~630',b:52,h:127,dd:60,r:30,x:6},{d:24,L:'300~800',b:60,h:139,dd:70,r:35,x:7},{d:30,L:'400~1000',b:72,h:192,dd:85,r:45,x:8},{d:36,L:'500~1250',b:84,h:217,dd:95,r:52,x:9.5},{d:42,L:'630~1500',b:96,h:235,dd:110,r:65,x:11},{d:48,L:'630~1600',b:108,h:250,dd:120,r:75,x:12}];
+// 销类扩展 — 圆柱销 GB/T 119.1 + 圆锥销 GB/T 117
+// GB/T 879.1-2018 弹性圆柱销 直槽 重型 (弹簧钢)
+const SPRING_PIN=[{d:1,d1:1.3,s:0.2,L:'4~12'},{d:1.5,d1:1.8,s:0.3,L:'4~16'},{d:2,d1:2.4,s:0.4,L:'4~20'},{d:2.5,d1:2.9,s:0.5,L:'4~25'},{d:3,d1:3.5,s:0.6,L:'4~30'},{d:4,d1:4.6,s:0.8,L:'4~40'},{d:5,d1:5.6,s:1.0,L:'5~50'},{d:6,d1:6.8,s:1.2,L:'6~60'},{d:8,d1:8.8,s:1.6,L:'8~80'},{d:10,d1:10.8,s:2.0,L:'10~100'},{d:12,d1:12.8,s:2.5,L:'12~120'},{d:16,d1:16.8,s:3.2,L:'16~160'},{d:20,d1:20.8,s:4.0,L:'20~200'}];
+// GB/T 93-2025 标准型弹簧垫圈 (2025新标) + GB/T 859-2025 轻型弹簧垫圈
+const SP_WASHER_93_2025=[{d:2,s:0.5,Hmin:1.25,b:0.6},{d:2.5,s:0.6,Hmin:1.5,b:0.75},{d:3,s:0.8,Hmin:2,b:1},{d:4,s:1.1,Hmin:2.75,b:1.2},{d:5,s:1.3,Hmin:3.25,b:1.5},{d:6,s:1.6,Hmin:4,b:1.8},{d:8,s:2.1,Hmin:5.25,b:2.4},{d:10,s:2.6,Hmin:6.5,b:3},{d:12,s:3.1,Hmin:7.75,b:3.5},{d:14,s:3.6,Hmin:9,b:4},{d:16,s:4.1,Hmin:10.25,b:4.5},{d:18,s:4.5,Hmin:11.25,b:5},{d:20,s:5,Hmin:12.5,b:5.5},{d:22,s:5.5,Hmin:13.75,b:6},{d:24,s:6,Hmin:15,b:6.5},{d:27,s:6.8,Hmin:17,b:7.4},{d:30,s:7.5,Hmin:18.75,b:8},{d:36,s:9,Hmin:22.5,b:9.6}];
+
+const CYLINDRICAL_PIN=[{d:1,L:'4~10'},{d:1.5,L:'4~16'},{d:2,L:'6~20'},{d:2.5,L:'6~24'},{d:3,L:'8~30'},{d:4,L:'8~40'},{d:5,L:'10~50'},{d:6,L:'12~60'},{d:8,L:'14~80'},{d:10,L:'18~95'},{d:12,L:'22~140'},{d:16,L:'26~180'},{d:20,L:'35~200'},{d:25,L:'50~200'},{d:30,L:'60~200'},{d:36,L:'70~200'},{d:40,L:'80~200'},{d:50,L:'95~200'}];
+const TAPER_PIN=[{d:0.6,L:'2~8'},{d:0.8,L:'5~12'},{d:1,L:'6~16'},{d:1.5,L:'8~24'},{d:2,L:'10~35'},{d:2.5,L:'12~45'},{d:3,L:'14~55'},{d:4,L:'18~60'},{d:5,L:'22~80'},{d:6,L:'26~100'},{d:8,L:'35~140'},{d:10,L:'40~160'},{d:12,L:'45~180'},{d:16,L:'55~200'},{d:20,L:'70~200'},{d:25,L:'80~200'},{d:30,L:'90~200'},{d:40,L:'100~200'},{d:50,L:'120~230'}];
+// 挡圈 — 孔用弹性挡圈 GB/T 893-2017 + 轴用弹性挡圈 GB/T 894-2017
+const RETAIN_RING_HOLE=[{d0:8,d:8.7,s:0.6,d1:1,b:1.1},{d0:9,d:9.8,s:0.6,d1:1,b:1.1},{d0:10,d:10.8,s:0.8,d1:1,b:1.5},{d0:12,d:13,s:0.8,d1:1.7,b:1.7},{d0:14,d:15.1,s:1,d1:1.7,b:1.7},{d0:15,d:16.2,s:1,d1:1.7,b:1.7},{d0:16,d:17.3,s:1,d1:1.7,b:2.1},{d0:18,d:19.5,s:1,d1:2,b:2.1},{d0:20,d:21.5,s:1,d1:2,b:2.5},{d0:22,d:23.5,s:1,d1:2,b:2.5},{d0:24,d:25.5,s:1.2,d1:2,b:2.5},{d0:25,d:26.5,s:1.2,d1:2,b:2.5},{d0:26,d:27.5,s:1.2,d1:2,b:3.2},{d0:28,d:29.5,s:1.2,d1:2,b:3.2},{d0:30,d:32,s:1.2,d1:2.5,b:3.2},{d0:32,d:34,s:1.2,d1:2.5,b:3.2},{d0:35,d:37,s:1.5,d1:2.5,b:3.5},{d0:37,d:39,s:1.5,d1:2.5,b:3.5},{d0:40,d:42.5,s:1.75,d1:3,b:4.5},{d0:45,d:47.5,s:1.75,d1:3,b:4.5},{d0:50,d:53,s:2,d1:3,b:4.5},{d0:55,d:58,s:2,d1:3,b:5.5},{d0:60,d:63,s:2,d1:3,b:5.5},{d0:65,d:68,s:2.5,d1:3,b:5.5},{d0:70,d:73,s:2.5,d1:3,b:6},{d0:75,d:78,s:2.5,d1:3,b:6},{d0:80,d:83.5,s:2.5,d1:4,b:7},{d0:90,d:93.5,s:3,d1:4,b:7},{d0:100,d:103.5,s:3,d1:4,b:7}];
+const RETAIN_RING_SHAFT=[{d0:3,d:2.7,s:0.4,d1:0.8,b:0.8},{d0:4,d:3.7,s:0.4,d1:0.8,b:0.9},{d0:5,d:4.7,s:0.6,d1:1,b:1},{d0:6,d:5.6,s:0.6,d1:1,b:1.2},{d0:7,d:6.5,s:0.6,d1:1,b:1.5},{d0:8,d:7.4,s:0.8,d1:1.3,b:1.5},{d0:9,d:8.4,s:0.8,d1:1.3,b:1.7},{d0:10,d:9.3,s:1,d1:1.7,b:1.8},{d0:12,d:11,s:1,d1:1.7,b:2.1},{d0:14,d:12.9,s:1,d1:1.7,b:2.4},{d0:16,d:14.7,s:1,d1:1.7,b:2.8},{d0:18,d:16.5,s:1.2,d1:2,b:3},{d0:20,d:18.5,s:1.2,d1:2,b:3.3},{d0:22,d:20.5,s:1.2,d1:2,b:3.6},{d0:25,d:23.2,s:1.2,d1:2,b:3.9},{d0:28,d:25.9,s:1.5,d1:2,b:4.4},{d0:30,d:27.9,s:1.5,d1:2,b:4.7},{d0:32,d:29.5,s:1.5,d1:2.5,b:5},{d0:35,d:32.2,s:1.5,d1:2.5,b:5.4},{d0:38,d:35,s:1.5,d1:2.5,b:5.8},{d0:40,d:37,s:1.75,d1:3,b:6.2},{d0:45,d:41.5,s:1.75,d1:3,b:6.8},{d0:50,d:46,s:2,d1:3,b:7.5},{d0:55,d:51,s:2,d1:3,b:8.2},{d0:60,d:55.5,s:2,d1:3,b:8.7},{d0:65,d:60.5,s:2.5,d1:3,b:9.5},{d0:70,d:65,s:2.5,d1:3,b:10.3},{d0:80,d:74.5,s:2.5,d1:4,b:11.8},{d0:90,d:84.5,s:2.5,d1:4,b:13}];
+const DIAMETERS=[3,4,5,6,8,10,12,14,16,18,20,22,24,27,30,33,36,39,42,45,48,52,56,60,64];
+const GRADES=['4.6','4.8','5.6','5.8','6.8','8.8','9.8','10.9','12.9','A2-50','A2-70','A2-80','A4-50','A4-70','A4-80'];
+
+// ============================================================
+// 参数中文名称映射
+// ============================================================
+// 铆钉 — 开口型抽芯铆钉 GB/T 12618.1 (平圆头) / GB/T 12617.1 (沉头)
+const BLIND_RIVET_FLAT=[{d:2.4,dk:4.8,k:1,d1:2.5,hole:2.6,L:'4~12'},{d:3,dk:6,k:1.2,d1:3.1,hole:3.2,L:'4~16'},{d:3.2,dk:6.3,k:1.2,d1:3.3,hole:3.4,L:'5~20'},{d:4,dk:8,k:1.5,d1:4.1,hole:4.2,L:'6~25'},{d:4.8,dk:9.5,k:1.8,d1:4.9,hole:5.0,L:'8~30'},{d:5,dk:9.8,k:1.8,d1:5.1,hole:5.2,L:'8~30'},{d:6,dk:12,k:2.2,d1:6.1,hole:6.2,L:'10~35'},{d:6.4,dk:13,k:2.5,d1:6.5,hole:6.6,L:'12~40'}];
+const BLIND_RIVET_CSK=[{d:2.4,dk:4.5,k:0.8,d1:2.5,hole:2.6,L:'4~12'},{d:3,dk:5.5,k:1,d1:3.1,hole:3.2,L:'4~16'},{d:3.2,dk:5.8,k:1,d1:3.3,hole:3.4,L:'5~20'},{d:4,dk:7.5,k:1.3,d1:4.1,hole:4.2,L:'6~25'},{d:4.8,dk:9,k:1.5,d1:4.9,hole:5.0,L:'8~30'},{d:5,dk:9.3,k:1.5,d1:5.1,hole:5.2,L:'8~30'},{d:6,dk:11.3,k:1.8,d1:6.1,hole:6.2,L:'10~35'},{d:6.4,dk:12.5,k:2,d1:6.5,hole:6.6,L:'12~40'}];
+// 焊钉 — 圆柱头焊钉(电弧螺柱焊用) GB/T 10433-2024
+const WELD_STUD=[{d:8,dc:16,d1:11,h3:7,h:2.5,L:'30~100'},{d:10,dc:18,d1:13,h3:8,h:2.5,L:'40~150'},{d:13,dc:22,d1:17,h3:8,h:3,L:'50~200'},{d:16,dc:29,d1:21,h3:8,h:4.5,L:'60~250'},{d:19,dc:32,d1:23,h3:10,h:6,L:'80~300'},{d:22,dc:35,d1:29,h3:10,h:6,L:'80~350'},{d:25,dc:40,d1:31,h3:12,h:7,L:'100~500'}];
+
+const PN={
+'d':'公称直径 d','P':'螺距 P','k':'头部高度 K','s':'对边宽度 s','e':'对角宽度 e','boltD':'对应螺栓 d',
+'eA':'对角宽度 e(A级)','eB':'对角宽度 e(B级)','dw':'支承面直径 dw','dwA':'dw(A级)','dwB':'dw(B级)',
+'L':'公称长度 L','d2':'中径 d₂','d1':'小径 d₁','H':'三角形高度 H',
+'As':'应力截面积 Aₛ(mm²)','Ab1':'承载面积 Ab₁(mm²)',
+'grade':'性能等级','Rm_nom':'Rm公称(MPa)','Rm_min':'Rm最小(MPa)',
+'Rp02_nom':'Rp0.2公称(MPa)','Rp02_min':'Rp0.2最小(MPa)',
+'A':'伸长率/空间 A','Z':'断面收缩率 Z(%)','Sp':'保证应力 Sp(MPa)','dia':'适用直径',
+'m':'螺母高度 m','h12':'H12(mm)','h13':'H13(mm)','h14':'H14(mm)',
+'DbN':'Db N型内径','DbS':'Db S型内径','Dw':'套管外径 Dw',
+'S':'短旋合 S(mm)','N1':'中等旋合N₁(mm)','N2':'中等旋合N₂(mm)',
+'A1':'A₁(mm)','E':'E(mm)','M':'M(mm)','L1':'L₁(mm)','R':'R(mm)',
+'h_steel':'螺纹h(钢)','h_cast':'螺纹h(铸铁)','h_alum':'螺纹h(铝)',
+'H_steel':'攻丝H(钢)','H1_steel':'钻孔H₁(钢)',
+'dh':'孔直径 dh','D0':'平台外径 D₀','h1':'凸台高度 h₁','D2':'沉孔直径 D₂','h2':'沉孔深度 h₂','r':'圆角 r',
+'bolt':'适用螺栓','b1_open':'b₁呆扳手','b1_box':'b₁梅花','b1_combo':'b₁两用','b2':'头宽 b₂',
+'LA':'总长 LA','LB':'六角深 LB','dk':'头部直径 dk','t':'内六角深度 t',
+'d0':'公称直径 d₀','d1':'孔/端径 d₁','b':'宽度 b','a':'开口 a','c':'间隙 c',
+'bm1d':'bm(1d钢)','bm125d':'bm(1.25d铸铁)','bm15d':'bm(1.5d铝)','bm2d':'bm(2d软材)','b':'螺纹长度 b',
+'h':'厚度 h(mm)',
+'dc':'法兰直径 dc','coax':'同轴度 coax(mm)','headRun':'头部跳动 headRun(mm)','nutRun':'螺母跳动 nutRun(mm)','a1':'平行边距 a₁(mm)','a2':'垂直边距 a₂(mm)','pmin':'最小间距 pmin(mm)','pmax':'最大间距 pmax(mm)','D':'外径 D(mm)','S':'厚度 S(mm)','H':'自由高度 H(mm)','n':'齿数 n',
+'Fp_88':'保证载荷8.8S(N)','Fp_109':'保证载荷10.9S(N)','T_88':'扭矩8.8S(N·m)','T_109':'扭矩10.9S(N·m)','HVmin':'维氏硬度min(HV)','HVmax':'维氏硬度max(HV)','boltGrade':'适配螺栓等级','type':'螺母类型',
+};
+
+// ============================================================
+// 参数提示系统
+// ============================================================
+const PT={
+d:{title:'d — 公称直径（大径）',body:'螺栓螺纹的最大外径，是螺栓规格的"名字"。如M10螺栓d=10mm。这是选型第一参数，决定螺栓基本承载能力。',plain:'大白话：买螺栓说的"M10"，指d=10mm，是最粗的地方'},
+P:{title:'P — 螺距',body:'相邻两圈螺纹牙之间的轴向距离。粗牙螺纹螺距为标准规定值，细牙螺距更小、螺纹更密、自锁性更好。',plain:'大白话：螺纹一圈和下一圈的"步长"。细牙=步子小=更防松'},
+d2:{title:'d₂ — 中径',body:'螺纹牙宽与槽宽相等处的假想圆柱直径，是螺纹配合和公差计算的核心基准。实际螺纹中无法直接测量。',plain:'大白话：螺纹的"平均粗细"，不是最粗也不是最细'},
+d1:{title:'d₁ — 小径',body:'螺纹最细处直径（牙底），决定螺栓强度断面积。螺栓拉断时断在螺纹小径处。',plain:'大白话：螺纹的"腰"，最细的地方。螺栓拉断就从这里断'},
+H:{title:'H — 原始三角形高度',body:'螺纹理论牙型的等边三角形高度，H=0.866025×P。实际螺纹牙顶和牙底会被截去一部分。',plain:'大白话：螺纹理论"尖牙"高度，实际螺纹牙不是尖的'},
+k:{title:'K — 头部高度',body:'螺栓/螺钉头部的高度（厚度）。标准值由螺纹直径决定。太薄扳手打滑，太厚干涉相邻件。',plain:'大白话：螺栓头有多厚。太薄拧不住，太厚占地方'},
+s:{title:'s — 对边宽度',body:'六角头相对两平面间距离，即扳手开口尺寸。M10螺栓s=16mm用16mm扳手。',plain:'大白话：扳手卡住的那个宽度，M10用16的扳手'},
+e:{title:'e — 对角宽度',body:'六角头对角顶点间距离（最小值），决定螺栓头部安装空间。',plain:'大白话：六角头的"对角线"宽度，沉孔要比它大才能放进去'},
+eA:{title:'eA — 对角宽度(A级)',body:'A级产品等级的六角头对角宽度最小值，公差比B级更精密。',plain:'大白话：精密级六角头的对角线宽度'},
+eB:{title:'eB — 对角宽度(B级)',body:'B级产品等级的六角头对角宽度最小值，公差比A级略宽松。',plain:'大白话：普通级六角头的对角线宽度'},
+dw:{title:'dw — 支承面直径',body:'螺栓头部与被连接件接触的圆形支承面最小直径，决定预紧力表面压强。dw太小会压坏零件。',plain:'大白话：螺栓头下圆面大小。太小会把零件表面压出坑'},
+dwA:{title:'dwA — 支承面直径(A级)',body:'A级产品等级的螺栓头支承面直径最小值。',plain:'大白话：精密级螺栓头下面的圆面大小'},
+dwB:{title:'dwB — 支承面直径(B级)',body:'B级产品等级的螺栓头支承面直径最小值。',plain:'大白话：普通级螺栓头下面的圆面大小'},
+L:{title:'L — 公称长度',body:'螺栓从头部底面到杆端的总长度，不包括头部高度K。选型时L>总厚度+螺母+垫圈+2~3牙。',plain:'大白话：螺栓从头底下到尾巴尖的长度。要比拧的东西总厚再长一点'},
+grade:{title:'grade — 性能等级',body:'螺栓机械性能等级标记，如8.8、10.9。第一位数字=公称抗拉强度/100，第二位=屈强比×10。',plain:'大白话：螺栓"结实程度"的代号。8.8=抗拉800MPa，数字越大越结实'},
+Rm_nom:{title:'Rm公称 — 公称抗拉强度(MPa)',body:'材料抵抗拉断的公称最大应力。8.8级Rm公称=800MPa。',plain:'大白话：螺栓能扛多大拉力不拉断，8.8级=800这个数'},
+Rm_min:{title:'Rm最小 — 最小抗拉强度(MPa)',body:'标准规定必须达到的抗拉强度最低值。是质量检验的硬指标。',plain:'大白话：厂家必须达到的抗拉强度最低门槛'},
+Rp02_nom:{title:'Rp0.2公称 — 公称屈服强度(MPa)',body:'产生0.2%永久变形时的公称应力。螺栓拧紧不能超过此值，否则永久变形。',plain:'大白话：螺栓开始"永久变细"的门槛，拧太紧超了螺栓就废了'},
+Rp02_min:{title:'Rp0.2最小 — 最小屈服强度(MPa)',body:'标准规定必须达到的屈服强度最低值。',plain:'大白话：厂家必须达到的屈服强度最低门槛'},
+Sp:{title:'Sp — 保证应力(MPa)',body:'螺栓在保证载荷试验中不发生永久变形的最大应力。使用时预紧力应≤0.7×Sp×As。',plain:'大白话：螺栓"保底"能扛的应力，实际取70%才安全'},
+A:{title:'A — 断后伸长率(%)',body:'螺栓拉伸断裂后的伸长百分比。A值越大材料塑性越好，断裂前有明显变形预警。',plain:'大白话：螺栓拉断前能伸多长。伸得越长越有预兆越安全'},
+Z:{title:'Z — 断面收缩率(%)',body:'螺栓材料拉伸断裂后截面积缩小百分比。Z值越大塑性越好。',plain:'大白话：螺栓拉断时"腰"变细了多少。越细说明越韧'},
+dia:{title:'dia — 适用直径范围',body:'该性能等级适用的螺纹公称直径范围，如d≤16mm或d>16mm。',plain:'大白话：这个等级能用在多大的螺栓上'},
+m:{title:'m — 螺母高度',body:'螺母总高度（厚度）。标准螺母m≈0.8d，薄螺母m≈0.5d。',plain:'大白话：螺母有多厚，标准螺母大概直径的80%'},
+h12:{title:'H12 — 精装配通孔',body:'IT12级通孔公差，用于定位精度要求高的场合，孔比螺栓大0.1~0.3mm。',plain:'大白话：最紧的螺栓孔，孔和螺栓配合很贴'},
+h13:{title:'H13 — 中装配通孔',body:'IT13级通孔公差，最常用，孔比螺栓大0.3~0.6mm。',plain:'大白话：最常用的螺栓孔大小，方便穿但又不松'},
+h14:{title:'H14 — 粗装配通孔',body:'IT14级通孔公差，用于粗糙面或涂层螺栓，孔比螺栓大0.6~1mm。',plain:'大白话：最大最宽松的螺栓孔'},
+DbN:{title:'DbN — 套管内径(N型)',body:'DIN 2510-7标准系列受力套管内径。N型=标准型内径略大。',plain:'大白话：标准套管的孔有多大'},
+DbS:{title:'DbS — 套管内径(S型)',body:'DIN 2510-7重载系列受力套管内径。S型=重载型内径更小、壁更厚。',plain:'大白话：重载套管的孔有多大，孔小壁厚更结实'},
+Dw:{title:'Dw — 套管外径',body:'受力套管的外径，决定被连接件上需开的孔大小。',plain:'大白话：套管外面有多粗，零件上要开多大的孔'},
+As:{title:'Aₛ — 应力截面积(mm²)',body:'螺栓在螺纹处承受拉力时的有效截面积。As≈0.7854×(d-0.9382P)²。',plain:'大白话：螺栓能扛多大拉力的"有效面积"'},
+Ab1:{title:'Ab₁ — 承载面积(mm²)',body:'螺栓头(螺母)支承面与被连接件接触面积。Ab1=π/4×(dw²-dh²)。铝/塑料件必须校核！',plain:'大白话：螺栓头下真正"压着"零件的面积。铝合金件太小会压出坑'},
+S:{title:'S — 短旋合长度(mm)',body:'螺纹旋合长度最短分组，啮合牙数最少。仅用于紧凑空间，强度偏低。',plain:'大白话：螺母和螺栓咬着的最短长度，空间紧张时不得不用'},
+N1:{title:'N₁ — 中等旋合长度起始(mm)',body:'标准旋合长度分组下限值，默认推荐使用。',plain:'大白话：标准咬合长度的最小要求'},
+N2:{title:'N₂ — 中等旋合长度终止(mm)',body:'标准旋合长度分组上限值。平衡强度、工艺性和经济性。',plain:'大白话：标准咬合长度的最大范围'},
+A1:{title:'A₁ — 扳手空间宽度(mm)',body:'JB/ZQ 4005扳手操作所需宽度空间，用于设计相邻螺栓间距。',plain:'大白话：扳手横向要占多宽，相邻螺栓要隔多远'},
+E:{title:'E — 扳手宽度(mm)',body:'JB/ZQ 4005扳手操作包络尺寸之一。',plain:'大白话：扳手卡住部位的宽度空间'},
+M:{title:'M — 螺栓间距(mm)',body:'JB/ZQ 4005相邻螺栓轴线间最小距离。',plain:'大白话：相邻两个螺栓孔最少隔多远'},
+L1:{title:'L₁ — 操作长度(mm)',body:'JB/ZQ 4005扳手沿螺栓轴线方向的操作长度。',plain:'大白话：扳手从头到尾占多长，螺栓要留多少纵向空间'},
+R:{title:'R — 圆角半径(mm)',body:'扳手空间包络圆角半径，设计时圆角不小于此值。',plain:'大白话：扳手空间角落的圆角要多大'},
+h_steel:{title:'h(钢) — 螺纹深度(mm)',body:'钢件上有效螺纹深度。',plain:'大白话：钢件上要拧进去多深的螺纹'},
+h_cast:{title:'h(铸铁) — 螺纹深度(mm)',body:'铸铁件上有效螺纹深度，因为铸铁强度低需更大深度。',plain:'大白话：铸铁件上要拧进去多深的螺纹'},
+h_alum:{title:'h(铝) — 螺纹深度(mm)',body:'铝合金件上有效螺纹深度。铝合金最软需要最大深度。',plain:'大白话：铝合金上要拧进去多深的螺纹'},
+H_steel:{title:'H(钢) — 攻丝总深度(mm)',body:'钢件上丝锥攻入的总深度，H₁=H+(2~3)P。',plain:'大白话：丝锥在钢件上攻进去的总深'},
+H1_steel:{title:'H₁(钢) — 钻孔深度(mm)',body:'钢件上钻孔总深度，H₂=H₁+0.7d，给丝锥留底部空间。',plain:'大白话：钻头在钢件上钻进去的总深，比攻丝深'},
+dh:{title:'dh — 螺栓孔直径(mm)',body:'被连接件上螺栓通孔的直径，按GB/T 5277选用H12/H13/H14。',plain:'大白话：零件上螺栓穿过的孔开多大'},
+D0:{title:'D₀ — 平台外径(mm)',body:'螺栓孔座面(凸台)外径，一般D₀≈2d~2.5d。太小则压强过大。',plain:'大白话：螺栓孔周围"台面"有多宽'},
+h1:{title:'h₁ — 凸台高度(mm)',body:'零件上螺栓孔凸台(加厚缘)高度，一般h₁≈0.5d~d。增加局部刚度。',plain:'大白话：螺栓孔周围凸起来多高'},
+D2:{title:'D₂ — 沉孔直径(mm)',body:'螺栓头沉孔直径，应略大于螺栓头对角宽度e。',plain:'大白话：沉孔直径开多大，要比螺栓头对角线还宽'},
+h2:{title:'h₂ — 沉孔深度(mm)',body:'螺栓头沉入被连接件的深度，使头部与表面齐平。',plain:'大白话：螺栓头"埋"进零件多深'},
+r:{title:'r — 圆角半径(mm)',body:'螺栓头与杆部过渡圆角或沉孔底部圆角半径，减小应力集中。',plain:'大白话：螺栓头根部"拐弯"的圆弧，太尖螺栓就从这断'},
+a1:{title:'a₁ — 平行边距(mm)',body:'TB/T 3246.6规定的平行于受力方向的螺栓中心到板边最小距离。',plain:'大白话：顺力方向的边距，太近会撕裂'},
+a2:{title:'a₂ — 垂直边距(mm)',body:'TB/T 3246.6规定的垂直于受力方向的螺栓中心到板边最小距离。',plain:'大白话：横力方向的边距'},
+pmin:{title:'pmin — 最小螺栓间距(mm)',body:'TB/T 3246.6规定的相邻螺栓轴线最小间距。',plain:'大白话：相邻螺栓最少隔多远'},
+pmax:{title:'pmax — 最大螺栓间距(mm)',body:'TB/T 3246.6规定的相邻螺栓轴线最大间距，超过则密封不严。',plain:'大白话：相邻螺栓最远隔多远，太远了密封不好'},
+coax:{title:'coax — 同轴度(mm)',body:'TB/T 3246.4螺栓孔轴线与理想轴线的最大偏移量。',plain:'大白话：螺栓孔位置精度，孔打偏了多少'},
+headRun:{title:'headRun — 头部端面跳动(mm)',body:'TB/T 3246.4螺栓头部支承面对螺纹轴线的垂直度公差。',plain:'大白话：螺栓头端面平不平，歪了多少'},
+nutRun:{title:'nutRun — 螺母端面跳动(mm)',body:'TB/T 3246.4螺母支承面对螺纹轴线的垂直度公差。',plain:'大白话：螺母端面平不平'},
+bolt:{title:'bolt — 适用螺栓规格',body:'该扳手规格对应的螺栓公称直径范围。',plain:'大白话：这个尺寸的扳手能拧多大的螺栓'},
+b1_open:{title:'b₁(呆扳手) — 头部长度(mm)',body:'呆扳手头部从中心到最远端的距离，b₁≈2.1s+7。',plain:'大白话：呆扳手头有多长'},
+b1_box:{title:'b₁(梅花扳手) — 头部长度(mm)',body:'梅花扳手头部从中心到最远端的距离，b₁≈1.8s+6。',plain:'大白话：梅花扳手头有多长'},
+b1_combo:{title:'b₁(两用扳手) — 头部长度(mm)',body:'两用扳手（一端呆一端梅）的头部最大长度。',plain:'大白话：两用扳手头最长的那端有多长'},
+b2:{title:'b₂ — 扳手头宽(mm)',body:'扳手头部最大宽度（横向尺寸），b₂≈1.5s+2。',plain:'大白话：扳手头横向有多宽，相邻螺栓隔多远不打架'},
+LA:{title:'LA — 套筒总长(mm)',body:'手动套筒从端面到尾端的总长度。',plain:'大白话：套筒从头到尾有多长'},
+LB:{title:'LB — 六角孔深(mm)',body:'套筒六角孔的有效深度，从端面到六角底部距离。太浅容易滑牙。',plain:'大白话：套筒能"咬"住螺母多深'},
+dk:{title:'dk — 头部直径(mm)',body:'螺钉头部最大直径。内六角/沉头螺钉的头部大小。',plain:'大白话：螺丝头有多宽'},
+t:{title:'t — 内六角深度(mm)',body:'内六角扳手插入螺钉头六角孔的深度最小值。太浅容易打滑。',plain:'大白话：内六角扳手插进去多深，太浅容易拧花'},
+dc:{title:'dc — 法兰直径(mm)',body:'六角法兰面螺栓的法兰(凸缘)外径。法兰起垫圈+防松双重作用。',plain:'大白话：法兰螺栓那个"盘子"有多宽，自带垫圈效果'},
+dt:{title:'dt — 锥端直径(mm)',body:'紧定螺钉锥形端部的最大直径。',plain:'大白话：紧定螺钉尖头的粗细'},
+dz:{title:'dz — 凹端直径(mm)',body:'紧定螺钉凹坑端部的凹坑直径。',plain:'大白话：紧定螺钉"碗状"凹坑的直径'},
+dp:{title:'dp — 圆柱端直径(mm)',body:'紧定螺钉圆柱形端部的直径。用于定位或传递轻载荷。',plain:'大白话：紧定螺钉平头那端的粗细'},
+b:{title:'b — 螺纹长度(mm)',body:'螺栓杆部螺纹段的长度。全螺纹螺栓b≈L，半螺纹螺栓b为固定值。',plain:'大白话：光杆到螺纹的转换位置。有光杆更结实(抗剪)'},
+h:{title:'h/S — 厚度(mm)',body:'垫圈的厚度。标准垫圈厚度按规格确定。太薄容易压扁。',plain:'大白话：垫圈有多厚。厚垫圈承压好'},
+D:{title:'D — 外径(mm)',body:'锁紧垫圈的外径尺寸。',plain:'大白话：锁紧垫圈外面最宽的地方'},
+n:{title:'n — 起子槽宽度(mm)',body:'开槽螺钉头部一字槽的宽度，即螺丝刀刀口宽度。',plain:'大白话：一字螺丝刀的刀口要多宽'},
+bm:{title:'bm — 旋入机体深度(mm)',body:'双头螺柱旋入机体的螺纹长度。GB/T 897 bm=1d(钢/青铜), 898 bm=1.25d(铸铁HT200), 899 bm=1.5d(铸铁HT250/铝), 900 bm=2d(铝合金/轻合金)。',plain:'大白话：螺柱拧进零件那一头的长度。材料越软bm越长'},
+Fp_88:{title:'Fp(8.8S) — 8.8级保证载荷(N)',body:'GB/T 1231-2024规定的8.8S级高强度螺栓连接副的保证载荷值，是出厂检验关键指标。',plain:'大白话：8.8级钢结构螺栓\"保底\"能扛的拉力'},
+Fp_109:{title:'Fp(10.9S) — 10.9级保证载荷(N)',body:'GB/T 1231-2024规定的10.9S级高强度螺栓连接副的保证载荷值。',plain:'大白话：10.9级钢结构螺栓\"保底\"能扛的拉力'},
+T_88:{title:'T(8.8S) — 8.8级拧紧扭矩(N·m)',body:'GB/T 1231-2024规定的8.8S级螺栓推荐拧紧扭矩，按K=0.110~0.150计算。',plain:'大白话：拧8.8级钢结构螺栓用多大劲'},
+T_109:{title:'T(10.9S) — 10.9级拧紧扭矩(N·m)',body:'GB/T 1231-2024规定的10.9S级螺栓推荐拧紧扭矩。',plain:'大白话：拧10.9级钢结构螺栓用多大劲'},
+HVmin:{title:'HVmin — 最小维氏硬度',body:'标准规定必须达到的最低维氏硬度值，是材料性能的硬指标。',plain:'大白话：材料硬度不能低于这个数'},
+HVmax:{title:'HVmax — 最大维氏硬度',body:'标准规定的最高维氏硬度值上限，硬度过高材料变脆。',plain:'大白话：材料硬度不能超过这个数，太硬容易脆断'},
+boltGrade:{title:'boltGrade — 适配螺栓等级',body:'该垫圈硬度等级适配的螺栓性能等级范围。如200HV垫圈适配≤8.8级螺栓。',plain:'大白话：这个垫圈能配多强的螺栓用'},
+type:{title:'type — 螺母类型',body:'螺母的产品类型，如1型、2型、薄螺母，决定适用场合和承载能力。',plain:'大白话：螺母是标准厚度还是薄款还是加厚款'},
+};
+
+// ============================================================
+// 面板定义
+// ============================================================
+const PD={
+bolt:{t:'🔩 螺栓尺寸 (GB/T 5782)',html:1,note:'GB/T 5782/5783/5784/5789/16674 |《机械设计手册》第6版'},
+thread:{t:'📏 螺纹基本尺寸 (GB/T 196)',data:THREAD_COARSE,cols:['d','P','d2','d1','H'],note:'GB/T 196-2003 普通螺纹基本尺寸 ≡ ISO 724 | H=0.866025×P'},
+mech:{t:'⚡ 机械性能 (GB/T 3098系列)',html:1},
+nut:{t:'🔧 螺母尺寸 (GB/T 6170/6171/6175)',html:1},
+hole:{t:'🕳️ 通孔尺寸 (GB/T 5277)',data:CLEARANCE_HOLE,cols:['d','h12','h13','h14'],note:'GB/T 5277-1985 ≡ ISO 273 | H12精 H13中 H14粗'},
+washer:{t:'🔘 垫圈',html:1},
+sleeve:{t:'📐 受力套管 (DIN 2510-7)',data:SLEEVE,cols:['d','DbN','DbS','Dw'],note:'DIN 2510-7:2021 | N型标准 S型重载'},
+stress:{t:'📊 应力截面积 (GB/T 16823.1)',data:STRESS_AREA,cols:['d','P','As','Ab1'],note:'GB/T 16823.1-1997 | Aₛ≈0.7854×(d-0.9382P)²'},
+engage:{t:'🔄 旋合长度 (GB/T 197)',data:ENGAGE_LEN,cols:['d','P','S','N1','N2','L'],note:'GB/T 197-2018 ≡ ISO 965-1 | S短 N中 L长'},
+clamp:{t:'🔒 扳手空间 (JB/ZQ 4005)',data:WRENCH_SPACE,cols:['d','s','A','A1','E','M','L','L1','R'],note:'JB/ZQ 4005-2006 |《机械设计手册》第6版'},
+tapping:{t:'🔨 攻丝深度+底孔直径',html:1},
+boss:{t:'🏗️ 凸台尺寸',data:BOSS_DIM,cols:['d','dh','D0','h1','D2','h2'],note:'《实用紧固件手册》第4版 | D₀≈2d~2.5d'},
+tbt:{t:'🚂 机车车辆连接设计 (TB/T 3246)',html:1},
+'wrench-head':{t:'🔧 扳手头外形 (GB/T 4389)',data:WRENCH_HEAD,cols:['s','bolt','b1_open','b1_box','b1_combo','b2'],note:'GB/T 4389-2013 | b₁≈2.1s+7(呆) b₁≈1.8s+6(梅)'},
+socket:{t:'🔌 套筒参数 (GB/T 3390.1)',html:1},
+'hex-socket':{t:'⚙️ 内六角头 (GB/T 70.1/70.2)',html:1},
+marking:{t:'🏷️ 紧固件标记 (GB/T 1237)',html:1},
+'heat-treat':{t:'🔥 材料热处理 (GB/T 3098.1)',html:1},
+coating:{t:'🎨 表面涂层与防腐蚀 (GB/T 5267系列 + TB/T 3246.5)',html:1},
+csk:{t:'📐 沉头螺钉 (GB/T 819/70.3)',html:1},
+'sp-washer':{t:'🔄 弹垫/锁紧垫圈 (GB/T 93/7244/859/861/862)',html:1},
+wind:{t:'🌬️ 风能/预载荷高强度连接 (GB/T 33628 / 32076系列 / NB/T)',html:1},
+flange:{t:'🔩 六角法兰面螺栓 (GB/T 5789/16674)',html:1},
+stud:{t:'📌 双头螺柱 (GB/T 897~901)',html:1},
+'set-screw':{t:'🔧 紧定螺钉 (GB/T 71~80)',html:1},
+'machine-screw':{t:'💻 机器螺钉 (GB/T 818 十字槽盘头 / GB/T 65 开槽圆柱头)',html:1},
+'tap-screw':{t:'🔩 自攻螺钉 (GB/T 845/846/847/5285 ST螺纹系列)',html:1},
+assembly:{t:'📦 组合螺钉/螺栓 (GB/T 9074 预装配系列)',html:1},
+pin:{t:'📎 销 (GB/T 119.1 圆柱销 / GB/T 117 圆锥销 / GB/T 882 销轴 / GB/T 91 开口销)',html:1},
+anchor:{t:'⚓ 地脚螺栓 (GB/T 799)',html:1},
+'retaining-ring':{t:'🔄 挡圈 (GB/T 893 孔用 / GB/T 894 轴用弹性挡圈)',html:1},
+'standard-sys':{t:'📋 紧固件标准体系 (ICS 21.060 · 680项国标 · 200+标准号)',html:1},
+rivet:{t:'🔗 抽芯铆钉 (GB/T 12617 沉头 / GB/T 12618 平圆头)',html:1},
+'weld-stud':{t:'🔌 圆柱头焊钉 (GB/T 10433-2024 电弧螺柱焊用)',html:1},
+};
+
+// ============================================================
+// 核心功能
+// ============================================================
+function getThread(d,P){var t=THREAD_COARSE.find(function(x){return x.d===d&&x.P===P});if(!t)t=THREAD_FINE.find(function(x){return x.d===d&&x.P===P});return t}
+function getBolt(d,s){
+  var databases={
+    '5780':BOLT_5780,
+    '5781':BOLT_5781,
+    '5782':BOLT_5782,
+    '5783':BOLT_5783,
+    '5785':BOLT_5785,
+    '70_1':HEX_SOCKET_SCREW
+  };
+  var data=databases[s];
+  if(!data)return null;
+  return data.find(function(b){return b.d===d})||null;
+}
+
+function init(){
+  var sd=document.getElementById('selDia');
+  if(!sd){return}
+  DIAMETERS.forEach(function(d){var o=document.createElement('option');o.value=d;o.textContent='M'+d;sd.appendChild(o)});
+  sd.value=10;
+  loadTolOptions(10);
+  var sg=document.getElementById('selGrade');
+  if(sg){GRADES.forEach(function(g){var o=document.createElement('option');o.value=g;o.textContent=g+'级';sg.appendChild(o)});sg.value='8.8';}else{}
+  onDiaChange();queryAll();
+  }
+
+function onDiaChange(){
+  var d=parseFloat(document.getElementById('selDia').value);
+  var sp=document.getElementById('selPitch');sp.innerHTML='';
+  var c=THREAD_COARSE.find(function(t){return t.d===d});
+  if(c){var o=document.createElement('option');o.value=c.P;o.textContent=c.P+' (粗牙)';sp.appendChild(o)}
+  var fs=THREAD_FINE.filter(function(t){return t.d===d});
+  fs.forEach(function(f){var o=document.createElement('option');o.value=f.P;o.textContent=f.P+' (细牙)';sp.appendChild(o)});
+  var qr=document.querySelectorAll('#quickRefBody tr');qr.forEach(function(r){r.style.background=''});var dm='M'+d;qr.forEach(function(r){if(r.cells[0]&&r.cells[0].textContent.trim()===dm){r.style.background='#e8f0fe';r.style.fontWeight='600'}});
+  loadTolOptions(d);
+}
+function onPitchChange(){}
+function onBoltStdChange(){}
+function onGradeChange(){}
+function onNutStdChange(){queryAll()}
+function onWasherStdChange(){queryAll()}
+var tolAutoMatch=true; // 默认开启自动匹配
+
+function toggleTolLock(){
+  tolAutoMatch=!tolAutoMatch;
+  var btn=document.getElementById('tolLockBtn');
+  if(tolAutoMatch){
+    btn.style.borderColor='#0d904f';btn.style.background='#e8f5e9';btn.style.color='#0d904f';
+    btn.textContent='🔗';btn.title='自动匹配：外内螺纹联动推荐';
+    // 重新同步
+    var ext=document.getElementById('selTolExt').value;
+    if(TOL_MATCH[ext])document.getElementById('selTolInt').value=TOL_MATCH[ext];
+  }else{
+    btn.style.borderColor='#e04f16';btn.style.background='#fff3e0';btn.style.color='#e04f16';
+    btn.textContent='🔓';btn.title='独立选择：外内螺纹可自由搭配';
+  }
+  queryAll();
+}
+
+function onTolChange(e){
+  var changedId = e&&e.target?e.target.id:'';
+  var selExt = document.getElementById('selTolExt');
+  var selInt = document.getElementById('selTolInt');
+  if(tolAutoMatch){
+    if(changedId==='selTolExt'||!changedId){
+      var extVal = selExt.value;
+      if(TOL_MATCH[extVal]) selInt.value = TOL_MATCH[extVal];
+    }
+    if(changedId==='selTolInt'){
+      var intVal = selInt.value;
+      if(TOL_MATCH_REV[intVal]) selExt.value = TOL_MATCH_REV[intVal];
+    }
+  }
+  queryAll();
+}
+
+// 根据直径动态填充公差下拉选项
+function loadTolOptions(d){
+  var se=document.getElementById('selTolExt');
+  var si=document.getElementById('selTolInt');
+  if(!se||!si)return;
+  var prevExt=se.value||'6g';
+  var prevInt=si.value||'6H';
+  se.innerHTML='';
+  TOL_EXT_OPTIONS.forEach(function(o){var opt=document.createElement('option');opt.value=o.v;opt.textContent=o.label;se.appendChild(opt)});
+  si.innerHTML='';
+  TOL_INT_OPTIONS.forEach(function(o){var opt=document.createElement('option');opt.value=o.v;opt.textContent=o.label;si.appendChild(opt)});
+  // 恢复之前选择的或默认值
+  if(TOL_EXT_OPTIONS.find(function(o){return o.v===prevExt}))se.value=prevExt;else se.value='6g';
+  if(TOL_INT_OPTIONS.find(function(o){return o.v===prevInt}))si.value=prevInt;else si.value='6H';
+}
+
+function switchTab(tab){
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
+  var tt=document.querySelector('.tab[data-tab="'+tab+'"]');
+  if(tt){tt.classList.add('active');document.title='🔩 '+tt.textContent.trim()+' - 紧固件尺寸大全'}
+  renderPanel(tab);
+  try{localStorage.setItem('lastTab',tab)}catch(e){}
+}
+
+function renderTable(data,cols,selD){
+  var h='<div class="scroll-table"><table><thead><tr>';
+  cols.forEach(function(c){h+='<th data-tip="'+c+'">'+(PN[c]||c)+'</th>'});
+  h+='</tr></thead><tbody>';
+  data.forEach(function(r){
+    var hl=(r.d===selD||r.s===selD);h+='<tr'+(hl?' class="highlight"':'')+'>';
+    cols.forEach(function(c){h+='<td>'+(r[c]!==undefined?r[c]:'-')+'</td>'});
+    h+='</tr>';
+  });
+  h+='</tbody></table></div>';
+  return h;
+}
+
+function renderPanel(tab){
+  var c=document.getElementById('panelContainer');
+  var d=PD[tab];
+  if(!d){c.innerHTML='';return}
+  var h='<div class="panel-title">'+d.t+'</div>';
+  h+='<div style="text-align:right;margin-bottom:4px"><button id="copyBtn" onclick="copyTable()" style="font-size:10px;padding:2px 8px;border:1px solid var(--border);border-radius:4px;background:var(--card);color:var(--text);cursor:pointer" title="复制当前面板所有表格数据到剪贴板(可直接粘贴到Excel)">📋 复制表格</button></div>';
+  
+  if(d.html){
+    if(tab==='bolt')h+=renderBoltHTML();
+    else if(tab==='tbt')h+=renderTBT_HTML();
+    else if(tab==='nut')h+=renderNutHTML();
+    else if(tab==='tapping')h+=renderTappingHTML();
+    else if(tab==='washer')h+=renderWasherHTML();
+    else if(tab==='sp-washer')h+=renderSpWasherHTML();
+    else if(tab==='hex-socket')h+=renderHexSocketHTML();
+    else if(tab==='socket')h+=renderSocketHTML();
+    else if(tab==='marking')h+=renderMarkingHTML();
+    else if(tab==='heat-treat')h+=renderHeatTreatHTML();
+    else if(tab==='coating')h+=renderCoatingHTML();
+    else if(tab==='standard-sys')h+=renderStandardSysHTML();
+    else if(tab==='mech')h+=renderMechHTML();
+    else if(tab==='wind')h+=renderWindHTML();
+    else if(tab==='csk')h+=renderCskHTML();
+    else if(tab==='flange')h+=renderFlangeHTML();
+    else if(tab==='stud')h+=renderStudHTML();
+    else if(tab==='set-screw')h+=renderSetScrewHTML();
+    else if(tab==='machine-screw')h+=renderMachineScrewHTML();
+    else if(tab==='tap-screw')h+=renderTapScrewHTML();
+    else if(tab==='assembly')h+=renderAssemblyHTML();
+    else if(tab==='pin')h+=renderPinHTML();
+    else if(tab==='retaining-ring')h+=renderRetainingRingHTML();
+    else if(tab==='rivet')h+=renderRivetHTML();
+    else if(tab==='weld-stud')h+=renderWeldStudHTML();
+    else if(tab==='anchor')h+=renderAnchorHTML();
+  }else if(d.data){
+    var sd=parseFloat(document.getElementById('selDia').value);
+    h+=renderTable(d.data,d.cols,sd);
+    if(d.note)h+='<div class="note">'+d.note+'</div>';
+  }
+  c.innerHTML=h;
+}
+
+// ============================================================
+// 面板HTML渲染函数
+// ============================================================
+function renderTappingHTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  h+='<div class="panel-subtitle">螺纹底孔直径 + 攻丝深度 (GB/T 196 + 《机械设计手册》)</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>d</th><th>P</th><th style="background:#fff3e0">底孔≈d-P</th><th>钢h</th><th>铸铁h</th><th>铝h</th><th>钢H总</th><th>钢钻深</th></tr></thead><tbody>';
+  for(var i=0;i<TAPPING_DEPTH.length;i++){
+    var r=TAPPING_DEPTH[i];
+    var drill=(r.d-r.P).toFixed(1);
+    var hl=(sd&&r.d===sd)?' class="hl"':'';
+    h+='<tr'+hl+'><td><b>M'+r.d+'</b></td><td>'+r.P+'</td><td style="background:#fff8e1;font-weight:bold">'+drill+'</td><td>'+r.h_steel+'</td><td>'+r.h_cast+'</td><td>'+r.h_alum+'</td><td>'+r.H_steel+'</td><td>'+r.H1_steel+'</td></tr>';
+  }
+  h+='</tbody></table></div>';
+  h+='<div class="note">底孔≈d-P (75%螺纹啮合率) | 钢件:抗拉≤800MPa | 铸铁:HT200 | 铝:铝合金 | H₁=有效螺纹+2~3P 钻深=H₁+0.7d | 数据来源《机械设计手册》第6版</div>';
+  return h;
+}
+function renderNutHTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 6170 1型六角螺母 ≡ ISO 4032</div>';
+  h+=renderTable(NUT_6170,['d','P','s','e','m','dw'],sd);
+  h+='<div class="panel-subtitle">GB/T 6171 1型六角螺母 细牙 ≡ ISO 8673</div>';
+  h+=renderTable(NUT_6171,['d','P','s','e','m'],sd);
+  h+='<div class="panel-subtitle">GB/T 6175 2型六角螺母 / GB/T 6176 2型细牙</div>';
+  h+=renderTable(NUT_6175,['d','P','s','e','m'],sd);
+  h+='<div class="panel-subtitle">GB/T 6172.1-2016 六角薄螺母 ≡ ISO 4035 (m≈0.5×1型)</div>';
+  h+=renderTable(NUT_6172,['d','P','s','e','m'],sd);
+  h+='<div class="note">薄螺母用于空间受限或双螺母对顶防松 | 对边s与标准螺母相同 仅高度减半</div>';
+  h+='<div class="panel-subtitle">GB/T 6177.1-2016 六角法兰面螺母 ≡ ISO 4161</div>';
+  h+=renderTable(NUT_6177,['d','P','s','e','m','dc'],sd);
+  h+='<div class="note">自带法兰面 无需垫圈 | 增大接触面积 防松效果优于标准螺母</div>';
+  h+='<div class="panel-subtitle">GB/T 889.1-2015 非金属嵌件六角锁紧螺母 ≡ ISO 10511</div>';
+  h+=renderTable(NUT_889,['d','P','s','e','m','h'],sd);
+  h+='<div class="note">尼龙嵌圈(h=有效锁紧高度) | 工作温度-50°C~+120°C | 不可重复使用超过5次 | 全金属锁紧螺母见GB/T 6187</div>';
+  h+='<div class="panel-subtitle">GB/T 6187.1-2016 2型全金属六角锁紧螺母 (高温型)</div>';
+  h+=renderTable(NUT_6187,['d','P','s','e','m','h'],sd);
+  h+='<div class="note">顶部螺纹变形锁紧 无嵌件 | 工作温度-50°C~+300°C | 重复使用性能优于尼龙锁紧 | 适用于高温/强振动场合</div>';
+  return h;
+}
+function renderWasherHTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 5286-2001 平垫圈总方案 — 三系列优选尺寸对照</div>';
+  h+=render5286Table(WASHER_5286,sd);
+  h+='<div class="panel-subtitle">GB/T 97.1-2002 平垫圈 A级 (标准系列)</div>';
+  h+=renderTable(WASHER_97,['d','d1','d2','h'],sd);
+  h+='<div class="note">材料:Q215/Q235 硬度≥200HV | d=1.6~64mm</div>';
+  h+='<div class="panel-subtitle">GB/T 97.2-2002 平垫圈 倒角型 A级</div>';
+  h+=renderTable(WASHER_97_2,['d','d1','d2','h'],sd);
+  h+='<div class="note">带倒角 从d=5mm起</div>';
+  h+='<div class="panel-subtitle">GB/T 97.3-2000 销轴用平垫圈</div>';
+  h+=renderTable(WASHER_97_3,['d','d1','d2','h'],sd);
+  h+='<div class="note">性能等级:100HV/140HV/200HV/300HV | d=3~100mm</div>';
+  h+='<div class="panel-subtitle">GB/T 97.4-2002 平垫圈 用于螺钉和垫圈组合件</div>';
+  h+='<div style="font-size:12px;font-weight:bold;color:var(--accent);margin:4px 0 2px">N型 (标准系列) d=2~12mm</div>';
+  h+=renderTable(WASHER_97_4N,['d','d1','d2','h'],sd);
+  h+='<div style="font-size:12px;font-weight:bold;color:var(--accent);margin:4px 0 2px">L型 (大系列) d=2~12mm</div>';
+  h+=renderTable(WASHER_97_4L,['d','d1','d2','h'],sd);
+  h+='<div class="panel-subtitle">GB/T 97.5-2002 平垫圈 用于自攻螺钉和垫圈组合件</div>';
+  h+='<div style="font-size:12px;font-weight:bold;color:var(--accent);margin:4px 0 2px">N型 (标准系列) d=2.2~6.3mm</div>';
+  h+=renderTable(WASHER_97_5N,['d','d1','d2','h'],sd);
+  h+='<div style="font-size:12px;font-weight:bold;color:var(--accent);margin:4px 0 2px">L型 (大系列) d=2.2~6.3mm</div>';
+  h+=renderTable(WASHER_97_5L,['d','d1','d2','h'],sd);
+  h+='<div class="panel-subtitle">GB/T 96.1-2002 大垫圈 A级</div>';
+  h+=renderTable(WASHER_96,['d','d1','d2','h'],sd);
+  h+='<div class="note">外径加大约1.5倍 适合软材料</div>';
+  h+='<div class="panel-subtitle">GB/T 96.2-2002 大垫圈 C级</div>';
+  h+=renderTable(WASHER_96_2,['d','d1','d2','h'],sd);
+  h+='<div class="note">C级精度 外径同A级 公差更宽松</div>';
+  h+='<div class="panel-subtitle">GB/T 848-2002 小垫圈 A级</div>';
+  h+=renderTable(WASHER_848,['d','d1','d2','h'],sd);
+  h+='<div class="note">外径较小 适合紧凑空间 | 弹簧垫圈和锁紧垫圈 → 见弹垫标签页</div>';
+  return h;
+}
+function renderSpWasherHTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 93-2025 标准型弹簧垫圈 (2025新标)</div>';
+  h+=renderTable(SP_WASHER,['d','d1','s','b','h'],sd);
+  h+='<div class="note">材料:65Mn/60Si2MnA 硬度42~50HRC | 防松:弹性变形+开口锐边嵌入</div>';
+  h+='<div class="panel-subtitle">GB/T 7244-1987 重型弹簧垫圈</div>';
+  h+=renderTable(SP_WASHER_HEAVY,['d','d1','s','b','h'],sd);
+  h+='<div class="note">截面加大 适用于重载防松场合</div>';
+  h+='<div class="panel-subtitle">GB/T 859-1987 轻型弹簧垫圈</div>';
+  h+=renderTable(SP_WASHER_LIGHT,['d','d1','s','b','h'],sd);
+  h+='<div class="note">截面较小 适用于轻载场合</div>';
+  h+='<div class="panel-subtitle">GB/T 861.1-1987 内齿锁紧垫圈</div>';
+  h+=renderTable(WASHER_861,['d','d1','D','S','H'],sd);
+  h+='<div class="note">齿形锁紧 防松垫圈 | 内齿朝内咬合</div>';
+  h+='<div class="panel-subtitle">GB/T 862.1-1987 外齿锁紧垫圈</div>';
+  h+=renderTable(WASHER_862,['d','d1','D','S','H'],sd);
+  h+='<div class="note">齿形锁紧 防松垫圈 | 外齿朝外咬合</div>';
+  return h;
+}
+function render5286Table(data,sd){
+  var h='<table class="data-table"><thead><tr>';
+  h+='<th>d</th><th colspan="3">小系列 S (GB/T 848)</th><th colspan="3">标准系列 N (GB/T 97.1/97.2)</th><th colspan="3">大系列 L (GB/T 96)</th></tr>';
+  h+='<tr><th></th><th>d₁</th><th>d₂</th><th>h</th><th>d₁</th><th>d₂</th><th>h</th><th>d₁</th><th>d₂</th><th>h</th></tr></thead><tbody>';
+  for(var i=0;i<data.length;i++){
+    var r=data[i];
+    var hl=(sd&&r.d===sd)?' class="hl"':'';
+    h+='<tr'+hl+'><td>'+r.d+'</td>';
+    h+='<td>'+(r.d1_s||'—')+'</td><td>'+(r.d2_s||'—')+'</td><td>'+(r.h_s||'—')+'</td>';
+    h+='<td>'+(r.d1_n||'—')+'</td><td>'+(r.d2_n||'—')+'</td><td>'+(r.h_n||'—')+'</td>';
+    h+='<td>'+(r.d1_l||'—')+'</td><td>'+(r.d2_l||'—')+'</td><td>'+(r.h_l||'—')+'</td>';
+    h+='</tr>';
+  }
+  h+='</tbody></table>';
+  h+='<div class="note">GB/T 5286-2001 ≡ ISO 887:2000 | S=小系列 N=标准系列 L=大系列 | 标准系列d≥39仅A级</div>';
+  return h;
+}
+function renderCskHTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 819.1-2016 开槽沉头螺钉 ≡ ISO 7046-1</div>';
+  h+=renderTable(CSK_819,['d','P','dk','k','L'],sd);
+  h+='<div class="note">沉孔参考 GB/T 152.2 | 4.8/8.8/A2-50级</div>';
+  h+='<div class="panel-subtitle">GB/T 70.3-2008 内六角沉头螺钉 ≡ ISO 10642</div>';
+  h+=renderTable(CSK_70_3,['d','P','dk','k','s','t','L'],sd);
+  h+='<div class="note">8.8/10.9/12.9/A2-70级 | 头部可埋入零件 获得平整表面</div>';
+  return h;
+}
+function renderHexSocketHTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 70.1-2008 内六角圆柱头螺钉 ≡ ISO 4762</div>';
+  h+=renderTable(HEX_SOCKET_SCREW,['d','P','dk','k','s','t','L'],sd);
+  h+='<div class="note">GB/T 70.1-2008 ≡ ISO 4762 | 8.8/10.9/12.9/A2-70级</div>';
+  h+='<div class="panel-subtitle">GB/T 70.2-2015 内六角平圆头螺钉 ≡ ISO 7380-1</div>';
+  h+=renderTable(HEX_SOCKET_FLAT,['d','P','dk','k','s','t','L'],sd);
+  h+='<div class="note">GB/T 70.2-2015 ≡ ISO 7380-1 | 8.8/10.9/12.9级</div>';
+  return h;
+}
+function renderSocketHTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  h+='<div class="panel-subtitle">6.3mm系列 (1/4") GB/T 3390.1-2013</div>';
+  h+=renderTable(SOCKET_63,['s','boltD','d1','d2','LA','LB'],sd);
+  h+='<div class="panel-subtitle">10mm系列 (3/8")</div>';
+  h+=renderTable(SOCKET_10,['s','boltD','d1','d2','LA','LB'],sd);
+  h+='<div class="panel-subtitle">12.5mm系列 (1/2")</div>';
+  h+=renderTable(SOCKET_125,['s','boltD','d1','d2','LA','LB'],sd);
+  h+='<div class="panel-subtitle">20mm系列 (3/4")</div>';
+  h+=renderTable(SOCKET_20,['s','boltD','d1','d2','LA','LB'],sd);
+  h+='<div class="panel-subtitle">25mm系列 (1")</div>';
+  h+=renderTable(SOCKET_25,['s','boltD','d1','d2','LA','LB'],sd);
+  h+='<div class="note">GB/T 3390.1-2013 手动套筒扳手套筒 ≡ ISO 2725-1 | 五个系列完整数据 | boltD列=S值对应六角头螺栓公称直径</div>';
+  return h;
+}
+function renderMarkingHTML(){
+  return '<div class="scroll-table"><table><thead><tr><th>示例</th><th>完整标记</th><th>简化标记</th></tr></thead><tbody>'
+  +'<tr><td>六角头螺栓</td><td>螺栓 GB/T 5782 M12×80 8.8 氧化 A</td><td>GB/T 5782 M12×80</td></tr>'
+  +'<tr><td>全螺纹螺栓</td><td>螺栓 GB/T 5783 M10×60 10.9 镀锌 A</td><td>GB/T 5783 M10×60</td></tr>'
+  +'<tr><td>内六角螺钉</td><td>螺钉 GB/T 70.1 M8×30 12.9 发黑</td><td>GB/T 70.1 M8×30</td></tr>'
+  +'<tr><td>1型六角螺母</td><td>螺母 GB/T 6170 M12 8 镀锌</td><td>GB/T 6170 M12</td></tr>'
+  +'<tr><td>平垫圈</td><td>垫圈 GB/T 97.1 12 200HV 镀锌</td><td>GB/T 97.1 12</td></tr>'
+  +'<tr><td>弹簧垫圈</td><td>垫圈 GB/T 93 10 65Mn 发黑</td><td>GB/T 93 10</td></tr>'
+  +'<tr><td>双头螺柱</td><td>螺柱 GB/T 897 M16×50 8.8 氧化 bm=1d</td><td>GB/T 897 M16×50</td></tr>'
+  +'</tbody></table></div>'
+  +'<div class="note">标记依据 GB/T 1237-2000。11要素：类别→标准编号→规格×螺距×长度→性能/材料→等级→表面处理。日常可省略年代号、性能和表面处理。</div>';
+}
+function renderHeatTreatHTML(){
+  return '<div class="scroll-table"><table><thead><tr><th>性能等级</th><th>推荐材料</th><th>热处理工艺</th><th>硬度(HRC)</th><th>回火温度</th><th>典型用途</th></tr></thead><tbody>'
+  +'<tr><td>4.6</td><td>Q235/10#钢</td><td>不热处理</td><td>—</td><td>—</td><td>普通结构件</td></tr>'
+  +'<tr><td>4.8</td><td>Q235/10#钢</td><td>不热处理</td><td>—</td><td>—</td><td>一般连接</td></tr>'
+  +'<tr><td>5.6</td><td>35#钢</td><td>不热处理/正火</td><td>—</td><td>—</td><td>一般机械</td></tr>'
+  +'<tr><td>6.8</td><td>45#钢</td><td>不热处理/正火</td><td>—</td><td>—</td><td>中等强度</td></tr>'
+  +'<tr><td>8.8(d≤16)</td><td>40Cr/35CrMo</td><td>淬火+回火</td><td>22~32</td><td>≥425℃</td><td>高强度通用</td></tr>'
+  +'<tr><td>8.8(d>16)</td><td>40Cr/35CrMo</td><td>淬火+回火</td><td>23~34</td><td>≥425℃</td><td>高强度通用</td></tr>'
+  +'<tr><td>10.9</td><td>42CrMo</td><td>淬火+回火</td><td>32~39</td><td>≥380℃</td><td>高强度重要连接</td></tr>'
+  +'<tr><td>12.9</td><td>42CrMo/40CrNiMo</td><td>淬火+回火</td><td>39~44</td><td>≥380℃</td><td>超高强度关键连接</td></tr>'
+  +'<tr><td>A2-50</td><td>304(0Cr18Ni9)</td><td>固溶处理</td><td>—</td><td>1010~1120℃</td><td>一般耐腐蚀</td></tr>'
+  +'<tr><td>A2-70</td><td>304(0Cr18Ni9)</td><td>固溶处理</td><td>—</td><td>1010~1120℃</td><td>较好耐腐蚀</td></tr>'
+  +'<tr><td>A4-80</td><td>316(0Cr17Ni12Mo2)</td><td>固溶处理</td><td>—</td><td>1010~1120℃</td><td>耐酸碱腐蚀</td></tr>'
+  +'</tbody></table></div>'
+  +'<div class="note">来源：GB/T 3098.1-2010 ≡ ISO 898-1 | 8.8级以上淬火回火后注意氢脆风险 需做去氢处理</div>';
+}
+function renderCoatingHTML(){
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 5267系列 紧固件表面涂层工艺参数</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>涂层类型</th><th>标准号</th><th>厚度(μm)</th><th>耐盐雾(h)</th><th>适用环境</th><th>摩擦系数</th></tr></thead><tbody>'
+  +'<tr><td>电镀锌</td><td>GB/T 5267.1-2023</td><td>5~12</td><td>48~96</td><td>室内一般环境</td><td>0.12~0.18</td></tr>'
+  +'<tr><td>热浸镀锌</td><td>GB/T 5267.3-2008</td><td>40~85</td><td>200~600</td><td>室外/海洋环境</td><td>0.10~0.16</td></tr>'
+  +'<tr><td>非电解锌片涂层</td><td>GB/T 5267.2-2021</td><td>5~15</td><td>200~1000</td><td>汽车/高防腐</td><td>0.08~0.14</td></tr>'
+  +'<tr><td>不锈钢钝化</td><td>GB/T 5267.4-2009</td><td>0.01~0.1</td><td>240~2000</td><td>耐腐蚀不锈钢件</td><td>0.10~0.18</td></tr>'
+  +'<tr><td>热扩散渗锌</td><td>GB/T 5267.5-2024</td><td>15~60</td><td>200~1000</td><td>高防腐/复杂形状</td><td>0.12~0.18</td></tr>'
+  +'<tr><td>氧化(发黑)</td><td>GB/T 15519</td><td>0.5~1.5</td><td>12~24</td><td>室内短期防锈</td><td>0.14~0.20</td></tr>'
+  +'<tr><td>磷化</td><td>GB/T 11376</td><td>3~15</td><td>24~72</td><td>涂装前处理/润滑</td><td>0.10~0.15</td></tr>'
+  +'<tr><td>锌镍合金电镀</td><td>GB/T 5267.1-2023</td><td>5~15</td><td>500~1500</td><td>高防腐/航空</td><td>0.10~0.16</td></tr>'
+  +'</tbody></table></div>';
+  h+='<div class="panel-subtitle">TB/T 3246.5-2010 机车车辆防腐蚀保护（电位差与电压等级）</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>连接材料组合</th><th>电位差(V)</th><th>腐蚀风险</th><th>防护措施</th><th>涂层推荐</th></tr></thead><tbody>'
+  +'<tr><td>碳钢-碳钢</td><td>0~0.15</td><td>低风险</td><td>标准涂层</td><td>电镀锌/氧化</td></tr>'
+  +'<tr><td>碳钢-不锈钢</td><td>0.15~0.45</td><td>中风险</td><td>隔离垫片+涂层</td><td>达克罗/渗锌</td></tr>'
+  +'<tr><td>不锈钢-不锈钢</td><td>0~0.1</td><td>低风险</td><td>钝化处理</td><td>GB/T 5267.4 钝化</td></tr>'
+  +'<tr><td>碳钢-铝合金</td><td>0.5~1.2</td><td>高风险</td><td>隔离+密封+涂层</td><td>热浸镀锌+隔离垫</td></tr>'
+  +'<tr><td>碳钢-铜合金</td><td>0.35~0.65</td><td>高风险</td><td>隔离+绝缘处理</td><td>渗锌+绝缘垫片</td></tr>'
+  +'<tr><td>不锈钢-铝合金</td><td>0.4~0.9</td><td>中高风险</td><td>隔离+钝化</td><td>钝化+隔离涂层</td></tr>'
+  +'</tbody></table></div>';
+  h+='<div class="panel-subtitle">GB/T 5267.5-2024 热扩散渗锌层技术要求</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>等级</th><th>最小厚度(μm)</th><th>耐盐雾(h)</th><th>硬度(HV)</th><th>适用螺栓</th><th>典型应用</th></tr></thead><tbody>'
+  +'<tr><td>Zn/Fe 15</td><td>15</td><td>≥240</td><td>250~400</td><td>≤10.9</td><td>一般工业环境</td></tr>'
+  +'<tr><td>Zn/Fe 30</td><td>30</td><td>≥480</td><td>250~400</td><td>≤10.9</td><td>室外/潮湿环境</td></tr>'
+  +'<tr><td>Zn/Fe 45</td><td>45</td><td>≥720</td><td>250~400</td><td>≤10.9</td><td>海洋/化工环境</td></tr>'
+  +'<tr><td>Zn/Fe 60</td><td>60</td><td>≥1000</td><td>250~400</td><td>≤12.9</td><td>极端腐蚀环境</td></tr>'
+  +'</tbody></table></div>';
+  h+='<div class="note">来源：GB/T 5267.1-2023 电镀层 | GB/T 5267.2-2021 非电解锌片涂层 | GB/T 5267.3-2008 热浸镀锌 | GB/T 5267.4-2009 不锈钢钝化 | GB/T 5267.5-2024 热扩散渗锌 | TB/T 3246.5-2010 防腐蚀保护 | 电镀后8.8级以上螺栓需做去氢处理</div>';
+  return h;
+}
+function renderBoltHTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 5782-2016 六角头螺栓 A/B级 ≡ ISO 4014</div>';
+  h+=renderTable(BOLT_5782,['d','P','k','s','eA','dwA','L'],sd);
+  h+='<div class="panel-subtitle">GB/T 5783-2016 六角头螺栓 全螺纹 ≡ ISO 4017</div>';
+  h+=renderTable(BOLT_5783,['d','P','k','s','eA','L'],sd);
+  h+='<div class="panel-subtitle">GB/T 5784-1986 六角头螺栓 细杆B级</div>';
+  h+=renderTable(BOLT_5784,['d','P','k','s','e','L'],sd);
+  h+='<div class="panel-subtitle">GB/T 1228-2006 钢结构用高强度大六角头螺栓</div>';
+  h+=renderTable(BOLT_1228,['d','P','s','k','L'],sd);
+  h+='<div class="note">钢结构摩擦型连接专用 | 10.9S/8.8S大六角对边 | M12~M30 | 配GB/T 1229螺母+GB/T 1230垫圈</div>';
+  h+='<div class="panel-subtitle">GB/T 5785-2016 六角头螺栓 细牙 ≡ ISO 8765</div>';
+  h+=renderTable(BOLT_5785,['d','P','k','s','e','dw','L'],sd);
+  // GB/T 5780 C级
+  h+='<div class="panel-subtitle">GB/T 5780-2016 六角头螺栓 C级 ≡ ISO 4016</div>';
+  h+=renderTable(BOLT_5780,['d','P','k','s','e','dw','L'],sd);
+  // GB/T 5781 C级全螺纹
+  h+='<div class="panel-subtitle">GB/T 5781-2016 六角头螺栓 全螺纹 C级 ≡ ISO 4018</div>';
+  h+=renderTable(BOLT_5781,['d','P','k','s','e','L'],sd);
+  // GB/T 1231-2024 钢结构用高强度大六角头螺栓连接副
+  h+='<div class="panel-subtitle">GB/T 1231-2024 钢结构用高强度大六角头螺栓连接副</div>';
+  h+=renderTable(BOLT_1231,['d','As','Fp_88','Fp_109','T_88','T_109'],sd);
+  h+='<div class="note">六角法兰面螺栓(GB/T 5789/16674) → 见独立 "法兰面螺栓" 标签页 | 沉头螺钉 → 见 "沉头螺钉" 标签页</div>';
+  return h;
+}
+function renderMechHTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  // 1. GB/T 3098.1 螺栓机械性能
+  h+='<div class="panel-subtitle">GB/T 3098.1-2010 螺栓、螺钉和螺柱机械性能 ≡ ISO 898-1</div>';
+  h+=renderTable(MECH_BOLT,['grade','Rm_nom','Rm_min','Rp02_nom','Rp02_min','A','Z','Sp','dia'],sd);
+  // 2. GB/T 3098.2 螺母机械性能
+  h+='<div class="panel-subtitle">GB/T 3098.2-2025 螺母机械性能</div>';
+  h+=renderTable(MECH_NUT,['grade','Sp','HVmin','HVmax','type'],sd);
+  // 3. GB/T 3098.26 平垫圈硬度等级
+  h+='<div class="panel-subtitle">GB/T 3098.26-2021 平垫圈机械性能等级</div>';
+  h+=renderTable(MECH_WASHER,['grade','HVmin','HVmax','boltGrade'],sd);
+  h+='<div class="panel-subtitle">GB/T 3103.1-2002 产品等级与公差 (ISO 4759-1)</div>';
+  h+=renderTable(PROD_GRADE_TOL,['grade','desc','bolt','nut','washer','app'],0);
+  h+='<div class="note">A级=精密 B级=半精密(推荐) C级=宽松 | 影响尺寸公差与形位公差 | 标准推荐非标准紧固件也采用此公差体系</div>';
+
+  h+='<div class="panel-subtitle">GB/T 3098.6-2023 不锈钢紧固件机械性能 ≡ ISO 3506-1</div>';
+  h+=renderTable(MECH_SS,['grade','Rm_min','Rp02_min','A','dia'],sd);
+  h+='<div class="panel-subtitle">GB/T 3098.23-2020 M42~M72 大规格螺栓（合金钢·淬火回火）</div>';
+  h+=renderTable(MECH_BOLT_LARGE,['d','P','As','Fp_88','Fm_88','Fp_109','Fm_109'],sd);
+  h+='<div class="note">标准范围:M42~M72 粗牙+细牙 | 材料:合金钢(含Cr/Ni/Mo/V) | 8.8级保证应力600MPa 10.9级830MPa | 硬度8.8级:255~335HV 10.9级:320~380HV</div>';
+
+  h+='<div class="note">GB/T 3098.1-2010 ≡ ISO 898-1 | GB/T 3098.2-2025 螺母 | GB/T 3098.6-2023 不锈钢 | GB/T 3098.26-2021 平垫圈</div>';
+  return h;
+}
+function renderWindHTML(){
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 33628-2025 风能发电系统 风力发电机组高强螺纹连接副安装技术要求</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>项目</th><th>技术要求</th><th>参数/标准</th></tr></thead><tbody>'
+  +'<tr><td>适用螺栓等级</td><td>高强度螺栓连接副</td><td>8.8S / 10.9S / 12.9S</td></tr>'
+  +'<tr><td>预紧力控制方式</td><td>扭矩法、转角法、液压拉伸法</td><td>优先扭矩法或液压拉伸</td></tr>'
+  +'<tr><td>拧紧系数K</td><td>扭矩系数0.110~0.150</td><td>同批变异系数VK≤0.077</td></tr>'
+  +'<tr><td>安装工具精度</td><td>扭矩扳手精度±4%以内</td><td>GB/T 15729</td></tr>'
+  +'<tr><td>防松措施</td><td>锁紧螺母/螺纹胶/防松垫圈</td><td>按设计文件要求</td></tr>'
+  +'<tr><td>检查频次</td><td>首件+每班次抽检</td><td>不少于5%抽检</td></tr>'
+  +'<tr><td>环境条件</td><td>-20℃~+50℃ 湿度≤85%</td><td>超出范围需特殊要求</td></tr>'
+  +'</tbody></table></div>';
+  h+='<div class="panel-subtitle">NB/T 31082-2016 风电机组塔架用高强度螺栓连接副</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>规格</th><th>性能等级</th><th>推荐预紧力(kN)</th><th>拧紧扭矩(N·m)</th><th>适用壁厚(mm)</th></tr></thead><tbody>'
+  +'<tr><td>M20</td><td>10.9</td><td>171</td><td>510~690</td><td>8~25</td></tr>'
+  +'<tr><td>M24</td><td>10.9</td><td>247</td><td>890~1210</td><td>10~30</td></tr>'
+  +'<tr><td>M30</td><td>10.9</td><td>393</td><td>1770~2410</td><td>12~40</td></tr>'
+  +'<tr><td>M36</td><td>10.9</td><td>572</td><td>3090~4200</td><td>16~50</td></tr>'
+  +'<tr><td>M42</td><td>10.9</td><td>784</td><td>4940~6720</td><td>20~60</td></tr>'
+  +'<tr><td>M48</td><td>10.9</td><td>1029</td><td>7410~10080</td><td>25~70</td></tr>'
+  +'</tbody></table></div>';
+  h+='<div class="panel-subtitle">NB/T 11100-2023 水电工程螺栓应力在线监测技术规程</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>监测项目</th><th>监测方法</th><th>精度要求</th><th>适用场景</th></tr></thead><tbody>'
+  +'<tr><td>螺栓轴向力</td><td>超声波测长法</td><td>±3%</td><td>关键连接节点</td></tr>'
+  +'<tr><td>螺栓预紧力</td><td>应变片贴片法</td><td>±5%</td><td>水轮机/发电机法兰</td></tr>'
+  +'<tr><td>扭矩系数</td><td>扭矩-预紧力法</td><td>±10%</td><td>安装过程监控</td></tr>'
+  +'<tr><td>应力松弛</td><td>定期复测</td><td>±5%</td><td>运行期在线监测</td></tr>'
+  +'</tbody></table></div>';
+  h+='<div class="panel-subtitle">GB/T 32076.1~11 预载荷高强度栓接结构连接副系列 — 总览</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>部分</th><th>标准号</th><th>内容</th><th>适用规格</th></tr></thead><tbody>'
+  +'<tr><td>第1部分</td><td>GB/T 32076.1-2015</td><td>通用要求</td><td>全系列</td></tr>'
+  +'<tr><td>第2部分</td><td>GB/T 32076.2-2015</td><td>预载荷适应性</td><td>全系列</td></tr>'
+  +'<tr><td>第3部分</td><td>GB/T 32076.3-2015</td><td>HR型 大六角头螺栓和螺母连接副</td><td>M12~M36</td></tr>'
+  +'<tr><td>第4部分</td><td>GB/T 32076.4-2015</td><td>HV型 大六角头螺栓和螺母连接副</td><td>M12~M36</td></tr>'
+  +'<tr><td>第5部分</td><td>GB/T 32076.5-2015</td><td>平垫圈</td><td>M12~M36</td></tr>'
+  +'<tr><td>第6部分</td><td>GB/T 32076.6-2015</td><td>倒角平垫圈</td><td>M12~M36</td></tr>'
+  +'<tr><td>第7部分</td><td>GB/T 32076.7-2015</td><td>M39~M64 大六角头螺栓和螺母连接副</td><td>M39~M64</td></tr>'
+  +'<tr><td>第8部分</td><td>GB/T 32076.8-2017</td><td>扭剪型圆头螺栓和螺母连接副</td><td>M16~M30</td></tr>'
+  +'<tr><td>第9部分</td><td>GB/T 32076.9-2017</td><td>扭剪型大六角头螺栓和螺母连接副</td><td>M16~M30</td></tr>'
+  +'<tr><td>第10部分</td><td>GB/T 32076.10-2018</td><td>安装技术条件</td><td>全系列</td></tr>'
+  +'<tr><td>第11部分</td><td>GB/T 32076.11-2024</td><td>载荷指示垫圈</td><td>M12~M36</td></tr>'
+  +'</tbody></table></div>';
+
+  h+='<div class="panel-subtitle">GB/T 32076.3/4 HR型 vs HV型 连接副详细对比</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>对比项</th><th>HR型 (第3/7部分)</th><th>HV型 (第4/7部分)</th></tr></thead><tbody>'
+  +'<tr><td>螺栓头型</td><td>大六角头 (标准)</td><td>大六角头 (加高)</td></tr>'
+  +'<tr><td>适用性能等级</td><td>8.8 / 10.9</td><td>10.9 / 12.9</td></tr>'
+  +'<tr><td>垫圈类型</td><td>GB/T 32076.5 平垫圈</td><td>GB/T 32076.6 倒角平垫圈</td></tr>'
+  +'<tr><td>预载荷施加方式</td><td>直接张力指示法 (DTI)</td><td>扭矩法 (经校准)</td></tr>'
+  +'<tr><td>安装工具</td><td>电动/气动扭矩扳手</td><td>液压拉伸器 / 精密扭矩扳手</td></tr>'
+  +'<tr><td>表面处理</td><td>非电解锌片涂层 (GEOMET)</td><td>热浸镀锌 / 锌片涂层</td></tr>'
+  +'<tr><td>规格范围</td><td>M12~M36 / M39~M64</td><td>M12~M36 / M39~M64</td></tr>'
+  +'<tr><td>典型应用</td><td>建筑钢结构 / 桥梁 / 塔桅</td><td>风电塔筒 / 重型机械 / 压力容器</td></tr>'
+  +'<tr><td>螺母对边S</td><td>M12=22 M16=27 M20=32 M24=41 M30=50</td><td>M12=22 M16=27 M20=32 M24=41 M30=50</td></tr>'
+  +'<tr><td>国际对应</td><td>EN 14399-3/7 (System HR)</td><td>EN 14399-4/7 (System HV)</td></tr>'
+  +'</tbody></table></div>';
+
+  h+='<div class="panel-subtitle">GB/T 32076.8/9 扭剪型连接副 (第8/9部分) 2017</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>特性</th><th>第8部分 圆头型</th><th>第9部分 大六角头型</th></tr></thead><tbody>'
+  +'<tr><td>规格范围</td><td>M16~M30</td><td>M16~M30</td></tr>'
+  +'<tr><td>性能等级</td><td>10.9 / 12.9</td><td>10.9 / 12.9</td></tr>'
+  +'<tr><td>预紧力控制</td><td>扭矩剪断式 (梅花头拧断)</td><td>扭矩剪断式 (梅花头拧断)</td></tr>'
+  +'<tr><td>安装确认</td><td>梅花头断裂 = 预紧力达标</td><td>梅花头断裂 = 预紧力达标</td></tr>'
+  +'<tr><td>防松方式</td><td>预载荷(主要) + 锁紧装置</td><td>预载荷(主要) + 锁紧装置</td></tr>'
+  +'<tr><td>典型应用</td><td>钢结构框架 / 厂房</td><td>重型钢结构 / 高层建筑</td></tr>'
+  +'</tbody></table></div>';
+
+  h+='<div class="panel-subtitle">GB/T 32076.5/6 配套垫圈 (第5/6部分) 2015</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>规格d</th><th colspan="2">第5部分 平垫圈 (HR)</th><th colspan="2">第6部分 倒角平垫圈 (HV)</th></tr><tr><th></th><th>d2(mm)</th><th>h(mm)</th><th>d2(mm)</th><th>h(mm)</th></tr></thead><tbody>'
+  +'<tr><td>M12</td><td>24</td><td>3</td><td>25.4</td><td>4</td></tr>'
+  +'<tr><td>M16</td><td>30</td><td>4</td><td>32.4</td><td>4</td></tr>'
+  +'<tr><td>M20</td><td>37</td><td>4</td><td>40.4</td><td>4</td></tr>'
+  +'<tr><td>M22</td><td>39</td><td>4</td><td>43.4</td><td>5</td></tr>'
+  +'<tr><td>M24</td><td>44</td><td>4</td><td>48.4</td><td>5</td></tr>'
+  +'<tr><td>M27</td><td>50</td><td>5</td><td>54.4</td><td>6</td></tr>'
+  +'<tr><td>M30</td><td>56</td><td>5</td><td>60.4</td><td>6</td></tr>'
+  +'<tr><td>M36</td><td>66</td><td>6</td><td>72.5</td><td>8</td></tr>'
+  +'</tbody></table></div>';
+  h+='<div class="note">第5部分: 平垫圈 硬度300~370HV 配合HR型 | 第6部分: 倒角平垫圈 硬度300~370HV 配合HV型</div>';
+
+  h+='<div class="panel-subtitle">GB/T 32076.10-2018 安装技术条件 (第10部分)</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>项目</th><th>要求</th><th>说明</th></tr></thead><tbody>'
+  +'<tr><td>预紧方法</td><td>扭矩法 / 转角法 / 液压拉伸法</td><td>HR型优先DTI法 HV型优先扭矩法</td></tr>'
+  +'<tr><td>拧紧顺序</td><td>从中心向外对角交替拧紧</td><td>分2~3步达到目标预紧力</td></tr>'
+  +'<tr><td>扭矩系数K</td><td>0.110~0.150 (同批VK≤0.077)</td><td>每批次需做扭矩系数试验</td></tr>'
+  +'<tr><td>工具精度</td><td>扭矩扳手 ≤±4% 液压拉伸器 ≤±3%</td><td>每年至少校准1次</td></tr>'
+  +'<tr><td>检验要求</td><td>100%外观 + 5%扭矩抽检</td><td>关键节点100%扭矩检查</td></tr>'
+  +'<tr><td>环境条件</td><td>-10°C~+40°C 相对湿度≤85%</td><td>雨雪天气停止室外作业</td></tr>'
+  +'<tr><td>人员资质</td><td>经培训考核合格持证上岗</td><td>每2年复审</td></tr>'
+  +'</tbody></table></div>';
+
+  h+='<div class="panel-subtitle">GB/T 32076.11-2024 载荷指示垫圈 (第11部分) 2024新增</div>';
+  h+='<div class="info-box" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin:6px 0;font-size:12px;line-height:1.8">';
+  h+='<b>载荷指示垫圈 (DTI Washer)：</b>垫圈外圈带有凸起/凹坑结构，拧紧时凸起被压平，通过测量残余间隙判断预紧力是否达标<br>';
+  h+='<b>适用规格：</b>M12~M36 | <b>配合等级：</b>8.8/10.9/12.9 | <b>精度：</b>预紧力控制误差 ≤±10%<br>';
+  h+='<b>优势：</b>无需测量扭矩即可直观确认预紧力 | 广泛应用于桥梁/风电/钢结构等关键连接</div>';
+
+  h+='<div class="note">来源：GB/T 33628-2025 风能发电系统 | NB/T 31082-2016 风电机组塔架 | NB/T 11100-2023 水电螺栓监测 | GB/T 32076.1~11 预载荷高强度栓接结构连接副</div>';
+  return h;
+}
+function renderAnchorHTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 799-1988 地脚螺栓 (锚固螺栓)</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>d</th><th>L范围</th><th>b(螺纹长)</th><th>h(埋深)</th><th>dd(弯钩径)</th><th>r(弯钩半径)</th><th>x(露出长)</th></tr></thead><tbody>';
+  for(var i=0;i<ANCHOR_BOLT.length;i++){
+    var r=ANCHOR_BOLT[i];
+    h+='<tr><td><b>M'+r.d+'</b></td><td>'+r.L+'</td><td>'+r.b+'</td><td>'+r.h+'</td><td>'+r.dd+'</td><td>'+r.r+'</td><td>'+r.x+'</td></tr>';
+  }
+  h+='</tbody></table></div>';
+  h+='<div class="note">GB/T 799-1988 | 材料:Q235A | 弯钩型锚固端 | b=螺纹长度 h=埋入深度 dd=弯钩内径 r=弯钩半径 x=露出地面长度 | L=总长 | 用于机械设备基础固定</div>';
+  return h;
+}
+function renderAssemblyHTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 9074.1 十字槽盘头螺钉+平垫圈组合</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>d</th><th>P</th><th>dk</th><th>k</th><th>垫圈d2</th><th>垫圈h</th><th>L范围</th></tr></thead><tbody>';
+  for(var i=0;i<ASMB_SCREW.length;i++){var r=ASMB_SCREW[i];h+='<tr><td><b>'+r.d+'</b></td><td>'+r.P+'</td><td>'+r.dk+'</td><td>'+r.k+'</td><td>'+r.d2_w+'</td><td>'+r.h_w+'</td><td>'+r.L+'</td></tr>';}
+  h+='</tbody></table></div>';
+  h+='<div class="note">GB/T 9074.1 ≡ ISO 10644 | 螺钉+平垫圈预装 不掉落 | 4.8/8.8级 | 适用于自动化装配线</div>';
+  h+='<div class="panel-subtitle">GB/T 9074.4 十字槽盘头螺钉+弹簧垫圈+平垫圈组合</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>d</th><th>P</th><th>dk</th><th>k</th><th>弹垫d2</th><th>弹垫h</th><th>L范围</th></tr></thead><tbody>';
+  for(var i=0;i<ASMB_SCREW.length;i++){var r=ASMB_SCREW[i];h+='<tr><td><b>'+r.d+'</b></td><td>'+r.P+'</td><td>'+r.dk+'</td><td>'+r.k+'</td><td>'+r.d2_s+'</td><td>'+r.h_s+'</td><td>'+r.L+'</td></tr>';}
+  h+='</tbody></table></div>';
+  h+='<div class="note">GB/T 9074.4 | 自带弹垫防松 适用于振动场合</div>';
+  h+='<div class="panel-subtitle">GB/T 9074.17 六角头螺栓+弹簧垫圈+平垫圈组合</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>d</th><th>P</th><th>s</th><th>k</th><th>垫圈d2</th><th>垫圈h</th><th>弹垫d2</th><th>弹垫h</th><th>L范围</th></tr></thead><tbody>';
+  for(var i=0;i<ASMB_BOLT.length;i++){var r=ASMB_BOLT[i];h+='<tr><td><b>'+r.d+'</b></td><td>'+r.P+'</td><td>'+r.s+'</td><td>'+r.k+'</td><td>'+r.d2_w+'</td><td>'+r.h_w+'</td><td>'+r.d2_s+'</td><td>'+r.h_s+'</td><td>'+r.L+'</td></tr>';}
+  h+='</tbody></table></div>';
+  h+='<div class="note">GB/T 9074.17 六角头预装组合 | 螺栓+弹垫+平垫永不分离 | 8.8/10.9级 | 大批量装配首选 效率提升50%+</div>';
+  return h;
+}
+function renderTapScrewHTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 845-1985 十字槽盘头自攻螺钉 (H型)</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>d</th><th>P</th><th>dk</th><th>k</th><th>十字槽号</th><th>L范围</th></tr></thead><tbody>';
+  for(var i=0;i<TAP_SCREW.length;i++){var r=TAP_SCREW[i];h+='<tr><td><b>'+r.d+'</b></td><td>'+r.P+'</td><td>'+r.dk_pan+'</td><td>'+r.k_pan+'</td><td>'+r.no+'</td><td>'+r.L+'</td></tr>';}
+  h+='</tbody></table></div>';
+  h+='<div class="note">GB/T 845 ≡ ISO 7049 | 十字槽最常用 | 适用板厚见标准附录 | 渗碳热处理 表面硬度≥450HV</div>';
+  h+='<div class="panel-subtitle">GB/T 846-1985 十字槽沉头自攻螺钉</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>d</th><th>P</th><th>dk</th><th>k</th><th>十字槽号</th><th>L范围</th></tr></thead><tbody>';
+  for(var i=0;i<TAP_SCREW.length;i++){var r=TAP_SCREW[i];h+='<tr><td><b>'+r.d+'</b></td><td>'+r.P+'</td><td>'+r.dk_csk+'</td><td>'+r.k_csk+'</td><td>'+r.no+'</td><td>'+r.L+'</td></tr>';}
+  h+='</tbody></table></div>';
+  h+='<div class="note">GB/T 846 ≡ ISO 7050 | 头部可埋入 表面平整</div>';
+  h+='<div class="panel-subtitle">GB/T 847-1985 十字槽半沉头自攻螺钉</div>';
+  h+='<div class="note" style="margin-bottom:4px">尺寸同GB/T 846沉头 头部带弧形顶面 | GB/T 847 ≡ ISO 7051 | 兼具美观与沉头功能</div>';
+  h+='<div class="panel-subtitle">GB/T 5285-1985 六角头自攻螺钉</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>d</th><th>P</th><th>dk</th><th>s(对边)</th><th>k</th><th>L范围</th></tr></thead><tbody>';
+  for(var i=0;i<TAP_SCREW.length;i++){var r=TAP_SCREW[i];h+='<tr><td><b>'+r.d+'</b></td><td>'+r.P+'</td><td>'+r.dk_hex+'</td><td>'+r.s+'</td><td>'+r.k_hex+'</td><td>'+r.L+'</td></tr>';}
+  h+='</tbody></table></div>';
+  h+='<div class="note">GB/T 5285 ≡ ISO 1479 | 六角头可用扳手拧紧 适合较大扭矩 | 配合GB/T 97.5平垫圈使用</div>';
+  return h;
+}
+function renderMachineScrewHTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 818-2016 十字槽盘头螺钉 (H型) ≡ ISO 7045</div>';
+  h+=renderTable(SCREW_818,['d','P','dk','k','no','L'],sd);
+  h+='<div class="note">最常用机器螺钉 | no=十字槽号(0~4) | 4.8/8.8/A2-50级 | 十字槽拧紧效率高 不易打滑</div>';
+  h+='<div class="panel-subtitle">GB/T 65-2016 开槽圆柱头螺钉 ≡ ISO 1207</div>';
+  h+=renderTable(SCREW_65,['d','P','dk','k','n','t','L'],sd);
+  h+='<div class="note">一字槽 工具简单 | n=起子槽宽度(mm) t=槽深(mm) | 4.8/8.8/A2-50级</div>';
+  return h;
+}
+
+function renderRivetHTML(){
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 12618.1-2006 开口型平圆头抽芯铆钉</div>';
+  h+=renderTable(BLIND_RIVET_FLAT,['d','dk','k','d1','hole','L'],0);
+  h+='<div class="note">d=公称直径 | dk=头部直径 | k=头部高度 | d1=铆体直径 | hole=安装孔径(d+0.2) | 材料:钢/铝/不锈钢 | 用于薄板不可拆卸连接</div>';
+  h+='<div class="panel-subtitle">GB/T 12617.1-2006 开口型沉头抽芯铆钉</div>';
+  h+=renderTable(BLIND_RIVET_CSK,['d','dk','k','d1','hole','L'],0);
+  h+='<div class="note">沉头型铆接后表面齐平 | 适用于气动外形/外观要求高的场合 | L选择=夹紧厚度+铆钉伸出量</div>';
+  return h;
+}
+
+function renderWeldStudHTML(){
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 10433-2024 电弧螺柱焊用螺柱 SD型 (圆柱头焊钉)</div>';
+  h+=renderTable(WELD_STUD,['d','dc','d1','h3','h','L'],0);
+  h+='<div class="note">d=公称直径 | dc=头部直径 | d1=焊颈直径 | h3=焊颈高度 | h=头部高度 | L=焊接后长度(L2+焊前伸出量) | 材料:ML15/SWRCH15A/304不锈钢 | 用于钢-混凝土组合结构剪力连接件</div>';
+  return h;
+}
+
+function renderPinHTML(){
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 119.1-2000 圆柱销 (不淬硬钢和奥氏体不锈钢)</div>';
+  h+=renderTable(CYLINDRICAL_PIN,['d','L'],0);
+  h+='<div class="note">公差:m6(h8) | 材料:钢/奥氏体不锈钢 | 用于定位、连接、安全销 | d:1~50mm</div>';
+  h+='<div class="panel-subtitle">GB/T 117-2000 圆锥销 (锥度1:50)</div>';
+  h+=renderTable(TAPER_PIN,['d','L'],0);
+  h+='<div class="panel-subtitle">GB/T 879.1-2018 弹性圆柱销 直槽重型 (弹簧钢)</div>';
+  h+=renderTable(SPRING_PIN,['d','d1','s','L'],0);
+  h+='<div class="note">弹性销=卷制弹簧钢开口管 | 装入孔内弹性收缩自锁 | 材料:65Mn/不锈钢 | 可替代圆柱销+开口销组合</div>';
+
+  h+='<div class="note">锥度1:50 | 材料:35钢/45钢/易切钢/Y12/Y15 | 可多次拆装仍保持自锁 | d:0.6~50mm</div>';
+  h+='<div class="panel-subtitle">GB/T 91-2000 开口销 \u2261 ISO 1234</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>公称d</th><th>d max</th><th>a max</th><th>c max</th><th>适用螺栓</th><th>L范围</th></tr></thead><tbody>';
+  for(var i=0;i<COTTER_PIN.length;i++){
+    var r=COTTER_PIN[i];
+    h+='<tr><td>'+r.d+'</td><td>'+r.dmax+'</td><td>'+r.amax+'</td><td>'+r.cmax+'</td><td>'+r.bolt+'</td><td>'+r.L+'</td></tr>';
+  }
+  h+='</tbody></table></div>';
+  h+='<div class="note">公称d=开口销孔直径 | 材料:Q215/Q235 低碳钢 | 配合槽形螺母/带孔螺栓使用</div>';
+  h+='<div class="panel-subtitle">GB/T 882-2008 销轴 (配合开口销GB/T 91 + 垫圈GB/T 97.3)</div>';
+  h+=renderTable(CLEVIS_PIN,['d','d1','L','b','l','h','r'],0);
+  h+='<div class="note">销轴\u00d7开口销\u00d7垫圈=完整销连接体系 | 材料:Q235/35钢 表面氧化/镀锌</div>';
+  return h;
+}
+
+
+
+
+
+
+
+
+function renderStandardSysHTML(){
+  var h='';
+  h+='<div class="panel-subtitle" style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:4px">📋 紧固件标准体系 · 200+标准号 · 横向滑动浏览</div>';
+
+  // Card helper: compact table inside a styled card
+  function C(title,color,arr){
+    var s='<div class="sys-card" style="display:inline-block;vertical-align:top;margin:4px;border:1px solid var(--border);border-radius:8px;overflow:hidden;min-width:220px;max-width:320px;background:var(--card);flex-shrink:0">';
+    s+='<div style="background:'+color+';color:#fff;padding:4px 8px;font-size:11px;font-weight:700">'+title+'</div>';
+    s+='<table style="font-size:9.5px;width:100%"><thead><tr><th style="width:40%">标准号</th><th style="width:42%">名称</th><th style="width:18%">规格</th></tr></thead>';
+    for(var i=0;i<arr.length;i++){var r=arr[i];s+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';}
+    s+='</table></div>';return s;
+  }
+  // Simple card without header color
+  function S(title,arr){
+    var s='<div class="sys-card" style="display:inline-block;vertical-align:top;margin:4px;border:1px solid var(--border);border-radius:8px;overflow:hidden;min-width:200px;max-width:300px;background:var(--card);flex-shrink:0">';
+    s+='<div style="background:var(--table-head);padding:3px 8px;font-size:10px;font-weight:700;color:var(--primary)">'+title+'</div>';
+    s+='<table style="font-size:9.5px;width:100%"><thead><tr><th style="width:42%">标准号</th><th style="width:40%">名称</th><th style="width:18%">规格</th></tr></thead>';
+    for(var i=0;i<arr.length;i++){var r=arr[i];s+='<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';}
+    s+='</table></div>';return s;
+  }
+
+  // --- Base standards (compact cards) ---
+  h+='<div class="card-row">';
+
+  var _base=[['ICS','分类','数量'],['21.060.01','紧固件综合','298'],['21.060.10','螺栓/螺钉/螺柱','92'],['21.060.20','螺母','82'],['21.060.30','垫圈/锁紧件','54'],['21.060.40','铆钉','25'],['21.060.50','销/钉','89'],['21.060.60','挡圈/环','2']];
+  h+=C('📚 ICS分类','#1a73e8',_base);
+
+  var _term=[['GB/T 3099.1~4','紧固件术语 4部分','术语'],['GB/T 5276','尺寸代号和标注','代号'],['GB/T 2','外螺纹零件末端','末端'],['GB/T 3103.1~4','紧固件公差','公差'],['GB/T 3106','公称长度/螺纹长度','长度'],['GB/T 1237','标记方法','标记'],['GB/T 152.1~5','通孔/沉孔','通孔']];
+  h+=C('📖 术语·公差','#1557b0',_term);
+
+  var _perf=[['GB/T 3098.1','螺栓/螺钉/螺柱','—'],['GB/T 3098.2-2025','螺母','新'],['GB/T 3098.3','紧定螺钉','—'],['GB/T 3098.5-2025','自攻螺钉','新'],['GB/T 3098.6-2023','不锈钢','—'],['GB/T 3098.9','锁紧螺母','—'],['GB/T 3098.15-2023','不锈钢螺母','—'],['GB/T 3098.23','M42~M72','—'],['GB/T 3098.26','平垫圈','—']];
+  h+=C('⚡ 机械性能','#0d904f',_perf);
+
+  var _surf=[['GB/T 5267.1~5','电镀/达克罗/镀锌/钝化/渗锌','5项'],['GB/T 90.1-2023','验收检查','新'],['GB/T 90.2/.3','标志包装/过程控制','—'],['GB/T 39310','检查文件 F2.1~3.2','—'],['GB/T 16823.1','应力截面积','—'],['GB/T 16823.2','紧固通则','—'],['GB/T 16823.3','扭矩-夹紧力试验','—'],['GB/T 1231-2024','钢结构高强连接副','新'],['GB/T 32076','预载荷栓接结构','—'],['GB/T 33628-2025','风能连接副安装','新']];
+  h+=C('🎯 表面·验收·设计','#e04f16',_surf);
+
+  h+='</div>';
+
+  // --- Product standards (larger scroll area) ---
+  var _bolt42=[['GB/T 5780-2025','六角头螺栓 C级','M5~M64'],['GB/T 5781-2025','全螺纹 C级','M5~M64'],['GB/T 5782-2025','六角头 A/B级','M1.6~M64'],['GB/T 5783-2025','全螺纹 A/B级','M1.6~M64'],['GB/T 5784-1986','细杆 B级','M3~M20'],['GB/T 5785-2025','细牙 A/B级','M8×1~64×4'],['GB/T 5786-2025','细牙全螺纹','M8×1~64×4'],['GB/T 5787-1986','法兰面 A型','M5~M16'],['GB/T 5789-2016','法兰面 B级','M5~M16'],['GB/T 16674-2016','法兰面 小系列','M5~M16'],['GB/T 8-2025','方头 C级','M10~M48'],['GB/T 10-2025','沉头方颈','M6~M20'],['GB/T 11-2025','沉头带榫','M6~M24'],['GB/T 12-2025','半圆头方颈','M6~M20'],['GB/T 13-2025','半圆头带榫','M6~M24'],['GB/T 14-2013','大半圆头方颈','M5~M20'],['GB/T 15-2013','大半圆头带榫','M6~M24'],['GB/T 27-2013','铰制孔用 A/B','M6~M48'],['GB/T 28-2013','铰制孔用 带孔','M6~M48'],['GB/T 31.1-2013','螺杆带孔','M6~M48'],['GB/T 31.2-1988','螺杆带孔 细杆','M6~M20'],['GB/T 31.3-1988','螺杆带孔 细牙','M8×1~48×3'],['GB/T 32.1-1988','头部带孔','M6~M48'],['GB/T 32.2-1988','头部带孔 细杆','M6~M20'],['GB/T 32.3-1988','头部带孔 细牙','M8×1~48×3'],['GB/T 35-2013','小方头 B级','M5~M48'],['GB/T 37-1988','T形槽用','M5~M48'],['GB/T 794-2021','加强半圆头方颈','M5~M20'],['GB/T 798-2021','活节螺栓','M5~M36'],['GB/T 799-2020','地脚螺栓','M6~M48'],['GB/T 800-2020','沉头双榫','M5~M24'],['GB/T 1228-2006','钢结构高强大六角','M12~M30'],['GB/T 3632-2008','扭剪型高强度','M16~M30'],['GB/T 152.2-2014','沉头螺钉沉孔','—'],['GB/T 152.3-1988','圆柱头沉孔','—'],['GB/T 152.4-1988','六角螺栓螺母沉孔','—'],['GB/T 3105-2016','螺栓螺钉螺柱末端','—'],['GB/T 5287-2002','特大垫圈 C级','Φ5~36'],['GB/T 6188-2017','内六角花形','—'],['GB/T 16938-2008','螺栓螺柱螺母通用','—'],['GB/T 18230.1-2000','栓接大六角 10.9S','M12~M36'],['GB/T 18230.2-2000','栓接大六角 8.8S','M12~M36']];
+  var _stud6=[['GB/T 897-1988','双头螺柱 bm=1d','M5~M48'],['GB/T 898-1988','双头螺柱 bm=1.25d','M5~M48'],['GB/T 899-1988','双头螺柱 bm=1.5d','M2~M48'],['GB/T 900-1988','双头螺柱 bm=2d','M2~M48'],['GB/T 901-1988','等长双头 B级','M2~M56'],['GB/T 953-1988','等长双头 C级','M8~M48']];
+  var _screw28=[['GB/T 65-2016','开槽圆柱头','M1.6~M10'],['GB/T 67-2016','开槽盘头','M1.6~M10'],['GB/T 68-2016','开槽沉头','M1.6~M10'],['GB/T 69-2016','开槽半沉头','M1.6~M10'],['GB/T 70.1-2025','内六角圆柱头','M1.6~M64'],['GB/T 70.2-2025','内六角平圆头','M3~M16'],['GB/T 70.3-2008','内六角沉头','M3~M20'],['GB/T 71-2018','开槽锥端紧定','M1.2~M12'],['GB/T 72-1988','开槽锥端定位','M3~M12'],['GB/T 73-2018','开槽平端紧定','M1.2~M12'],['GB/T 74-2018','开槽凹端紧定','M1.6~M12'],['GB/T 75-2018','开槽长圆柱端紧定','M1.6~M12'],['GB/T 77-2007','内六角平端紧定','M1.6~M24'],['GB/T 78-2007','内六角锥端紧定','M1.6~M24'],['GB/T 79-2007','内六角圆柱端紧定','M1.6~M24'],['GB/T 80-2007','内六角凹端紧定','M1.6~M24'],['GB/T 818-2016','十字槽盘头','M1.6~M10'],['GB/T 819-2016','十字槽沉头','M1.6~M10'],['GB/T 820-2016','十字槽半沉头','M1.6~M10'],['GB/T 822-2016','十字槽圆柱头','M1.6~M10'],['GB/T 2673.1-2025','内六角花形沉头','—'],['GB/T 828-1988','开槽盘头定位','M1.6~M10'],['GB/T 829-1988','开槽圆柱端定位','M1.6~M10'],['GB/T 830-1988','开槽圆柱头轴位','M1.6~M10'],['GB/T 831-1988','开槽无头轴位','M1.6~M10'],['GB 825-1988','吊环螺钉','M8~M100×6'],['GB/T 6190-1986','内六角花形圆柱头','M4~M20'],['GB/T 6191-1986','内六角花形沉头','M4~M20']];
+  var _nut22=[['GB/T 6170-2015','1型六角螺母','M1.6~M64'],['GB/T 6171-2016','1型六角 细牙','M8×1~64×4'],['GB/T 6172.1-2016','六角薄螺母','M1.6~M64'],['GB/T 6173-2016','六角薄 细牙','M8×1~64×4'],['GB/T 6175-2016','2型六角','M5~M36'],['GB/T 6176-2016','2型六角 细牙','M8×1~36×3'],['GB/T 6177-2016','法兰面螺母','M5~M20'],['GB/T 889-2016','1型非金属嵌件锁紧','M3~M36'],['GB/T 6182-2016','2型非金属嵌件锁紧','M5~M36'],['GB/T 6183.1-2016','法兰面非金属锁紧','M5~M20'],['GB/T 6184-2000','1型全金属锁紧','M5~M36'],['GB/T 6185.1-2016','2型全金属锁紧','M5~M36'],['GB/T 6187.1-2016','法兰面全金属锁紧','M5~M20'],['GB/T 6187.2-2016','法兰面全金属 细牙','M8×1~20×1.5'],['GB/T 39-1988','方螺母 C级','M3~M24'],['GB/T 56-1988','六角厚螺母','M16~M48'],['GB/T 62-2004','蝶形螺母','M3~M16'],['GB/T 808-2020','小六角特扁细牙','M4~M24'],['GB/T 810-1988','小圆螺母','M10~M200'],['GB/T 812-1988','圆螺母','M10~M200'],['GB/T 1229-2006','钢结构大六角螺母','M12~M30'],['GB/T 18195-2000','精密六角','M1~M1.4']];
+  var _washer19=[['GB/T 93-2025','标准型弹垫','Φ2~Φ36'],['GB/T 95-2002','平垫圈 C级','Φ1.6~Φ64'],['GB/T 96.1-2002','大垫圈 A级','Φ3~Φ36'],['GB/T 97.1-2002','平垫圈 A级','Φ1.6~Φ64'],['GB/T 97.2-2002','平垫圈 倒角','Φ5~Φ64'],['GB/T 848-2002','小垫圈 A级','Φ1.6~Φ36'],['GB/T 859-2025','轻型弹垫','Φ2~Φ30'],['GB/T 861.1-2008','内齿锁紧垫圈','Φ2~Φ20'],['GB/T 862.1-2008','外齿锁紧垫圈','Φ2~Φ20'],['GB/T 7244-2021','重型弹垫','Φ2~Φ36'],['GB/T 7245-2021','鞍形弹垫','Φ2~Φ30'],['GB/T 7246-2021','波形弹垫','Φ2~Φ30'],['GB/T 5286-2001','平垫圈总方案','—'],['GB/T 1230-2006','钢结构高强垫圈','Φ12~Φ30'],['GB/T 849-1988','球面垫圈','Φ6~Φ48'],['GB/T 850-1988','锥面垫圈','Φ6~Φ48'],['GB/T 851-1988','开口垫圈','Φ6~Φ36'],['GB/T 956.1-2017','锥形弹性垫圈','Φ3~Φ30'],['GB/T 18230.5-2000','栓接平垫圈','Φ12~Φ36']];
+  var _pin17=[['GB/T 91-2000','开口销','d0.6~20'],['GB/T 117-2000','圆锥销','d0.6~50'],['GB/T 118-2000','内螺纹圆锥销','d6~50'],['GB/T 119.1-2000','圆柱销 不淬硬','d1~50'],['GB/T 119.2-2000','圆柱销 淬硬','d1~20'],['GB/T 120.1-2000','内螺纹圆柱销','d6~50'],['GB/T 120.2-2000','内螺纹圆柱销淬硬','d6~20'],['GB/T 121-2000','开尾圆锥销','d3~16'],['GB/T 879.1-2018','弹性销 直槽重型','d1~20'],['GB/T 879.2-2018','弹性销 直槽轻型','d1~20'],['GB/T 879.3-2018','弹性销 卷制重型','d1~20'],['GB/T 879.4-2018','弹性销 卷制标准','d0.8~20'],['GB/T 879.5-2018','弹性销 卷制轻型','d1.5~8'],['GB/T 880-2008','无头销轴','d3~100'],['GB/T 882-2008','销轴','d3~60'],['GB/T 881-2000','螺尾锥销','d5~50'],['GB/T 13829.1-2004','槽销 全长平行沟槽','d1.5~25']];
+  var _rivet16=[['GB/T 109-2018','平头铆钉','d2~10'],['GB/T 863.1-2018','半圆头铆钉(大)','d12~36'],['GB/T 864-2018','平锥头铆钉','d12~36'],['GB/T 865-2018','沉头铆钉(粗)','d12~36'],['GB/T 866-2018','半沉头铆钉','d12~36'],['GB/T 867-2018','半圆头铆钉(小)','d0.6~16'],['GB/T 868-2018','平锥头铆钉(小)','d2~16'],['GB/T 869-2018','沉头铆钉(细)','d1~16'],['GB/T 873-2018','扁圆头半空心','d1.2~10'],['GB/T 874-2018','120°沉头半空心','d1.2~10'],['GB/T 875-2018','扁平头半空心','d1.2~10'],['GB/T 876-2018','空心铆钉','d1.4~6'],['GB/T 954-2018','120°沉头铆钉','d1.2~8'],['GB/T 1016-2018','无头铆钉','d1.4~10'],['GB/T 975-1986','管状铆钉','d0.7~20'],['GB/T 863.2-2018','小半圆头铆钉','d10~36']];
+  var _other=[['GB/T 893-2017','孔用弹性挡圈','D8~D200'],['GB/T 894-2017','轴用弹性挡圈','d3~d200'],['GB/T 895-2017','钢丝挡圈','d3~d125'],['GB/T 896-2017','开口挡圈','1.2~15'],['GB/T 959.1/960','挡圈技术条件','—'],['GB/T 845/846','自攻螺钉 盘头/沉头','ST2.2~ST9.5'],['GB/T 5285-1985','六角头自攻螺钉','ST2.2~ST9.5'],['GB/T 9074.1~.26','组合件系列','M2~M12'],['GB/T 10433-2024','电弧螺柱焊螺柱','d8~d25'],['GB/T 99~102-86','木螺钉 4项','d1.6~d20'],['GB/T 13680-1992','焊接方螺母','M4~M16']];
+  var _ind13=[['JB/ZQ 4323-2006','重型螺栓 M72~160','机械'],['JB/ZQ 4344-2006','大型挡圈 D210~300','机械'],['JB/ZQ 4351-2006','对锁螺母 M8~160','机械'],['JB/ZQ 4005-2006','扳手空间','机械'],['JB/T 2775-1992','高压螺母 PN16~32','机械'],['JB/T 1706-1991','压套螺母','机械'],['JB/T 14721-2024','开槽全金属锁紧','机械'],['TB/T 3246.1','机车 螺栓分类','铁路'],['TB/T 3246.2','机车 机械设计','铁路'],['TB/T 3246.6','机车 连接尺寸','铁路'],['TB/T 3246.7','机车 装配方法','铁路'],['DL/T 764.1-2025','电力金具 带销孔螺栓','电力'],['DL/T 764.2-2025','电力金具 紧固螺栓','电力']];
+  var _new2025=[['GB/T 5780~5786','六角头螺栓 全系列','7项'],['GB/T 8,10~13','方头/方颈/带榫','5项'],['GB/T 3098.2','螺母 机械性能','—'],['GB/T 3098.5','自攻螺钉 机械性能','—'],['GB/T 70.1/70.2','内六角圆柱头/平圆头','—'],['GB/T 93/859','标准型/轻型弹垫','—'],['GB/T 2673.1','内六角花形沉头','—'],['GB/T 33628','风能连接副安装','—']];
+
+  // Product cards row
+  h+='<div class="card-row">';
+  h+=S('🔩 螺栓 42项',_bolt42);
+  h+=S('📌 螺柱 6项',_stud6);
+  h+=S('💻 螺钉 28项',_screw28);
+  h+=S('🔧 螺母 22项',_nut22);
+  h+=S('🔘 垫圈 19项',_washer19);
+  h+=S('📎 销 17项',_pin17);
+  h+=S('🔗 铆钉 16项',_rivet16);
+  h+=S('🔄 挡圈+组合+焊钉+自攻',_other);
+  h+='</div>';
+
+  // Industry + 2025
+  h+='<div style="overflow-x:auto;white-space:nowrap;padding-bottom:4px;-webkit-overflow-scrolling:touch">';
+  h+=S('🏭 行业标准 13项',_ind13);
+  h+=C('🆕 2025修订','#9c27b0',_new2025);
+  h+='</div>';
+
+  h+='<div class="note" style="margin-top:4px;font-size:9px;line-height:1.5">🔗 ICS 21.060 · 680项国标 · 200+标准号 · std.samr.gov.cn · 2026.06 ↓ 上下翻阅卡片列表 ↓</div>';
+  return h;
+}
+
+
+function renderRetainingRingHTML(){
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 893-2017 孔用弹性挡圈 A型</div>';
+  h+=renderTable(RETAIN_RING_HOLE,['d0','d','s','d1','b'],0);
+  h+='<div class="note">d\u2080=孔径(公称) | d=挡圈外径 | s=厚度 | d\u2081=安装孔直径 | b=挡圈宽度 | 材料:65Mn/不锈钢 热处理HRC44~51</div>';
+  h+='<div class="panel-subtitle">GB/T 894-2017 轴用弹性挡圈 A型</div>';
+  h+=renderTable(RETAIN_RING_SHAFT,['d0','d','s','d1','b'],0);
+  h+='<div class="note">d\u2080=轴径(公称) | d=挡圈内径 | s=厚度 | d\u2081=安装孔直径 | b=挡圈宽度 | 材料:65Mn/不锈钢 热处理HRC44~51</div>';
+  return h;
+}
+function renderFlangeHTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 5789-1986 六角法兰面螺栓 加大系列 B级</div>';
+  h+=renderTable(BOLT_5789,['d','P','k','s','dc','dw','e','L'],sd);
+  h+='<div class="note">法兰直径dc≈1.5~2.3倍d | 自带法兰起垫圈+防松双重作用 | 加大系列适合大接触面</div>';
+  h+='<div class="panel-subtitle">GB/T 16674.1-2016 六角法兰面螺栓 小系列</div>';
+  h+=renderTable(BOLT_16674,['d','P','k','s','dc','e','L'],sd);
+  h+='<div class="panel-subtitle">GB/T 5787-1986 六角法兰面螺栓 A型 (加大系列)</div>';
+  h+=renderTable(BOLT_5787,['d','P','dc','k','s','L'],sd);
+  h+='<div class="note">GB/T 5787 A型=加大法兰面 | dc=法兰外径 | M5~M16 | 法兰面替代垫圈 增大承压面积</div>';
+  h+='<div class="note">小系列对边s较小 结构紧凑 | 8.8/9.8/10.9级 + A2-70 | GB/T 5787-1986 B级法兰螺栓尺寸与16674相近</div>';
+  return h;
+}
+
+function renderStudHTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  h+='<div class="panel-subtitle">GB/T 897~900-1988 双头螺柱 bm对比 (所有尺寸相同 仅bm不同)</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>d</th><th>P</th><th>897 bm=1d</th><th>898 bm=1.25d</th><th>899 bm=1.5d</th><th>900 bm=2d</th><th>b(mm)</th><th>L范围</th></tr></thead><tbody>';
+  for(var i=0;i<STUD_DATA.length;i++){
+    var r=STUD_DATA[i];
+    var hl=(sd&&r.d===sd)?' class="hl"':'';
+    h+='<tr'+hl+'><td>M'+r.d+'</td><td>'+r.P+'</td><td>'+r.bm1d+'</td><td>'+r.bm125d+'</td><td>'+r.bm15d+'</td><td>'+r.bm2d+'</td><td>'+r.b+'</td><td>'+r.L+'</td></tr>';
+  }
+  h+='</tbody></table></div>';
+  h+='<div class="note">bm=旋入机体深度 | 897:钢/青铜(等强) | 898:铸铁HT200 | 899:铸铁HT250/铝 | 900:铝合金/轻合金 | b=旋螺母端螺纹长度</div>';
+  h+='<div class="panel-subtitle">GB/T 901-1988 等长双头螺柱 B级</div>';
+  h+=renderTable(STUD_901,['d','P','b','L'],sd);
+  h+='<div class="note">两端螺纹等长 | b=两端螺纹长度 | 用于通孔连接两端均需拧螺母的场合</div>';
+  return h;
+}
+
+function renderSetScrewHTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  h+='<div class="panel-subtitle">内六角紧定螺钉 GB/T 77~80-1985</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>d</th><th>P</th><th>s(内六角)</th><th>dt(锥端)</th><th>dp(平端/圆柱端)</th><th>dz(凹端)</th><th>L范围</th></tr></thead><tbody>';
+  for(var i=0;i<SET_SCREW_HEX.length;i++){
+    var r=SET_SCREW_HEX[i];
+    var hl=(sd&&r.d===sd)?' class="hl"':'';
+    h+='<tr'+hl+'><td>M'+r.d+'</td><td>'+r.P+'</td><td>'+r.s+'</td><td>'+r.dt+'</td><td>'+r.dp+'</td><td>'+r.dz+'</td><td>'+r.L+'</td></tr>';
+  }
+  h+='</tbody></table></div>';
+  h+='<div class="note">GB/T 77 平端 | GB/T 78 锥端(尖端120°) | GB/T 79 圆柱端(定位用) | GB/T 80 凹端(杯状) | 8.8~45H级</div>';
+  h+='<div class="panel-subtitle">开槽紧定螺钉 GB/T 71/73/75-1985</div>';
+  h+=renderTable(SET_SCREW_SLOT,['d','P','n','t','dp','L'],sd);
+  h+='<div class="note">GB/T 71 锥端(一字槽) | GB/T 73 平端 | GB/T 75 长圆柱端 | n=起子槽宽度 t=旋入深度</div>';
+  return h;
+}
+function renderTBT_HTML(){
+  var sd=parseFloat(document.getElementById('selDia').value);
+  var h='';
+  
+  h+='<div class="panel-subtitle">TB/T 3246.1-2019 第1部分：螺栓连接的分类 — 风险等级</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>等级</th><th>定义</th><th>典型示例</th><th>设计要求</th><th>文件记录</th></tr></thead><tbody>';
+  for(var i=0;i<TBT_RISK.length;i++){
+    var r=TBT_RISK[i];
+    var lvlColor=r.level.indexOf('H')===0?'#e74c3c':r.level.indexOf('M')===0?'#f39c12':'#27ae60';
+    h+='<tr><td style="color:'+lvlColor+';font-weight:bold">'+r.level+'</td><td>'+r.desc+'</td><td>'+r.example+'</td><td>'+r.design+'</td><td>'+r.doc+'</td></tr>';
+  }
+  h+='</tbody></table></div>';
+  h+='<div class="note">依据DIN 25201-1:2015 | 附录A新增风险等级划分示例 | H级连接安装人员须持证上岗</div>';
+  
+  h+='<div class="panel-subtitle">TB/T 3246.2-2019 第2部分：机械应用设计</div>';
+  h+='<div class="panel-subtitle" style="font-size:13px">拧紧等级 (A~E) 与拧紧系数</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>等级</th><th>拧紧方法</th><th>Alpha_A</th><th>工具要求</th><th>适用范围</th></tr></thead><tbody>';
+  for(var i=0;i<TBT_ALPHA.length;i++){
+    var a=TBT_ALPHA[i];
+    h+='<tr><td><b>'+a.grade+'</b></td><td>'+a.method+'</td><td>'+a.alphaA+'</td><td>'+a.tool+'</td><td>'+a.note+'</td></tr>';
+  }
+  h+='</tbody></table></div>';
+  
+  h+='<div class="panel-subtitle" style="font-size:13px">螺栓性能等级推荐</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>性能等级</th><th>材料</th><th>推荐度</th><th>备注</th></tr></thead><tbody>';
+  for(var i=0;i<TBT_GRADE_REC.length;i++){
+    var g=TBT_GRADE_REC[i];
+    h+='<tr><td><b>'+g.grade+'</b></td><td>'+g.material+'</td><td>'+g.usage+'</td><td>'+g.note+'</td></tr>';
+  }
+  h+='</tbody></table></div>';
+  
+  h+='<div class="panel-subtitle" style="font-size:13px">紧固扭矩计算公式</div>';
+  h+='<div class="info-box" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin:6px 0;font-size:12px;line-height:1.8">';
+  h+='<b>MA = FM x (0.16P + 0.58mG d2 + mK Dkm/2)</b><br>';
+  h+='FM = FMTabelle / AlphaA | mG=mK=0.08~0.16 (2019版修订)<br>';
+  h+='涂层摩擦系数推荐: 0.09~0.14 | FMTabelle = 螺栓0.7Rp0.2屈服预紧力<br>';
+  h+='设计原则: 最薄弱零件原则 — 螺栓应为连接系统中最弱环节 | Lk/d 宜取 3~5倍</div>';
+  
+  h+='<div class="panel-subtitle">TB/T 3246.3-2010 第3部分：电气应用设计</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>项目</th><th>要求</th><th>说明</th></tr></thead><tbody>';
+  for(var i=0;i<TBT_ELEC.length;i++){
+    var e=TBT_ELEC[i];
+    h+='<tr><td><b>'+e.item+'</b></td><td>'+e.req+'</td><td>'+e.detail+'</td></tr>';
+  }
+  h+='</tbody></table></div>';
+  h+='<div class="panel-subtitle" style="font-size:13px">沉孔尺寸 (GB/T 152.4)</div>';
+  h+=renderTable(COUNTERBORE,['d','D2','h2','r'],sd);
+  
+  h+='<div class="panel-subtitle">TB/T 3246.4-2010 第4部分：螺栓连接的安全 — 防松措施</div>';
+  h+='<div class="info-box" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin:6px 0;font-size:12px;line-height:1.8">';
+  h+='<b>三类防松方式：</b><br>';
+  h+='1. <b>机械锁紧</b>：锁紧螺母(GB/T 6172薄螺母对顶)、锁紧垫圈(GB/T 861/862齿形)、开口销+槽形螺母<br>';
+  h+='2. <b>摩擦锁紧</b>：弹簧垫圈(GB/T 93/7244/859)、法兰面螺栓/螺母(自带防松)、预紧力控制(主要防松手段)<br>';
+  h+='3. <b>化学锁紧</b>：螺纹锁固胶(厌氧胶)、尼龙嵌件锁紧螺母(GB/T 889)<br>';
+  h+='<b>关键：</b>足够的预紧力是最有效的防松措施 | 受横向动载的连接需附加防松元件 | 定期检查维护</div>';
+  h+='<div class="panel-subtitle" style="font-size:13px">形位公差要求</div>';
+  h+=renderTable(GEO_TOL,['d','coax','headRun','nutRun'],sd);
+  h+='<div class="note">coax=同轴度(mm) headRun=螺栓头部端面跳动(mm) nutRun=螺母端面跳动(mm)</div>';
+  
+  h+='<div class="panel-subtitle">TB/T 3246.5-2010 第5部分：防腐蚀保护</div>';
+  h+='<div class="info-box" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin:6px 0;font-size:12px;line-height:1.8">';
+  h+='<b>核心原则：</b>不同金属接触时须控制电位差，防止电化腐蚀<br>';
+  h+='<b>涂层选用：</b>热浸镀锌(户外钢结构) | 锌片涂层(高强螺栓) | 电镀锌+钝化(一般环境) | 不锈钢(腐蚀环境)<br>';
+  h+='<b>摩擦系数管控：</b>涂层直接影响拧紧时摩擦系数(u值) → 选用涂层须确保u=0.08~0.16<br>';
+  h+='<b>去氢处理：</b>8.8级以上螺栓电镀后必须在4h内做去氢处理(200度x4h)<br>';
+  h+='详细电位差与电压等级数据 → 见 "表面涂层与防腐蚀" 标签页</div>';
+  
+  h+='<div class="panel-subtitle">TB/T 3246.6-2019 第6部分：连接尺寸</div>';
+  h+='<div class="panel-subtitle" style="font-size:13px">边缘间距与螺栓间距</div>';
+  h+=renderTable(TBT_EDGE,['d','a1','a2','pmin','pmax'],sd);
+  h+='<div class="note">a1=平行受力方向边距 a2=垂直受力方向边距 pmin=最小螺栓间距 pmax=最大螺栓间距 | Lk/d=3~5倍</div>';
+  
+  h+='<div class="panel-subtitle">TB/T 3246.7-2010 第7部分：安装</div>';
+  h+='<div class="scroll-table"><table><thead><tr><th>拧紧方法</th><th>工具</th><th>精度</th><th>适用</th><th>说明</th></tr></thead><tbody>';
+  for(var i=0;i<TBT_INSTALL.length;i++){
+    var t=TBT_INSTALL[i];
+    h+='<tr><td><b>'+t.method+'</b></td><td>'+t.tool+'</td><td>'+t.accuracy+'</td><td>'+t.applicable+'</td><td>'+t.note+'</td></tr>';
+  }
+  h+='</tbody></table></div>';
+  h+='<div class="info-box" style="background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin:6px 0;font-size:12px;line-height:1.8">';
+  h+='<b>安装人员资格：</b>H级风险连接 → 须持证上岗并定期培训 | <b>工具校准：</b>扭矩扳手每年至少校准1次<br>';
+  h+='<b>检验要求：</b>H级100%检验 M级抽样检验 L级目视检查 | <b>拧紧顺序：</b>从中间向外对角交替拧紧 分2~3步达到目标扭矩</div>';
+  
+  h+='<div class="note" style="margin-top:12px">TB/T 3246.1~7-2010/2019 ≡ DIN 25201系列 | 机车车辆螺栓连接设计准则 | 数据来源：国家铁路局行业标准</div>';
+  return h;
+}
+// ============================================================
+// 查询功能
+// ============================================================
+function queryAll(){
+  var d=parseFloat(document.getElementById('selDia').value);
+  var P=parseFloat(document.getElementById('selPitch').value);
+  var std=document.getElementById('selBoltStd').value;
+  var grade=document.getElementById('selGrade').value;
+  var tolExt=document.getElementById('selTolExt')?document.getElementById('selTolExt').value:'6g';
+  var tolInt=document.getElementById('selTolInt')?document.getElementById('selTolInt').value:'6H';
+  var thread=getThread(d,P);
+  var bolt=getBolt(d,std);
+  var hole=CLEARANCE_HOLE.find(function(h){return h.d===d});
+  var washer97=WASHER_97.find(function(w){return w.d===d});
+  var nut=NUT_6170.find(function(n){return n.d===d});
+  var stress=STRESS_AREA.find(function(s){return s.d===d&&s.P===P});
+  var engage=ENGAGE_LEN.find(function(e){return e.d===d&&e.P===P});
+  var wrench=WRENCH_SPACE.find(function(w){return w.d===d});
+  var sleeve=SLEEVE.find(function(s){return s.d===d});
+  var boss=BOSS_DIM.find(function(b){return b.d===d});
+  var tolE=calcTolExt(d,P,tolExt)||{};
+  var tolI=calcTolInt(d,P,tolInt)||{};
+  var mech=MECH_BOLT.find(function(m){return m.grade===grade});
+  var bn={5782:'GB/T 5782',5783:'GB/T 5783',5780:'GB/T 5780',5781:'GB/T 5781',5785:'GB/T 5785',5786:'GB/T 5786','70_1':'GB/T 70.1'}[std]||'GB/T 5782';
+
+  var h='<h4>📋 M'+d+' 查询结果 <span style="font-size:11px;font-weight:400;color:var(--text2)">P='+P+' | '+grade+'级 | '+bn+' | 外'+tolExt+'/内'+tolInt+'</span></h4>';
+
+  h+='<div class="result-section"><div class="result-section-title" onclick="switchTab(\'bolt\')">🔩 螺栓尺寸 ↗</div><div class="result-row">';
+  if(thread){h+='<div class="result-item"><span>d₂中径</span><strong>'+thread.d2.toFixed(3)+'</strong>mm</div>';h+='<div class="result-item"><span>d₁小径</span><strong>'+thread.d1.toFixed(3)+'</strong>mm</div>'}
+  if(bolt){h+='<div class="result-item"><span>K头高</span><strong>'+bolt.k+'</strong>mm</div>';h+='<div class="result-item"><span>s对边</span><strong>'+bolt.s+'</strong>mm</div>';h+='<div class="result-item"><span>e对角</span><strong>'+(bolt.eA||bolt.e||'-')+'</strong>mm</div>';h+='<div class="result-item"><span>dw支承</span><strong>'+(bolt.dw||bolt.dwA||'-')+'</strong>mm</div>';h+='<div class="result-item"><span>L范围</span><strong>'+bolt.L+'</strong>mm</div>'}
+  h+='</div></div>';
+
+  h+='<div class="result-section"><div class="result-section-title" style="cursor:pointer">📏 螺纹公差 ↗</div><div class="result-row">';
+  if(tolE.Td!==undefined)h+='<div class="result-item"><span>Td('+tolExt+')大径公差</span><strong>'+tolE.Td+'</strong>μm</div>';
+  if(tolE.Td2!==undefined)h+='<div class="result-item"><span>Td₂('+tolExt+')中径公差</span><strong>'+tolE.Td2+'</strong>μm</div>';
+  if(thread){h+='<div class="result-item"><span>中径d₂</span><strong>'+thread.d2.toFixed(3)+'</strong>mm</div>';h+='<div class="result-item"><span>小径d₁</span><strong>'+thread.d1.toFixed(3)+'</strong>mm</div>'}
+  if(tolI.TD1!==undefined)h+='<div class="result-item"><span>TD₁('+tolInt+')小径公差</span><strong>'+tolI.TD1+'</strong>μm</div>';
+  if(tolI.TD2!==undefined)h+='<div class="result-item"><span>TD₂('+tolInt+')中径公差</span><strong>'+tolI.TD2+'</strong>μm</div>';
+  h+='</div></div>';
+
+  h+='<div class="result-section"><div class="result-section-title" onclick="switchTab(\'nut\')">🔧 配合件 ↗</div><div class="result-row">';
+  if(hole)h+='<div class="result-item"><span>通孔H12/H13/H14</span><strong>'+hole.h12+'/'+hole.h13+'/'+hole.h14+'</strong>mm</div>';
+  if(nut)h+='<div class="result-item"><span>螺母s/e/m</span><strong>'+nut.s+'/'+nut.e+'/'+nut.m+'</strong>mm</div>';
+  if(washer97)h+='<div class="result-item"><span>垫圈d₁/d₂/h</span><strong>'+washer97.d1+'/'+washer97.d2+'/'+washer97.h+'</strong>mm</div>';
+  if(sleeve)h+='<div class="result-item"><span>套管N/S内径</span><strong>'+sleeve.DbN+'/'+sleeve.DbS+'</strong>mm</div>';
+  if(boss)h+='<div class="result-item"><span>平台外径D₀</span><strong>'+(boss.D0||'-')+'</strong>mm</div>';
+  h+='</div></div>';
+
+  h+='<div class="result-section"><div class="result-section-title" onclick="switchTab(\'mech\')">⚡ 力学性能 ↗</div><div class="result-row">';
+  if(stress)h+='<div class="result-item"><span>Aₛ应力面积</span><strong>'+stress.As+'</strong>mm²</div>';
+  if(mech){h+='<div class="result-item"><span>Rm抗拉</span><strong>'+mech.Rm_nom+'/'+mech.Rm_min+'</strong>MPa</div>';h+='<div class="result-item"><span>Rp0.2屈服</span><strong>'+mech.Rp02_nom+'/'+mech.Rp02_min+'</strong>MPa</div>';h+='<div class="result-item"><span>Sp保证应力</span><strong>'+(mech.Sp||'-')+'</strong>MPa</div>'}
+  if(engage)h+='<div class="result-item"><span>中等旋合N</span><strong>'+engage.N1+'~'+engage.N2+'</strong>mm</div>';
+  if(wrench)h+='<div class="result-item"><span>扳手空间A/A₁</span><strong>'+wrench.A+'/'+wrench.A1+'</strong>mm</div>';
+  h+='</div></div>';
+
+  h+='<div class="result-footer">⚠️ 以上数据自动跨面板关联。公差等级可切换。以国家标准正式出版物为准。</div>';
+  document.getElementById('resultCard').innerHTML=h;
+
+  // 刷新当前激活的标签面板
+  var at=document.querySelector('.tab.active');
+  if(at){var tn=at.getAttribute('data-tab');if(tn)renderPanel(tn)}
+}
+
+// ============================================================
+// 导出功能
+// ============================================================
+function exportPDF(){
+  var card=document.getElementById('resultCard');
+  var panel=document.getElementById('panelContainer');
+  var txt=card.innerText.trim();if(!txt||txt.indexOf('请在上方选择')>=0){alert('请先点击🔍查询再导出');return}
+  var d=document.getElementById('selDia').value;
+  var pw=window.open('','_blank','width=900,height=700');
+  if(!pw){alert('浏览器阻止了打印窗口，请允许弹出窗口后重试');return}
+  pw.document.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>M'+d+' 紧固件查询</title><style>body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;color:#1d2939;margin:18px}h1{font-size:16px;color:#1a73e8}h4{font-size:13px;color:#1a73e8}.ri{display:inline-block;background:#f6f8fc;padding:3px 6px;border-radius:3px;margin:2px;border:1px solid #d0d5dd;font-size:10px}.ri strong{color:#1557b0}.rst{font-size:12px;font-weight:700;color:#1a73e8;margin:8px 0 3px;border-bottom:1px solid #e8f0fe}table{width:100%;border-collapse:collapse;font-size:9px;margin-top:6px}th{background:#f0f4f8;padding:3px;border:1px solid #d0d5dd}td{padding:2px;border:1px solid #d0d5dd;text-align:center}@media print{body{margin:0;padding:12px}}</style></head><body><h1>🔩 紧固件查询结果 — M'+d+'</h1>'+card.innerHTML+'<div class="rst">📊 当前面板数据</div>'+panel.innerHTML+'<p style="color:#667085;background:#fff8e1;padding:4px 8px;border-left:3px solid #e04f16;margin-top:8px">⚠️ 数据基于公开标准整理，仅供设计参考。以国家标准正式出版物为准。</p></body></html>');
+  pw.document.close();setTimeout(function(){pw.focus();pw.print()},500);
+}
+function exportWord(){
+  var card=document.getElementById('resultCard');
+  var panel=document.getElementById('panelContainer');
+  var txt=card.innerText.trim();if(!txt||txt.indexOf('请在上方选择')>=0){alert('请先点击🔍查询再导出');return}
+  var d=document.getElementById('selDia').value;
+  var s='<style>body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-size:11px;color:#1d2939;margin:18px}h1{font-size:16px;color:#1a73e8}h4{font-size:13px;color:#1a73e8}.ri{display:inline-block;background:#f6f8fc;padding:3px 6px;border-radius:3px;margin:2px;border:1px solid #d0d5dd;font-size:10px}.ri strong{color:#1557b0}.rst{font-size:12px;font-weight:700;color:#1a73e8;margin:8px 0 3px;border-bottom:1px solid #e8f0fe}table{width:100%;border-collapse:collapse;font-size:9px;margin-top:6px}th{background:#f0f4f8;padding:3px;border:1px solid #d0d5dd}td{padding:2px;border:1px solid #d0d5dd;text-align:center}</style>';
+  var ht='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40"><head><meta charset="UTF-8"><title>M'+d+' 紧固件查询</title>'+s+'</head><body><h1>🔩 紧固件查询结果 — M'+d+'</h1>'+card.innerHTML+'<h4 style="color:#1a73e8;font-size:13px">📊 当前面板数据</h4>'+panel.innerHTML+'<p style="font-size:9px;color:#667085;background:#fff8e1;padding:4px 8px;border-left:3px solid #e04f16;margin-top:8px">⚠️ 数据基于公开标准整理，仅供设计参考。以国家标准正式出版物为准。</p></body></html>';
+  var blob=new Blob(['\ufeff'+ht],{type:'application/msword;charset=utf-8'});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement('a');a.href=url;a.download='紧固件查询_M'+d+'.doc';a.click();URL.revokeObjectURL(url);
+}
+
+// ============================================================
+// 参数提示弹窗
+// ============================================================
+function showTip(p){
+  var t=PT[p];
+  if(!t){
+    var name=PN[p]||p;
+    t={title:name,body:'该参数为紧固件标准中定义的尺寸或性能指标。请参考相关国家标准获取详细定义。',plain:'标准紧固件参数，详见GB/T或ISO对应标准'};
+  }
+  document.getElementById('tipTitle').innerHTML='<span style="font-size:18px">ⓘ</span> '+t.title;
+  document.getElementById('tipBody').innerHTML=t.body;
+  document.getElementById('tipPlain').innerHTML='💡 '+t.plain;
+  document.getElementById('tipOverlay').classList.add('show');
+}
+function closeTip(){document.getElementById('tipOverlay').classList.remove('show')}
+document.addEventListener('click',function(e){
+  var th=e.target.closest('th');if(th&&th.dataset.tip){e.preventDefault();showTip(th.dataset.tip)}
+});
+window.addEventListener('keydown',function(e){if(e.key==='Escape')closeTip()});
+
+// ============================================================
+// 初始化
+// ============================================================
+document.addEventListener('DOMContentLoaded',function(){
+  var n=new Date();
+  var ld=document.getElementById('liveDate');if(ld)ld.textContent=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')+' | V1.2.0 发版';
+  init();
+  var initTab='bolt';
+  try{var saved=localStorage.getItem('lastTab');if(saved&&document.querySelector('.tab[data-tab="'+saved+'"]'))initTab=saved}catch(e){}
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('active')});
+  var initEl=document.querySelector('.tab[data-tab="'+initTab+'"]');
+  if(initEl)initEl.classList.add('active');
+  document.title=initEl?'🔩 '+initEl.textContent.trim()+' - 紧固件尺寸大全':'🔩 紧固件尺寸大全';
+  renderPanel(initTab);
+});
+
+// 键盘快捷查询
+window.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();queryAll()}});
+
+function toggleDark(){var b=document.body;b.classList.toggle('dark');var t=document.getElementById('darkToggle');t.textContent=b.classList.contains('dark')?'☀️':'🌙';localStorage.setItem('dark',b.classList.contains('dark')?'1':'0')}
+function copyTable(){var p=document.getElementById('panelContainer');var ts=p.querySelectorAll('table');if(!ts.length)return;var txt='';ts.forEach(function(t){var rs=t.querySelectorAll('tr');rs.forEach(function(r){var cs=r.querySelectorAll('th,td');var row=[];cs.forEach(function(c){row.push(c.textContent.trim())});txt+=row.join('\t')+'\n'});txt+='\n'});navigator.clipboard.writeText(txt).then(function(){var b=document.getElementById('copyBtn');if(b){var o=b.textContent;b.textContent='✅ 已复制!';setTimeout(function(){b.textContent=o},1500)}}).catch(function(){prompt('请手动复制 Ctrl+C',txt)})}
+window.addEventListener('scroll',function(){document.getElementById('backTop').style.display=window.scrollY>300?'block':'none'});
+(function(){if(localStorage.getItem('dark')==='1'){document.body.classList.add('dark');document.getElementById('darkToggle').textContent='☀️'}})();
+// 常用速查表填充（DOM方式 + try-catch）
+(function(){var qb=document.getElementById("quickRefBody");if(!qb){return}var ds=[3,4,5,6,8,10,12,14,16,18,20,22,24,27,30,33,36];try{for(var i=0;i<ds.length;i++){var d=ds[i];var b=BOLT_5782.find(function(x){return x.d===d});var n=NUT_6170.find(function(x){return x.d===d});var w=WASHER_97.find(function(x){return x.d===d});var s=STRESS_AREA.find(function(x){return x.d===d});var sval=s?s.As:"—";var F8=s?Math.round(0.7*640*sval/1000):"—";var F109=s?Math.round(0.7*900*sval/1000):"—";var c=CLEARANCE_HOLE.find(function(x){return x.d===d});var ch=c?c.h13:"—";var row=document.createElement("tr");row.style.cursor="pointer";row.title="点击选中M"+d;row.onclick=function(v){return function(){document.getElementById("selDia").value=v;onDiaChange();queryAll();window.scrollTo({top:document.querySelector(".tab-card").offsetTop-60,behavior:"smooth"})}}(d);row.innerHTML="<td><b>M"+d+"</b></td><td>"+(b?b.P:"—")+"</td><td>"+(b?b.s:"—")+"</td><td>"+ch+"</td><td>"+sval+"</td><td>"+(n?n.m:"—")+"</td><td>"+(w?w.d2:"—")+"</td><td>"+(w?w.h:"—")+"</td><td>"+F8+"</td><td>"+F109+"</td>";qb.appendChild(row)}}catch(e){qb.innerHTML="<tr><td colspan=10>加载失败:"+(e.message||'')+"请刷新</td></tr>"}})();
+(function(){var tj=document.getElementById("tabJump");var ts=document.querySelectorAll(".tabs .tab");ts.forEach(function(t){var o=document.createElement("option");o.value=t.getAttribute("data-tab");o.textContent=t.textContent.trim();tj.appendChild(o)});if(window.innerWidth<=768)tj.style.display="block"})();
+
+function calcTorque(){var d=parseFloat(document.getElementById('calcD').value);var grade=document.getElementById('calcGrade').value;var K=parseFloat(document.getElementById('calcSurf').value);var coef=parseFloat(document.getElementById('calcCoef').value);var sigma={},as={};sigma={'4.6':240,'5.6':300,'8.8':640,'10.9':900,'12.9':1080};var as={5:14.2,6:20.1,8:36.6,10:58,12:84.3,14:115,16:157,20:245,24:353,30:561,36:817};var F0=coef*sigma[grade]*as[d];var T=K*F0*d/1000;var Rp02={'4.6':240,'5.6':300,'8.8':640,'10.9':900,'12.9':1080};var Fp=Rp02[grade]*as[d];var ratio=F0/Fp*100;var status=ratio>90?'<span style="color:#d93025">⚠ 预紧力利用率'+ratio.toFixed(0)+'% 超过90% 存在屈服风险!</span>':ratio>75?'<span style="color:#e04f16">⚡ 利用率'+ratio.toFixed(0)+'% 建议复查</span>':'<span style="color:#0d904f">✅ 利用率'+ratio.toFixed(0)+'% 安全</span>';var r=document.getElementById('calcResult');r.style.display='block';r.innerHTML='<b>M'+d+' '+grade+'级</b> | 表面K='+K+' | 系数='+coef+'<br>屈服强度σs='+sigma[grade]+' MPa | As='+as[d]+' mm² | 屈服载荷Fp='+(Fp/1000).toFixed(1)+' kN<br>预紧力 <b>F₀='+F0.toFixed(0)+' N ('+(F0/1000).toFixed(1)+' kN)</b><br>拧紧扭矩 <b>T='+T.toFixed(1)+' N·m</b> &nbsp;|&nbsp; '+status+'<br><small>注: 同规格不同表面处理扭矩可差±50% 请按实际K值计算</small>'};window.addEventListener('DOMContentLoaded',calcTorque);
+function calcBoltLen(){var d=parseInt(document.getElementById('lenD').value);var t=parseFloat(document.getElementById('lenClamp').value)||0;var nw=parseInt(document.getElementById('lenWasher').value);var ns=parseInt(document.getElementById('lenSpring').value);var nn=parseInt(document.getElementById('lenNut').value);var nutH={3:2.4,4:3.2,5:4.7,6:5.2,8:6.8,10:8.4,12:10.8,14:12.8,16:14.8,20:18,24:21.5,30:25.6};var washerH={3:0.5,4:0.8,5:1,6:1.6,8:1.6,10:2,12:2.5,14:2.5,16:3,20:3,24:4,30:4};var springH={5:1.6,6:2,8:2.5,10:3,12:3.5,14:4,16:4.5,20:5,24:6,30:7};var P={3:0.5,4:0.7,5:0.8,6:1,8:1.25,10:1.5,12:1.75,14:2,16:2,20:2.5,24:3,30:3.5};var extra=2*P[d];var nh=nutH[d]||0;var wh=washerH[d]||0;var sh=springH[d]||0;var Lmin=t+nw*wh+ns*sh+nn*nh+extra;var step=d<=14?5:10;var Lrec=Math.ceil(Lmin/step)*step;var stdL=[];if(d<=16){for(var l=10;l<=160;l+=step)stdL.push(l);for(var l=160;l<=500;l+=step*2)stdL.push(l)}else{for(var l=40;l<=500;l+=step)stdL.push(l)}var Luse=stdL.find(function(l){return l>=Lmin})||Lrec;var warn=t<=0?'<br><span style="color:#e04f16">⚠ 夹紧厚度为0 显示最小可用长度</span>':'';var r=document.getElementById('lenResult');r.style.display='block';r.innerHTML='<b>M'+d+' | 夹紧厚:'+t+'mm | 垫圈:'+nw+'个 | 弹垫:'+ns+'个 | 螺母:'+nn+'个</b><br>螺母高='+nh+'mm | 垫圈总厚='+(nw*wh+ns*sh).toFixed(1)+'mm | 露出余量='+extra.toFixed(1)+'mm<br>最小长度 Lmin=<b>'+Lmin.toFixed(1)+'mm</b> | 推荐标准长度 <b style=\"font-size:16px;color:var(--primary-dark)\">L='+Luse+'mm</b>'+warn+'<br><small>按GB/T 5782标准长度系列 | 最终长度需考虑被连接件实际厚度公差</small>'};window.addEventListener('DOMContentLoaded',calcBoltLen);
+</script>
+<div class="tip-overlay" id="tipOverlay" onclick="closeTip()">
+<div class="tip-card" onclick="event.stopPropagation()">
+<button class="tip-close" onclick="closeTip()">✕</button>
+<h4 id="tipTitle"></h4>
+<p id="tipBody"></p>
+<div class="tip-plain" id="tipPlain"></div>
+</div>
+</div>
+
+<footer style="text-align:center;padding:20px 12px;color:var(--text2);font-size:10px;line-height:2;border-top:1px solid var(--border);margin-top:16px">
+🔩 <b>螺纹紧固件尺寸大全 V1.2.0</b> — 单文件离线可用<br>
+📚 120+ GB/ISO/DIN/NB/TB/JB标准 · 34标签页 · 90数据组 · 🔧 扭矩+长度双计算器<br>
+2026-06-17 | 查询选型系统 · 数据仅供参考 请以正式标准文本为准
+</footer>
+
+</body>
+</html>
