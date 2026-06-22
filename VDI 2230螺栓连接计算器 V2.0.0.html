@@ -398,11 +398,19 @@ canvas { max-width: 100%; border-radius: var(--radius-sm); }
 
 /* Toast 通知 */
 .toast-container { position:fixed;top:max(20px, env(safe-area-inset-top, 0px) + 20px);right:20px;z-index:10001;display:flex;flex-direction:column;gap:10px;pointer-events:none; padding-top:50px; }
-.toast { padding:14px 22px;border-radius:10px;font-family:var(--font);font-size:0.9em;font-weight:600;color:#FAFAF8;box-shadow:0 6px 24px rgba(0,0,0,0.2);pointer-events:auto;max-width:420px;animation:toastIn 0.35s cubic-bezier(0.16,1,0.3,1);transition:opacity 0.3s, transform 0.3s; }
+.toast { position:relative;padding:13px 42px 13px 18px;border-radius:10px;font-family:var(--font);font-size:0.88em;font-weight:600;color:#FAFAF8;box-shadow:0 6px 24px rgba(0,0,0,0.2);pointer-events:auto;max-width:420px;animation:toastIn 0.25s cubic-bezier(0.16,1,0.3,1);transition:opacity 0.25s, transform 0.25s; }
 .toast.loading { background:#4A7C96; }
 .toast.success { background:#5B8C5A; }
 .toast.info { background:#5B6ABF; }
-.toast.warn { background:#C4944A; }
+.toast.warn,.toast.warning { background:#C4944A; }
+.toast.error { background:#A04040; }
+.toast-message { display:block;line-height:1.45;padding-right:4px; }
+.toast-count { display:inline-block;margin-left:6px;padding:1px 6px;border-radius:10px;background:rgba(255,255,255,0.2);font-size:0.78em; }
+.toast-close { position:absolute;top:6px;right:7px;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:rgba(0,0,0,0.12);color:#fff;font-size:1em;line-height:28px;cursor:pointer; }
+.toast-close:hover,.toast-close:focus-visible { background:rgba(0,0,0,0.25);outline:2px solid rgba(255,255,255,0.85); }
+.toast-actions { display:flex;gap:8px;flex-wrap:wrap;margin-top:8px; }
+.toast-action { padding:4px 9px;border:1px solid rgba(255,255,255,0.65);border-radius:5px;background:rgba(255,255,255,0.12);color:#fff;font-size:0.84em;cursor:pointer; }
+.toast-action:hover { background:rgba(255,255,255,0.24); }
 @keyframes toastIn { from{opacity:0;transform:translateX(60px);} to{opacity:1;transform:translateX(0);} }
 
 /* 维度2: select高亮推荐 */
@@ -464,6 +472,8 @@ body.dsv-mode .dsv-only { display: block; }
 
 /* 参数提示框 */
 .param-warn-box { margin-top: 6px; padding: 8px 12px; font-size: 0.85em; border-radius: 6px; background: var(--warning-bg); color: var(--warning); border-left: 3px solid var(--warning); }
+#paramWarnings { display:none; }
+#paramWarnings.visible { display:block; }
 
 /* 重算提示条 */
 .recalc-banner { display: flex; opacity: 0; pointer-events: none; background: var(--warning-bg); border: 1px solid var(--warning); border-radius: var(--radius-md); padding: 12px 18px; margin: 12px 0; font-size: 0.88em; align-items: center; gap: 12px; transition: opacity 0.3s ease; }
@@ -1608,7 +1618,7 @@ body.dsv-mode .dsv-only { display: block; }
   <div id="recalcBanner" class="recalc-banner">
     <span>📌 参数已变更，计算结果可能已过时</span>
     <button type="button" onclick="runCalculation(); document.getElementById('recalcBanner').classList.remove('show');" class="btn-recalc">重新计算</button>
-    <button type="button" onclick="this.closest('#recalcBanner').classList.remove('show')" class="btn-dismiss">✕</button>
+    <button type="button" onclick="dismissRecalcBanner()" class="btn-dismiss" aria-label="关闭重新计算提示">✕</button>
   </div>
   <div class="conclusion-card" id="conclusionCard">
   <div style="text-align:center;padding:30px;color:var(--text-secondary);">
@@ -1806,6 +1816,14 @@ body.dsv-mode .dsv-only { display: block; }
 
 <script>
 var AppState={lastResults:null,lastInp:null,lastInputValues:null,lastR1:null,lastR3:null,lastR5:null,lastR6:null,lastR7:null,lastR13:null,reportText:null};window._app=AppState;
+var UIState={
+  hasCompletedFirstCalculation:false,
+  dismissedRecalcVersion:null,
+  currentInputSignature:'',
+  recalcTimer:null,
+  suppressNextAutoScroll:false,
+  pendingCalculationNotice:null
+};
 var MultiBoltState={result:null};
 
 function calculateRigidBodyBoltLoads(input) {
@@ -1866,7 +1884,7 @@ function runMultiBoltCalculation() {
   } catch(e) {
     MultiBoltState.result=null;
     document.getElementById('mbjTransferBtn').disabled=true;
-    if(typeof showToast==='function')showToast('⚠️ 多螺栓计算失败: '+e.message,'warn',4500);else alert(e.message);
+    notify('多螺栓计算失败: '+e.message,'error',{key:'multi-bolt-error',persistent:true});
   }
 }
 
@@ -1876,14 +1894,13 @@ function transferCriticalBoltToPart1() {
   var bolt=result.critical;
   var fa=document.getElementById('axialForceFA');
   var fq=document.getElementById('transForceFQ');
-  if(!fa||!fq){if(typeof showToast==='function')showToast('未找到Part 1载荷输入框','warn',3000);return}
+  if(!fa||!fq){notify('未找到 Part 1 载荷输入框','error',{key:'multi-bolt-transfer-error',persistent:true});return}
   fa.value=Math.max(0,bolt.axial).toFixed(0);
   fq.value=bolt.shear.toFixed(0);
   fa.dispatchEvent(new Event('input',{bubbles:true}));
   fq.dispatchEvent(new Event('input',{bubbles:true}));
   if(typeof saveInputToStorage==='function')saveInputToStorage();
-  if(typeof showToast==='function')showToast('✅ 已将螺栓#'+bolt.index+'载荷带入Part 1','success',3000);
-  fa.scrollIntoView({behavior:'smooth',block:'center'});
+  notify('已将螺栓 #'+bolt.index+' 载荷带入 Part 1','success',{key:'multi-bolt-transfer',duration:2000});
 }
 
 // ==================== 标准数据库 ====================
@@ -2971,10 +2988,14 @@ function updateLKTotal() {
 function onGradeChange() {
   const g = document.getElementById('strengthGrade').value;
   const d = parseFloat(document.getElementById('boltDia').value) || 0;
-  if(g && !getGradeProps(g, d)) showToast('⚠️ 该强度等级不适用于当前螺栓规格', 'warn', 3000);
   // 不锈钢等级提示
   var hintBox = document.getElementById('gradeHint');
-  if(g && g.indexOf('-') >= 0) {
+  if(g && !getGradeProps(g, d) && hintBox) {
+    hintBox.style.display = 'block';
+    hintBox.style.background = '#fff4e5';
+    hintBox.style.borderLeft = '3px solid #c4944a';
+    hintBox.innerHTML = '⚠️ 该强度等级不适用于当前螺栓规格，请更换规格或强度等级。';
+  } else if(g && g.indexOf('-') >= 0) {
     var sg = STAINLESS_GRADE_DB[g];
     if(sg && hintBox) {
       hintBox.style.display = 'block';
@@ -3097,8 +3118,23 @@ function onNutTypeChange() {
   if(d) populateBoltLengths(d); // 螺母高度影响推荐螺栓长度
   // 薄螺母警告
   var nutType = document.getElementById('nutType').value;
-  if(nutType === 'thin') {
-    showToast('⚠️ 薄螺母仅用作防松副螺母，不可单独承受工作载荷！如需单独使用请选1型或2型螺母。', 'warn', 4000);
+  setInlineFieldNotice('nutType', nutType === 'thin' ? '⚠️ 薄螺母仅用作防松副螺母，不可单独承受工作载荷；单独使用请选择1型或2型螺母。' : '');
+}
+
+function setInlineFieldNotice(fieldId, message) {
+  var field = document.getElementById(fieldId);
+  var group = field && field.closest('.form-group');
+  if(!group) return;
+  var notice = group.querySelector('.inline-field-notice');
+  if(!notice && message) {
+    notice = document.createElement('div');
+    notice.className = 'param-warn-box inline-field-notice';
+    notice.setAttribute('role','status');
+    group.appendChild(notice);
+  }
+  if(notice) {
+    notice.textContent = message;
+    notice.style.display = message ? 'block' : 'none';
   }
 }
 
@@ -3417,28 +3453,197 @@ function resetForm() {
   _cachedUserInputs = null; // 使DOM缓存失效，下次调用getUserInputs()重新查询
   // 功能3: 隐藏重新计算提示条
   try { document.getElementById('recalcBanner').classList.remove('show'); } catch(e) {}
+  clearTimeout(UIState.recalcTimer);
+  UIState.dismissedRecalcVersion = null;
+  UIState.currentInputSignature = '';
+  UIState.suppressNextAutoScroll = false;
+  UIState.pendingCalculationNotice = null;
   window._b1Loading = false;
   clearTimeout(window._b1Timer);
 }
 
-// ==================== Toast 通知 ====================
-function showToast(msg, type, duration) {
-  type = type || 'info'; duration = duration || 2800;
-  var container = document.getElementById('toastContainer');
-  if(!container) {
-    container = document.createElement('div');
-    container.id = 'toastContainer';
-    container.className = 'toast-container';
-    container.setAttribute('role','alert');
-    container.setAttribute('aria-live','polite');
-    document.body.appendChild(container);
+// ==================== 统一通知管理 ====================
+var NotificationManager = (function() {
+  var records = {};
+  var recent = {};
+  var sequence = 0;
+  var maxVisible = 3;
+  var dedupeWindow = 10000;
+
+  function normalizeSeverity(severity) {
+    severity = severity || 'info';
+    return severity === 'warn' ? 'warning' : severity;
   }
-  var el = document.createElement('div');
-  el.className = 'toast ' + (type||'info');
-  el.textContent = msg; var cb=document.createElement('span'); cb.style.cssText='position:absolute;top:4px;right:8px;cursor:pointer;font-size:1.1em;opacity:0.6;'; cb.textContent='✕'; cb.addEventListener('click',function(){el.remove();}); el.appendChild(cb);
-  container.appendChild(el);
-  setTimeout(function() { el.style.opacity='0'; el.style.transform='translateX(60px)'; }, duration-300);
-  setTimeout(function() { if(el.parentNode) el.remove(); }, duration);
+
+  function getContainer() {
+    var container = document.getElementById('toastContainer');
+    if(!container) {
+      container = document.createElement('div');
+      container.id = 'toastContainer';
+      container.className = 'toast-container';
+      container.setAttribute('aria-label','页面通知');
+      document.body.appendChild(container);
+    }
+    return container;
+  }
+
+  function clearTimer(record) {
+    if(record && record.timer) {
+      clearTimeout(record.timer);
+      record.timer = null;
+    }
+  }
+
+  function dismiss(key, immediate) {
+    var record = records[key];
+    if(!record) return;
+    clearTimer(record);
+    recent[key] = {
+      message:record.message,
+      severity:record.severity,
+      count:record.count,
+      updatedAt:record.updatedAt
+    };
+    if(record.el) {
+      if(immediate) {
+        if(record.el.parentNode) record.el.parentNode.removeChild(record.el);
+      } else {
+        record.el.style.opacity = '0';
+        record.el.style.transform = 'translateX(60px)';
+        setTimeout(function() {
+          if(record.el && record.el.parentNode) record.el.parentNode.removeChild(record.el);
+        }, 250);
+      }
+    }
+    delete records[key];
+  }
+
+  function schedule(record, duration) {
+    clearTimer(record);
+    if(record.persistent || duration <= 0) return;
+    record.timer = setTimeout(function() { dismiss(record.key); }, duration);
+  }
+
+  function enforceLimit() {
+    var visible = Object.keys(records).map(function(key) { return records[key]; })
+      .filter(function(record) { return record.el && record.el.parentNode; })
+      .sort(function(a,b) { return a.order-b.order; });
+    while(visible.length > maxVisible) {
+      var index = visible.findIndex(function(record) { return !record.persistent; });
+      if(index < 0) index = 0;
+      var record = visible.splice(index,1)[0];
+      dismiss(record.key, true);
+    }
+  }
+
+  function render(record, options) {
+    var el = record.el;
+    if(!el) {
+      el = document.createElement('div');
+      record.el = el;
+      el.tabIndex = 0;
+      el.addEventListener('keydown', function(event) {
+        if(event.key === 'Escape') dismiss(record.key);
+      });
+      getContainer().appendChild(el);
+    }
+    el.className = 'toast '+record.severity;
+    el.setAttribute('role', record.severity === 'error' ? 'alert' : 'status');
+    el.setAttribute('aria-live', record.severity === 'error' ? 'assertive' : 'polite');
+    el.innerHTML = '';
+
+    var message = document.createElement('span');
+    message.className = 'toast-message';
+    message.textContent = record.message;
+    if(record.count > 1) {
+      var count = document.createElement('span');
+      count.className = 'toast-count';
+      count.textContent = '×'+record.count;
+      message.appendChild(count);
+    }
+    el.appendChild(message);
+
+    if(options.actions && options.actions.length) {
+      var actions = document.createElement('div');
+      actions.className = 'toast-actions';
+      options.actions.forEach(function(action) {
+        var button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'toast-action';
+        button.textContent = action.label;
+        button.addEventListener('click', function() {
+          if(typeof action.onClick === 'function') action.onClick();
+          if(action.dismiss !== false) dismiss(record.key);
+        });
+        actions.appendChild(button);
+      });
+      el.appendChild(actions);
+    }
+
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'toast-close';
+    close.setAttribute('aria-label','关闭通知');
+    close.textContent = '✕';
+    close.addEventListener('click', function() { dismiss(record.key); });
+    el.appendChild(close);
+  }
+
+  function notify(message, severity, options) {
+    options = options || {};
+    severity = normalizeSeverity(severity);
+    var now = Date.now();
+    var replaceKey = options.replaceKey;
+    var key = options.key || replaceKey || (severity+':'+message);
+    if(replaceKey && replaceKey !== key && records[replaceKey]) {
+      dismiss(replaceKey);
+    }
+
+    var record = records[key];
+    var prior = recent[key];
+    var isDuplicate = record && now-record.updatedAt <= dedupeWindow &&
+      record.message === message && record.severity === severity;
+    if(record) {
+      record.count = isDuplicate ? record.count+1 : 1;
+      record.message = message;
+      record.severity = severity;
+      record.updatedAt = now;
+      record.persistent = options.persistent !== undefined ? !!options.persistent : severity === 'error';
+    } else {
+      var recentDuplicate = prior && now-prior.updatedAt <= dedupeWindow &&
+        prior.message === message && prior.severity === severity;
+      record = records[key] = {
+        key:key, message:message, severity:severity, count:recentDuplicate ? prior.count+1 : 1, updatedAt:now,
+        persistent:options.persistent !== undefined ? !!options.persistent : severity === 'error',
+        order:++sequence, timer:null, el:null
+      };
+    }
+
+    var defaultDuration = severity === 'success' ? 2000 : severity === 'warning' ? 5000 : 2800;
+    var duration = options.duration !== undefined ? options.duration : defaultDuration;
+    render(record, options);
+    schedule(record, duration);
+    enforceLimit();
+    return key;
+  }
+
+  return {notify:notify,dismiss:dismiss,maxVisible:maxVisible,dedupeWindow:dedupeWindow};
+})();
+
+function notify(message, severity, options) {
+  return NotificationManager.notify(message, severity, options);
+}
+
+// 兼容旧接口，后续调用可逐步迁移到 notify()
+function showToast(msg, type, duration) {
+  return notify(msg, type, {duration:duration});
+}
+
+function getActiveCalculationNoticeKey(fallbackKey) {
+  if(window._b1Loading) return 'example-load';
+  if(window._fdLoading) return 'full-demo-load';
+  if(UIState.pendingCalculationNotice) return UIState.pendingCalculationNotice.key;
+  return fallbackKey;
 }
 
 function setFriction(muG, muK) {
@@ -3453,10 +3658,11 @@ function setFriction(muG, muK) {
 function loadB1Example() {
   if(window._b1Loading) return;
   window._b1Loading = true;
+  UIState.suppressNextAutoScroll = true;
   // 核心策略: 先切换到计算tab，再内存直算+DOM填充
   // 注: 本示例为Part 1工程演示变体，不作为标准官方基准算例。
 
-  showToast('📋 加载B1优化参数中...', 'loading', 1500);
+  notify('正在加载 B1 示例参数…', 'loading', {key:'example-load',persistent:true});
 
   // DOM表单填充（先填表单，再触发计算）
   try {
@@ -3550,14 +3756,15 @@ function loadB1Example() {
   }
   // DOM填充完成后延迟触发计算
   clearTimeout(window._b1Timer);
-  window._b1Timer = setTimeout(function() { try {  runCalculation();  } catch(e) { console.error('B1计算失败:', e, e.stack); if(typeof showToast==='function') showToast('⚠️ B1出错: '+(e.message||'未知')+' [行:'+(e.lineNumber||'?')+']','warn',8000); var b=document.getElementById('btnCalc'); if(b) b.disabled=false; } window._b1Loading = false; }, 300);
+  window._b1Timer = setTimeout(function() { try {  runCalculation();  } catch(e) { console.error('B1计算失败:', e, e.stack); notify('B1 示例出错: '+(e.message||'未知'),'error',{key:'example-load',persistent:true}); var b=document.getElementById('btnCalc'); if(b) b.disabled=false; } window._b1Loading = false; }, 300);
 }
 
 // ★V1.5.0: 全参数综合案例 — ESV锚固, MYmax/ra/MB/deltaT全部用到
 function loadFullDemo() {
   if(window._fdLoading) return;
   window._fdLoading = true;
-  showToast('🔩 加载全参数综合案例(ESV+扭矩+温差+偏心)...', 'loading', 2000);
+  UIState.suppressNextAutoScroll = true;
+  notify('正在加载全参数综合案例…', 'loading', {key:'full-demo-load',persistent:true});
 
   try {
     var _set = function(id, val) { var e = document.getElementById(id); if (e) e.value = val; return e; };
@@ -3631,14 +3838,14 @@ function loadFullDemo() {
     updateAutoCalcFields();
     updateShankLength();
     populateBoltLengths(12);
-  } catch(e) { console.error('FullDemo填充异常:', e, e.stack); window._fdLoading = false; return; }
+  } catch(e) { console.error('FullDemo填充异常:', e, e.stack); notify('全参数案例加载失败: '+(e.message||'未知'),'error',{key:'full-demo-load',persistent:true}); window._fdLoading = false; return; }
 
   window._fdTimer = setTimeout(function() {
     try { 
       runCalculation(); 
     } catch(e) { 
       console.error('FullDemo计算失败:', e, e.stack); 
-      showToast('⚠️ 全参数案例出错: '+(e.message||'未知'),'warn',8000); 
+      notify('全参数案例出错: '+(e.message||'未知'),'error',{key:'full-demo-load',persistent:true});
       var b=document.getElementById('btnCalc'); if(b) b.disabled=false; 
     } 
     window._fdLoading = false; 
@@ -3756,7 +3963,7 @@ function onLoadIntroChange() {
   var sv = document.getElementById('loadIntroType');
   if(!sv) return;
   var lAH = parseFloat(sv.value);
-  try { document.getElementById('recalcBanner').classList.add('show'); } catch(e) {}
+  checkInputChanged();
 }
 // 载荷引入位置ak/h场景选择 — 通俗化交互
 function onAkScenarioChange() {
@@ -5688,19 +5895,31 @@ function runCalculation() {
   
   if(errors.length > 0) {
     console.warn('VDI2230 验证失败:', errors.join(', '));
-    if(typeof showToast === 'function') showToast('⚠️ '+errors.length+'项需完善: '+errors.slice(0,4).join(', ')+(errors.length>4?'等...':''), 'warn', 5000);
+    notify(errors.length+' 项需完善: '+errors.slice(0,4).join(', ')+(errors.length>4?' 等…':''), 'error', {
+      key:getActiveCalculationNoticeKey('validation-errors'),
+      persistent:true
+    });
+    UIState.pendingCalculationNotice = null;
+    UIState.suppressNextAutoScroll = false;
     document.getElementById('btnCalc').disabled = false;
     return;
   }
+  NotificationManager.dismiss('validation-errors');
   
   var inp = getInputParams();
   
   if(!inp || !inp.d || isNaN(inp.As) || inp.As <= 0) {
     console.warn('VDI2230 参数获取失败');
-    if(typeof showToast === 'function') showToast('⚠️ 螺栓参数获取失败，请检查规格/螺距/强度等级', 'warn', 3500);
+    notify('螺栓参数获取失败，请检查规格、螺距和强度等级', 'error', {
+      key:getActiveCalculationNoticeKey('input-parameter-error'),
+      persistent:true
+    });
+    UIState.pendingCalculationNotice = null;
+    UIState.suppressNextAutoScroll = false;
     document.getElementById('btnCalc').disabled = false;
     return;
   }
+  NotificationManager.dismiss('input-parameter-error');
   // 防止重复点击
   document.getElementById('btnCalc').disabled = true;
   document.getElementById('btnCalc').textContent = '⏳ 计算中…';
@@ -5776,15 +5995,37 @@ function runCalculation() {
 
   document.getElementById('btnCalc').disabled = false;
   document.getElementById('btnCalc').textContent = '⚡ 开始计算';
-  if(window._b1Loading) { try { showToast('✅ B1示例计算完成 (14步全部通过)', 'success', 3000); } catch(e) {} }
-  if(calcError) { console.error('VDI2230 计算异常:', calcError); if(typeof showToast === 'function') showToast('⚠️ 计算异常: '+calcError, 'warn', 4000); document.getElementById('btnCalc').disabled = false; return; }
-
-  if(warnings.length > 0) {
-    try {
-      var warnBox = document.getElementById('paramWarnings');
-      if(warnBox) { warnBox.innerHTML = '<strong>⚠️ 参数警告：</strong><br>' + warnings.join('<br>'); warnBox.classList.add('visible'); }
-    } catch(e) {}
+  if(calcError) {
+    console.error('VDI2230 计算异常:', calcError);
+    var calcErrorKey = getActiveCalculationNoticeKey('calculation-error');
+    notify('计算异常: '+calcError, 'error', {key:calcErrorKey,persistent:true});
+    UIState.pendingCalculationNotice = null;
+    UIState.suppressNextAutoScroll = false;
+    document.getElementById('btnCalc').disabled = false;
+    return;
   }
+  NotificationManager.dismiss('calculation-error');
+  if(window._b1Loading) notify('B1 示例计算完成', 'success', {key:'example-load',duration:2000});
+  if(window._fdLoading) notify('全参数综合案例计算完成', 'success', {key:'full-demo-load',duration:2000});
+  if(UIState.pendingCalculationNotice) {
+    notify(UIState.pendingCalculationNotice.successMessage, 'success', {
+      key:UIState.pendingCalculationNotice.key,
+      duration:2000
+    });
+    UIState.pendingCalculationNotice = null;
+  }
+
+  warnings = Array.from(new Set(warnings));
+  try {
+    var warnBox = document.getElementById('paramWarnings');
+    if(warnBox && warnings.length > 0) {
+      warnBox.innerHTML = '<strong>⚠️ 参数警告：</strong><br>' + warnings.join('<br>');
+      warnBox.classList.add('visible');
+    } else if(warnBox) {
+      warnBox.innerHTML = '';
+      warnBox.classList.remove('visible');
+    }
+  } catch(e) {}
 
   // 必须在render之前设置，因为renderSteps依赖(window._app||AppState).lastInp
   (window._app||AppState).lastResults = results;
@@ -5813,19 +6054,27 @@ function runCalculation() {
   }
   try { renderSensitivity(inp, r3, r5, r6, r7, r1); } catch(e) { console.warn('敏感性分析失败:', e); }
   try { renderRecommendations(results, inp); } catch(e) { console.warn('推荐面板渲染失败:', e); }
-  // 自动滚动到结论区
-  setTimeout(function() {
-    var cc = document.getElementById('conclusionCard');
-    if(cc && cc.classList.contains('visible')) cc.scrollIntoView({behavior:'smooth', block:'start'});
-  }, 200);
-
   document.getElementById('resultsSection').classList.add('visible');
   document.getElementById('exportSection').classList.add('visible');
 
-  
+  // 仅本次打开页面后的首次手动成功计算自动定位到结论。
+  var shouldAutoScroll = !UIState.hasCompletedFirstCalculation && !UIState.suppressNextAutoScroll;
+  UIState.hasCompletedFirstCalculation = true;
+  UIState.suppressNextAutoScroll = false;
+  if(shouldAutoScroll) {
+    setTimeout(function() {
+      var cc = document.getElementById('conclusionCard');
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(cc && cc.classList.contains('visible')) cc.scrollIntoView({behavior:reduceMotion?'auto':'smooth', block:'start'});
+    }, 200);
+  }
 
   // 功能3: 记录当前输入值
-  try { (window._app||AppState).lastInputValues = captureInputValues(); } catch(e) {}
+  try {
+    (window._app||AppState).lastInputValues = captureInputValues();
+    UIState.currentInputSignature = getInputSignature();
+    UIState.dismissedRecalcVersion = null;
+  } catch(e) {}
   // 功能3: 隐藏重新计算提示条
   try { document.getElementById('recalcBanner').classList.remove('show'); } catch(e) {}
 
@@ -7452,19 +7701,38 @@ function loadInputFromStorage() {
   } catch(e) { return false; }
 }
 
-function checkInputChanged() {
+function getInputSignature() {
+  try { return JSON.stringify(captureInputValues()); } catch(e) { return ''; }
+}
+
+function updateRecalcBanner() {
   if(!(window._app||AppState).lastInputValues) return;
   var currentValues = captureInputValues();
+  var signature = JSON.stringify(currentValues);
+  UIState.currentInputSignature = signature;
   var changed = false;
   Object.keys((window._app||AppState).lastInputValues).forEach(function(key) {
     if(!changed && currentValues[key] !== (window._app||AppState).lastInputValues[key]) { changed = true; }
   });
   var banner = document.getElementById('recalcBanner');
-  if(changed && (window._app||AppState).lastResults) {
+  if(changed && (window._app||AppState).lastResults && UIState.dismissedRecalcVersion !== signature) {
     banner.classList.add('show');
   } else {
     banner.classList.remove('show');
   }
+}
+
+function checkInputChanged() {
+  clearTimeout(UIState.recalcTimer);
+  UIState.recalcTimer = setTimeout(updateRecalcBanner, 400);
+}
+
+function dismissRecalcBanner() {
+  clearTimeout(UIState.recalcTimer);
+  UIState.currentInputSignature = getInputSignature();
+  UIState.dismissedRecalcVersion = UIState.currentInputSignature;
+  var banner = document.getElementById('recalcBanner');
+  if(banner) banner.classList.remove('show');
 }
 
 function setupInputChangeDetection() {
@@ -7855,10 +8123,15 @@ function loadCompareEntry(idx) {
     onBoltDiaChange();
     onJointTypeChange();
     updateAutoCalcFields();
+    UIState.suppressNextAutoScroll = true;
+    UIState.pendingCalculationNotice = {
+      key:'history-load',
+      successMessage:'历史计算 #'+(idx+1)+' 已恢复并重新计算'
+    };
+    notify('正在恢复历史计算 #'+(idx+1)+'…','loading',{key:'history-load',persistent:true});
     setTimeout(function() { runCalculation(); }, 300);
-    showToast('✅ 已加载历史计算 #'+(idx+1)+' ('+entry.time+') — 参数已恢复，重新计算中...', 'success', 3000);
   } catch(e) {
-    showToast('⚠️ 加载失败', 'warn', 3000);
+    notify('历史计算加载失败','error',{key:'history-load',persistent:true});
   }
 }
 
